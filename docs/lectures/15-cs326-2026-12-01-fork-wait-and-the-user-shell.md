@@ -1,6 +1,6 @@
 # Week 15 · fork, wait, and the User Shell
 
-> **Thu Dec 3** `49k_exec`, `50k_file_descriptors` · **Fri Dec 4** `51k_fork_wait`, `52k_userland`, `53k_ship_your_commands` · extra credit `54k_elf_loader`
+> **Thu Dec 3** `49k_exec`, `50k_file_descriptors` · **Fri Dec 4** `51k_fork_wait`, `52k_userland`, `53k_ship_your_commands` · extra credit `54k_elf_loader`, `60k_preemption`
 >
 > Thursday's exercises were taught Tue Nov 24, in
 > [Week 15 · exec and File Descriptors](15-cs326-2026-11-24-exec-and-file-descriptors.md).

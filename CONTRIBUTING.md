@@ -548,7 +548,7 @@ bridges to bare metal, 30 and up kernel. The short form is the number
 plus the letter (`03r`, `10c`, `20a`, `33k`) and is what schedule rows,
 exam pages, and prose use; the long form (`33k_paging`) is what `oslings run`
 takes and what a first mention in a page should use. Extra credit is
-`14c`, `41k`, `47k`, `54k` and the design-only `55k`. Never write a bare
+`14c`, `41k`, `47k`, `54k`, `60k` and the design-only `55k`. Never write a bare
 number with no track letter, and never write "lab" — everything is an exercise.
 
 ### The contract with exercise READMEs, and the no-leak rule

@@ -72,6 +72,7 @@ Optional, released alongside the session listed, and not worked in class. Nothin
 | `41k` | **41k_devices** | A real polled UART driver, tested by loopback | Thu Nov 5 | boots in QEMU |
 | `47k` | **47k_file_commands** | `touch`, `cat`, `echo >`, `rm`, `rmdir` | Thu Nov 12 | boots in QEMU |
 | `54k` | **54k_elf_loader** | Read a real ELF executable — entry point, per-segment permissions, and `.bss` | Fri Dec 4 | boots in QEMU |
+| `60k` | **60k_preemption** | Timer preemption — a time slice per process, so round robin shares the CPU | Fri Dec 4 | boots in QEMU |
 
 
 Every layer under this line is yours:

@@ -50,7 +50,8 @@ RENAME = {
     '22_userland': '52k_userland', '25_ship_your_commands': '53k_ship_your_commands',
     '23_elf_loader': '54k_elf_loader', '24_pipes': '55k_pipes',
 }
-EXTRA_CREDIT = {'14c_head', '41k_devices', '47k_file_commands', '54k_elf_loader'}
+EXTRA_CREDIT = {'14c_head', '41k_devices', '47k_file_commands', '54k_elf_loader',
+                '60k_preemption'}
 
 WHAT = {
  '00r_hello_rust': 'Bindings, integer types, hex literals, and the numbers a kernel is written in',
@@ -94,6 +95,7 @@ WHAT = {
  '52k_userland': '`exec` as a system call — a shell running in user mode',
  '53k_ship_your_commands': 'Run the commands you wrote in Module 1 on your own kernel',
  '54k_elf_loader': 'Read a real ELF executable — entry point, per-segment permissions, and `.bss`',
+ '60k_preemption': 'Timer preemption — a time slice per process, so round robin shares the CPU',
  '55k_pipes': 'Design a pipe: a bounded buffer between two processes (design only)',
 }
 MODE = {'test': '`cargo test`', 'build': 'compiles', 'qemu': 'boots in QEMU'}
