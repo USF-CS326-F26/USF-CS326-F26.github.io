@@ -679,6 +679,8 @@ weeks:
           url: "lectures/15-cs326-2026-11-24-exec-and-file-descriptors/"
         - text: "Slides"
           url: "lectures/15-cs326-2026-11-24-exec-and-file-descriptors-slides.html"
+        - text: "Watch first · Week 15"
+          url: "videos/week15/"
 
     thursday:
       date: "Nov 26"
@@ -716,6 +718,24 @@ weeks:
           url: "lectures/15-cs326-2026-11-24-exec-and-file-descriptors/"
         - text: "Slides · given Nov 24"
           url: "lectures/15-cs326-2026-11-24-exec-and-file-descriptors-slides.html"
+        - text: "Watch first · Week 15"
+          url: "videos/week15/"
+        - text: "Video · Strings Above, Pointers Below"
+          url: "videos/week15-argv/"
+        - text: "Video · Four Registers Start It"
+          url: "videos/week15-start/"
+        - text: "Video · A Slot in Your Table"
+          url: "videos/week15-fds/"
+        - text: "Video · The Offset Remembers"
+          url: "videos/week15-offset/"
+        - text: "Explainer · Strings Above, Pointers Below"
+          url: "https://claude.ai/artifact/9wu81QpguTtcoYAA5GuACC"
+        - text: "Explainer · Four Registers Start It"
+          url: "https://claude.ai/artifact/GxrSkCV5ddu56RuJchdfwC"
+        - text: "Explainer · A Slot in Your Table"
+          url: "https://claude.ai/artifact/3Qswjn3NsUhD2T1hhGnMhP"
+        - text: "Explainer · The Offset Remembers"
+          url: "https://claude.ai/artifact/EFC9tRmj3c5EazoUMoQN8z"
 
     friday:
       date: "Dec 4"

@@ -1,6 +1,6 @@
 # Prep: exec and File Descriptors — 49k · 50k
 
-**Session:** Thu Dec 3, 1h45 · **Exercises:** `49k_exec` · `50k_file_descriptors` · **Prep time:** ~30 min · **Lecture:** [Week 15 · exec and File Descriptors](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md)
+**Session:** Thu Dec 3, 1h45 · **Exercises:** `49k_exec` · `50k_file_descriptors` · **Prep time:** ~55 min · **Lecture:** [Week 15 · exec and File Descriptors](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md)
 
 **Back from Thanksgiving.** This session's lecture was Tue Nov 24, before Thanksgiving: reread [Week 15 · Essentials](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#essentials) before class. The Tue Dec 1 lecture also walks this page.
 
@@ -23,6 +23,7 @@ Two focused pieces over given plumbing. For `exec`: a program named at the promp
 
 | What | Time |
 |---|---|
+| Watch the videos [Strings Above, Pointers Below](../videos/week15-argv.md) (6:18), then [Four Registers Start It](../videos/week15-start.md) (7:00), [A Slot in Your Table](../videos/week15-fds.md) (6:25) and [The Offset Remembers](../videos/week15-offset.md) (6:38). Each video's page links the explainer page it walks through | 26 min |
 | [Week 15 · This week](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#this-week), then [Thursday · `49k` exec](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#thu-49k) through [Programs by name: flat binaries](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#49k-flat) | 3 min |
 | [Week 15 · Loading more than a page, and where it lands](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#49k-load), [argc and argv, on the new stack](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#49k-argv) and [Starting it, and failing cleanly](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#49k-start) | 6 min |
 | [Week 15 · Thursday · `50k` File descriptors](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#thu-50k) through [The offset makes a descriptor stateful](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#50k-offset) | 4 min |

@@ -931,7 +931,7 @@ Notes:
 
 ## [Before Thursday, Dec 3](../prep/15-cs326-2026-12-03-prep-exec-and-file-descriptors/): check yourself
 
-You build `exec` and file descriptors. Reread the [Nov 24 Essentials](15-cs326-2026-11-24-exec-and-file-descriptors/#essentials) first. Prep: about 30 minutes.
+You build `exec` and file descriptors. Reread the [Nov 24 Essentials](15-cs326-2026-11-24-exec-and-file-descriptors/#essentials) first. Prep: about 55 minutes.
 
 **1.** `run wc -l notes.txt`. What are `a0` and `a1` at the first instruction, and what is at `argv[3]`?
 
@@ -940,7 +940,7 @@ You build `exec` and file descriptors. Reread the [Nov 24 Essentials](15-cs326-2
 **3.** A 5,000-byte program loads onto two pages. Why zero the second page before copying the last 904 bytes?
 
 Notes:
-- Walk the prep page (about 30 minutes); the Nov 24 lecture could not, with Thanksgiving in between. What you build: `exec` finds a program by name, builds it a fresh address space and starts it with argc and argv; then descriptors give user programs `open`, `read`, `write` and `close`.
+- Walk the prep page (about 55 minutes); the Nov 24 lecture could not, with Thanksgiving in between. What you build: `exec` finds a program by name, builds it a fresh address space and starts it with argc and argv; then descriptors give user programs `open`, `read`, `write` and `close`.
 - The three questions are the prep's own Check yourself; answers are on the prep page. In short: `a0` = 3, `a1` = `sp` (the 16-byte-aligned address of the pointer array), and `argv[3]` is NULL; -1, because authority is granted by `open` or inherited, never computed; and zeroing keeps a page's previous owner's bytes out of user mode.
 - **Q:** "Why is `a0` 3 and not 2?" The program's name is `argv[0]`, so `wc`, `-l` and `notes.txt` are three words.
 

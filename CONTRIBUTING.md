@@ -232,8 +232,8 @@ needs (it does not take SRT). The picture is re-encoded because the masters run
 measured SSIM 0.997 to 0.998 against the master (`babyswtch`, dark and colored,
 0.995), and full-size stills of the smallest code and handwriting were
 indistinguishable from it. The Midterm 1 solution films, the OSlings practice
-films and Week 11's and Week 12's explainer films were re-encoded when posted;
-the Midterm 1 practice films and `babyswtch` were re-encoded on Oct 26 from their
+films and Week 11's, Week 12's and Week 15's explainer films were re-encoded
+when posted; the Midterm 1 practice films and `babyswtch` were re-encoded on Oct 26 from their
 earlier copies, which held the masters' own streams, freeing about 156 MB; and on
 Nov 12 the explainer films of Weeks 7
 to 10, until then plain copies, were re-encoded from their masters, freeing about
@@ -277,8 +277,9 @@ repository first, wait for its Pages build, and confirm each URL serves the
 file (status 200, `video/mp4`, the local bytes) before pushing the page that
 plays it. Keep each copy at SSIM 0.997 or more against its master; a film dense
 with handwriting may need CRF 27 or 26 to reach it. The ten Midterm 2 solution
-films, `videos/midterm-2-section-0S-problem-N`, were the first there. Every video
-posted before them stays in `docs/videos/`.
+films, `videos/midterm-2-section-0S-problem-N`, were the first there, and Week
+15's explainer films, `videos/week15-NAME`, followed. Every video posted before
+them stays in `docs/videos/`.
 
 Link the page from its session row by hand, with `links=` in `sessions()`, as
 **Video · <title>**. A film that works a posted exam or practice-set key goes
@@ -314,9 +315,9 @@ the instructor's choice. After finals, unshare the solution-bearing artifacts
 on claude.ai.
 
 A **solution-free** one shows no solution at all, and is made for before the
-session (Week 7's for before the lecture too; Week 9's, Week 10's, Week 11's
-and Week 12's came after it). All three of these hold, of what it shows and of
-what it says:
+session (Week 7's for before the lecture too; Week 9's, Week 10's, Week 11's,
+Week 12's and Week 15's came after it). All three of these hold, of what it
+shows and of what it says:
 
 - no Rust, assembly or pseudocode for anything a student writes;
 - only the machine's state (registers, memory words, bit fields, table slots),
@@ -337,8 +338,8 @@ So it may go up before its session, and it may be linked from four places:
 - its session's row: the explainer's `EXPLAINERS` line, and the film's `links=`
   entry as **Video · <title>**;
 - a hub page linked on the lecture's row and on the week's first session's row;
-- that week's prep pages (Week 7's, Week 9's, Week 10's, Week 11's and Week
-  12's link the films, in the first row of "Read before class");
+- that week's prep pages (Week 7's, Week 9's, Week 10's, Week 11's, Week 12's
+  and Week 15's link the films, in the first row of "Read before class");
 - a button on the lecture page, `[Explainers](../videos/weekNN.md){ .md-button }`
   after the prep buttons, which opens the hub page.
 
@@ -357,10 +358,11 @@ this repository can: no check here fetches an artifact or watches a film. What
 the instructor goes on is the explainer's own leak checks, which are kept with
 its source in `~/sync/cs326/explainers/` (Week 7's are in `week07/gates/`, Week
 9's in `week09/gates/`, Week 10's in `week10/gates/`, Week 11's in
-`week11/gates/`, Week 12's in `week12/gates/`), and, for a film, the narration
-gate kept with its script in `~/sync/cs326/films/` (`w7-narration-gate.mjs`,
-which takes Week 9's, Week 10's, Week 11's and Week 12's films too), which reads
-every caption and every spoken line. Until the instructor has said so, an
+`week11/gates/`, Week 12's in `week12/gates/`, Week 15's in `week15/gates/`),
+and, for a film, the narration gate kept with its script in
+`~/sync/cs326/films/` (`w7-narration-gate.mjs`, which takes Week 9's, Week
+10's, Week 11's, Week 12's and Week 15's films too), which reads every caption
+and every spoken line. Until the instructor has said so, an
 explainer or film is not solution-free, and the rules for the other kind apply
 to it. Week 7's four are the first: the explainers Reset to Rust; The Free List;
 Sv39, Field by Field; and Sv39, Level by Level, each with a film of the same
@@ -373,7 +375,9 @@ Directories; Errors Are Values; Needs This First; Step Past the Breakpoint; and
 Three Gates and a Pending Bit, each with a film of the same title. Week 12's six
 follow: the explainers Four Bytes, One Claim; The First Word Decides; Each
 Command Decides; One Bit Is the Wall; Parked in the Trapframe; and A Number in
-a7, each with a film of the same title.
+a7, each with a film of the same title. Week 15's Thursday four follow: the
+explainers Strings Above, Pointers Below; Four Registers Start It; A Slot in
+Your Table; and The Offset Remembers, each with a film of the same title.
 
 ## Lecture pages
 

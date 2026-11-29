@@ -80,15 +80,15 @@ RECORDINGS = {
 #   - Solution-bearing: it walks through that day's reference solution. Its
 #     line goes up only once that solution has shipped, on the session's row,
 #     and no page read before the session links it.
-#   - Solution-free, like Weeks 7's, 9's, 10's, 11's and 12's: it shows no code
-#     for anything a student writes, only machine state, given code and test
-#     output, and the instructor vouches for that. Its line may go up before
-#     the session. It is also linked from the hub page on the lecture's row and
-#     the week's first session's row (docs/videos/week07.md for Week 7,
+#   - Solution-free, like Weeks 7's, 9's, 10's, 11's, 12's and 15's: it shows
+#     no code for anything a student writes, only machine state, given code and
+#     test output, and the instructor vouches for that. Its line may go up
+#     before the session. It is also linked from the hub page on the lecture's
+#     row and the week's first session's row (docs/videos/week07.md for Week 7,
 #     docs/videos/week09.md for Week 9, docs/videos/week10.md for Week 10,
-#     docs/videos/week11.md for Week 11, docs/videos/week12.md for Week 12),
-#     and that week's prep pages link the film that walks through it, whose
-#     player page links it.
+#     docs/videos/week11.md for Week 11, docs/videos/week12.md for Week 12,
+#     docs/videos/week15.md for Week 15), and that week's prep pages link the
+#     film that walks through it, whose player page links it.
 # The ones that walk through only given `ulib` code are neither: their lines
 # may go up at any time, on the session's row alone.
 # A flat list rather than a dict keyed by date, so a second line for the same
@@ -127,6 +127,10 @@ EXPLAINERS = [
     ("Nov 13", "One Bit Is the Wall", "D7rgr68HdWzKV2cADtnAg2"),
     ("Nov 13", "Parked in the Trapframe", "UtJxmBPPaTWJvHHdxymvo2"),
     ("Nov 13", "A Number in a7", "GEDojfRveMi5jn7Sm7sXuG"),
+    ("Dec 3", "Strings Above, Pointers Below", "9wu81QpguTtcoYAA5GuACC"),
+    ("Dec 3", "Four Registers Start It", "GxrSkCV5ddu56RuJchdfwC"),
+    ("Dec 3", "A Slot in Your Table", "3Qswjn3NsUhD2T1hhGnMhP"),
+    ("Dec 3", "The Offset Remembers", "EFC9tRmj3c5EazoUMoQN8z"),
 ]
 
 
@@ -378,14 +382,20 @@ def sessions():
         links=L(("Midterm 2", "/assignments/midterm-2/"), ("Exam Prep", "/guides/exam-prep/")))
     add(13, 'friday', 'Nov 20', 'holiday', 'No class — exam week')
 
-    add(14, 'tuesday', 'Nov 24', 'lecture', "Week 15's first lecture: exec and File Descriptors")
+    add(14, 'tuesday', 'Nov 24', 'lecture', "Week 15's first lecture: exec and File Descriptors",
+        links=L(("Watch first · Week 15", "/videos/week15/")))
     add(14, 'thursday', 'Nov 26', 'holiday', 'Thanksgiving — no class')
     add(14, 'friday', 'Nov 27', 'holiday', 'Thanksgiving — no class')
 
     add(15, 'tuesday', 'Dec 1', 'lecture', 'fork, wait, and the User Shell')
     add(15, 'thursday', 'Dec 3', 'exercise', '49k exec · 50k file_descriptors',
         exercises=['49k_exec', '50k_file_descriptors'],
-        links=L(*WEEK15A_LECTURE))
+        links=L(*WEEK15A_LECTURE,
+                ("Watch first · Week 15", "/videos/week15/"),
+                ("Video · Strings Above, Pointers Below", "/videos/week15-argv/"),
+                ("Video · Four Registers Start It", "/videos/week15-start/"),
+                ("Video · A Slot in Your Table", "/videos/week15-fds/"),
+                ("Video · The Offset Remembers", "/videos/week15-offset/")))
     add(15, 'friday', 'Dec 4', 'exercise',
         '51k fork_wait · 52k userland · 53k ship_your_commands',
         exercises=['51k_fork_wait', '52k_userland', '53k_ship_your_commands'],

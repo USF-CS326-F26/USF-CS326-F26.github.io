@@ -1,0 +1,223 @@
+WEBVTT
+
+00:00.000 --> 00:05.334
+Week 15: Four Registers Start It, for exercise 49k_exec.
+
+00:05.934 --> 00:12.349
+A script steps this explainer, it was built with Claude, and its numbers are examples, not the lecture's.
+
+00:12.880 --> 00:15.684
+This follows the November 24 lecture.
+
+00:16.284 --> 00:23.025
+On Thursday, December 3, you write build_process, which leaves a new process ready to start its program.
+
+00:23.625 --> 00:26.791
+No solution code here: only the machine's state.
+
+00:27.320 --> 00:33.421
+The example command, typed at the prompt: run big lanterns whistle softly before daybreak.
+
+00:34.021 --> 00:38.405
+It asks for big, a given program, with five words after its name.
+
+00:39.005 --> 00:46.013
+big's image is a few instructions, then padding. big exits 99, whatever words it is given.
+
+00:46.520 --> 00:52.116
+exec, the call that starts a program, gives the new process an address space of its own.
+
+00:52.716 --> 00:56.309
+The figure draws it as big's, high addresses at the top.
+
+00:56.909 --> 01:01.387
+Unmapped means no leaf there; a leaf is the entry naming a page.
+
+01:01.920 --> 01:09.179
+At the top sit the trampoline, given kernel code, and big's trapframe, a page that holds its registers.
+
+01:09.779 --> 01:16.647
+The stack is filled down from 0x1_1000, with the command's strings and their pointers at its top.
+
+01:17.160 --> 01:20.129
+An unmapped band, then big's image, at 0.
+
+01:20.729 --> 01:30.234
+Its first page holds big's code, then .skip's padding, part of big itself; the second, more padding, then the given loader's zero fill.
+
+01:30.834 --> 01:35.961
+Physical pages are examples, like 0x87B6_7000.
+
+01:36.480 --> 01:42.592
+The stepper follows that command from the moment exec claims a process to big's first instruction.
+
+01:43.192 --> 01:45.319
+The build is one step, step 2.
+
+01:45.919 --> 01:53.013
+Then the given return path, usertrapret and then userret, ends with sret, the return from a trap.
+
+01:53.520 --> 01:58.294
+Step 1 of the reference, the finished kernel: exec has claimed slot 0.
+
+01:58.894 --> 02:04.863
+It holds a root for big's table, with no leaf yet, a trapframe page and a kernel stack.
+
+02:05.463 --> 02:10.220
+The hart, the processor, is in supervisor mode, S, the kernel's mode.
+
+02:11.720 --> 02:14.353
+Step 2: big's table holds its leaves.
+
+02:14.953 --> 02:20.282
+In big's trapframe, the epc slot, the program's pc, holds 0.
+
+02:20.800 --> 02:26.131
+In the same trapframe, its sp slot holds 0x1_0F80;
+
+02:26.731 --> 02:32.935
+its a0 slot holds 6, and its a1 slot 0x1_0F80.
+
+02:33.440 --> 02:42.330
+The hart is still in supervisor mode, and satp, which names the page table the hart translates through, still names the kernel's table.
+
+02:42.930 --> 02:47.975
+Which page table translates the fetch of big's first instruction, at 0?
+
+02:51.000 --> 02:55.863
+Step 3: the given return path has run, and the pc is in userret.
+
+02:56.463 --> 03:00.025
+The slot is Running, and satp now names big's table.
+
+03:00.625 --> 03:02.885
+The hart is still in supervisor mode.
+
+03:03.400 --> 03:07.171
+stvec, the trap vector, holds the address TRAMPOLINE.
+
+03:07.771 --> 03:15.731
+sepc, the saved pc, holds 0, and sscratch, a scratch register, holds the address TRAPFRAME.
+
+03:17.740 --> 03:25.519
+Step 4: the hart is in user mode, U, the program's mode, and pc is 0, the value sepc held.
+
+03:26.119 --> 03:28.613
+The fetch at 0 went through big's table.
+
+03:29.213 --> 03:31.783
+The kernel's table has no leaf at 0.
+
+03:32.280 --> 03:35.543
+big's general registers, at its first instruction:
+
+03:36.143 --> 03:39.202
+sp holds 0x1_0F80;
+
+03:39.802 --> 03:44.811
+a0 holds 6, and a1 holds 0x1_0F80.
+
+03:45.411 --> 03:50.467
+These keys were typed into cargo run: big exited with status 99.
+
+03:51.000 --> 03:53.765
+Now the skeleton, the code as you receive it.
+
+03:54.765 --> 03:59.822
+Step 2: big's table, its trapframe page and its kernel stack are given back,
+
+04:00.422 --> 04:02.609
+and slot 0 is Unused again.
+
+04:03.120 --> 04:05.829
+There is no first fetch: big never ran.
+
+04:06.429 --> 04:12.445
+These keys were typed into cargo run, and the kernel printed: run: could not start the program
+
+04:12.960 --> 04:15.498
+Now kernel A, another broken kernel.
+
+04:16.498 --> 04:23.251
+Step 2: its epc slot holds 0, its sp slot 0x1_0F80;
+
+04:23.851 --> 04:27.391
+its a0 slot 0x1_0F80;
+
+04:27.991 --> 04:29.995
+its a1 slot holds 6.
+
+04:31.520 --> 04:33.344
+Step 3: the return path.
+
+04:34.344 --> 04:40.338
+Step 4, big's first instruction: a0 holds 0x1_0F80,
+
+04:40.938 --> 04:42.536
+and a1 holds 6.
+
+04:43.136 --> 04:48.193
+These keys were typed into cargo run: big exited with status 99.
+
+04:48.720 --> 04:57.841
+Four kernels were booted under cargo run: the reference, kernel A, and kernels B and C, two more broken build_process bodies.
+
+04:58.441 --> 05:03.617
+args is another given program. These keys were typed, with args in big's place:
+
+05:04.217 --> 05:07.501
+run args lanterns whistle softly before daybreak.
+
+05:08.000 --> 05:10.858
+Here is what each kernel printed after that line.
+
+05:11.458 --> 05:13.319
+The reference: status 6.
+
+05:14.819 --> 05:18.583
+Kernel A: status 69,504.
+
+05:19.183 --> 05:23.157
+Kernels B and C: status 6, the same as the reference.
+
+05:23.680 --> 05:34.833
+The course's test passes kernels B and C: for each, it printed the reference's console, byte for byte. That console is in the last section, under the reference.
+
+05:35.433 --> 05:37.209
+They pass, and they are wrong.
+
+05:38.720 --> 05:40.403
+You write build_process.
+
+05:41.003 --> 05:43.979
+When it returns Ok, the process must be ready:
+
+05:44.579 --> 05:54.441
+its first instruction will run in user mode at 0, on its own stack page, with its arguments where the calling convention, the given rule, puts them.
+
+05:54.960 --> 06:02.597
+The test runs programs of its own and stops at the first check that fails: one [fail] line, then OSLINGS:FAIL.
+
+06:03.597 --> 06:08.532
+With the skeleton, whose build_process returns an error before anything is built,
+
+06:09.132 --> 06:12.121
+the test prints: [fail] exec("args") failed
+
+06:12.640 --> 06:22.835
+The test fails kernel A with a line this page does not draw; its row says where to look: its trapframe at step 2, its registers at step 4.
+
+06:23.835 --> 06:28.656
+Kernel D is another broken build_process, with no case in the stepper.
+
+06:29.160 --> 06:37.412
+For kernel D, the test prints [ok] the program saw argc = 3, then [fail] echo did not run to completion
+
+06:38.412 --> 06:46.988
+The reference passes every check; its last check line is [ok] exec loads programs of any size and passes them arguments
+
+06:47.520 --> 06:53.312
+exec leaves big's table built, and its trapframe holding the values big starts from.
+
+06:53.912 --> 06:58.123
+Next: the explainer A Slot in Your Table, then Thursday's session.

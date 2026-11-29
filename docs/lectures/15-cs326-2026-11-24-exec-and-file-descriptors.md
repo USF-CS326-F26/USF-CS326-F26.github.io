@@ -8,6 +8,7 @@
 
 [Slides](15-cs326-2026-11-24-exec-and-file-descriptors-slides.html){ .md-button }
 [Thursday Dec 3 prep](../prep/15-cs326-2026-12-03-prep-exec-and-file-descriptors.md){ .md-button }
+[Explainers](../videos/week15.md){ .md-button }
 
 ## This week { #this-week }
 
