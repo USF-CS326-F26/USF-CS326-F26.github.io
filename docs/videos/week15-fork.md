@@ -5,10 +5,12 @@ hide:
 
 # One Fork, Two Paths
 
-**Exercise:** `51k_fork_wait` · **Fri Dec 4** · **Length:** 6:33 · **Lecture:** [Week 15 · One call, two returns](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-fork) · **Explainer:** [One Fork, Two Paths](https://claude.ai/artifact/6ECwpF44qgTXfQfxUwvxP4)
+**Exercise:** `51k_fork_wait` · **Thu Dec 3** · **Length:** 6:33 · **Lecture:** [Week 15 · One call, two returns](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-fork) · **Explainer:** [One Fork, Two Paths](https://claude.ai/artifact/6ECwpF44qgTXfQfxUwvxP4)
 
-A narrated walk through the explainer, for after the Dec 1 lecture and before
-Friday's session (Dec 4): `fork` makes a second process running the caller's
+A narrated walk through the explainer, for before Thursday's session (Dec 3),
+to go with the Week 15 reading
+[fork, wait, and the User Shell](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md):
+`fork` makes a second process running the caller's
 program from the same place, and a `fork` that makes no child answers the
 caller alone. The video reads an example program that writes a line, calls
 `fork` once and then branches, then steps through its `fork` on the reference

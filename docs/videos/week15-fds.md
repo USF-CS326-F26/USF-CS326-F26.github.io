@@ -5,10 +5,10 @@ hide:
 
 # A Slot in Your Table
 
-**Exercise:** `50k_file_descriptors` · **Thu Dec 3** · **Length:** 6:25 · **Lecture:** [Week 15 · The per-process file table](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#50k-table) · **Explainer:** [A Slot in Your Table](https://claude.ai/artifact/3Qswjn3NsUhD2T1hhGnMhP)
+**Exercise:** `50k_file_descriptors` · **Tue Dec 1** · **Length:** 6:25 · **Lecture:** [Week 15 · The per-process file table](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#50k-table) · **Explainer:** [A Slot in Your Table](https://claude.ai/artifact/3Qswjn3NsUhD2T1hhGnMhP)
 
 A narrated walk through the explainer, for after the Nov 24 lecture and before
-Thursday's session (Dec 3): a descriptor is an index into this process's file
+Tuesday's session (Dec 1): a descriptor is an index into this process's file
 table; `open` fills a slot with what it opened and hands back the slot's
 number, and `close` empties it. The video reads the table as a process starts
 and the five fields of one entry, then steps through an example program's

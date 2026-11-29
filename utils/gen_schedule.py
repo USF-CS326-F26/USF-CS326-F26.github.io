@@ -9,11 +9,17 @@ renamed:
   - a lecture row gets the lecture page dated that day as "Lecture", plus its
     deck as "Slides" — every lecture page is dated the Tuesday it is presented;
   - an exam row gets the page dated that day, if any, as "Optional reading"
-    (the Dec 8 final-review page, which is read, not lectured).
+    (the Dec 8 final-review page, which is read, not lectured);
+  - any row gets the short talk deck dated that day (docs/talks/), as
+    "Talk · slides" — Week 15's exercise days open with one, and a deck built
+    from the exercise READMEs is copied in only on its release day
+    (utils/publish_day.py), so the link appears then and not before.
 
 No other lecture or prep page is attached by date. A lecture presented on a different day from
-the sessions it serves (week 9's on Oct 13, week 15's first half on Nov 24) is
-linked from those sessions by hand in `sessions()` ("Lecture · given Oct 13").
+the sessions it serves (week 9's on Oct 13, week 15's on Nov 24) is linked
+from those sessions by hand in `sessions()` ("Lecture · given Oct 13"), and so
+is the Dec 1 page, written for a lecture that became an exercise day, which
+Dec 3 and Dec 4 link as "Reading".
 Meeting summaries in docs/summaries/ are attached by date too, as are the
 handwritten notes in docs/notes/; the Zoom recordings they go with are listed
 in RECORDINGS below, since no local file names those. The interactive
@@ -34,6 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LECTURES = ROOT / "docs/lectures"
 PREP = ROOT / "docs/prep"
+TALKS = ROOT / "docs/talks"
 SUMMARIES = ROOT / "docs/summaries"
 NOTES = ROOT / "docs/notes"
 SECTIONS = ("01", "02")
@@ -127,13 +134,13 @@ EXPLAINERS = [
     ("Nov 13", "One Bit Is the Wall", "D7rgr68HdWzKV2cADtnAg2"),
     ("Nov 13", "Parked in the Trapframe", "UtJxmBPPaTWJvHHdxymvo2"),
     ("Nov 13", "A Number in a7", "GEDojfRveMi5jn7Sm7sXuG"),
-    ("Dec 3", "Strings Above, Pointers Below", "9wu81QpguTtcoYAA5GuACC"),
-    ("Dec 3", "Four Registers Start It", "GxrSkCV5ddu56RuJchdfwC"),
-    ("Dec 3", "A Slot in Your Table", "3Qswjn3NsUhD2T1hhGnMhP"),
-    ("Dec 3", "The Offset Remembers", "EFC9tRmj3c5EazoUMoQN8z"),
-    ("Dec 4", "One Fork, Two Paths", "6ECwpF44qgTXfQfxUwvxP4"),
-    ("Dec 4", "Exit, Then Wait", "27hUGfhqXxLzZNR4e4eBV4"),
-    ("Dec 4", "New Program, Same Process", "Ag7YkojbjxoChZo8SP5QiX"),
+    ("Dec 1", "Strings Above, Pointers Below", "9wu81QpguTtcoYAA5GuACC"),
+    ("Dec 1", "Four Registers Start It", "GxrSkCV5ddu56RuJchdfwC"),
+    ("Dec 1", "A Slot in Your Table", "3Qswjn3NsUhD2T1hhGnMhP"),
+    ("Dec 1", "The Offset Remembers", "EFC9tRmj3c5EazoUMoQN8z"),
+    ("Dec 3", "One Fork, Two Paths", "6ECwpF44qgTXfQfxUwvxP4"),
+    ("Dec 3", "Exit, Then Wait", "27hUGfhqXxLzZNR4e4eBV4"),
+    ("Dec 3", "New Program, Same Process", "Ag7YkojbjxoChZo8SP5QiX"),
     ("Dec 4", "Shipped Without an Edit", "CDEnn8ordtoJd4wwSwY2yn"),
     ("Dec 4", "From Keypress to Exit", "4UU9Q2pVQT7CVysiv3Bzre"),
     ("Dec 4", "Headers Say Where", "9zsP6AY1tpZmeKj5kHqyaL"),
@@ -151,6 +158,17 @@ def prep_links(date_str):
     """[("Prep", url)] for the prep page written for `date_str`, if any."""
     return [("Prep", f"prep/{md.stem}/")
             for md in sorted(PREP.glob(f"*-cs326-{stamp(date_str)}-prep-*.md"))]
+
+
+def talk_links(date_str):
+    """[("Talk · slides", url)] for the short talk deck dated `date_str`, if any.
+
+    A deck drawn from the exercise READMEs is public only once it sits in
+    docs/talks/, which happens on its release day, so the schedule links it
+    from then on and never before.
+    """
+    return [("Talk · slides", f"talks/{deck.name}")
+            for deck in sorted(TALKS.glob(f"*-cs326-{stamp(date_str)}-*-slides.html"))]
 
 
 def rel(url):
@@ -213,9 +231,10 @@ def sessions():
       lecture   Tuesday: the week's lecture, ending with a walk-through of the
                 Thursday and Friday Prep pages. The lecture page and deck dated
                 that day attach as "Lecture" and "Slides".
-      exercise  Thursday / Friday: an exercise session. Its Prep page attaches
-                by date; its lecture is the Tuesday row's, except where a
-                manual "Lecture · given <date>" link below says otherwise.
+      exercise  Thursday / Friday: an exercise session, and Week 15's Tuesday,
+                Dec 1, too. Its Prep page attaches by date; its lecture is the
+                Tuesday row's, except where a manual "Lecture · given <date>"
+                or "Reading" link below says otherwise.
       exam      in-class exam: the two midterms (Thursday) and the final,
                 which is given in the last Tuesday slot, not in finals week.
                 A page dated that day attaches as "Optional reading".
@@ -245,11 +264,16 @@ def sessions():
     WEEK9 = "/lectures/09-cs326-2026-10-13-processes-context-switch-and-scheduling"
     WEEK9_LECTURE = (("Lecture · given Oct 13", f"{WEEK9}/"),
                      ("Slides · given Oct 13", f"{WEEK9}-slides.html"))
-    # Week 15 has five exercises and one Tuesday, so its Thursday half is
-    # given the Tuesday before Thanksgiving, Nov 24; Dec 3 links back to it.
+    # Week 15's lecture is given the Tuesday before Thanksgiving, Nov 24, and
+    # its three exercise days follow: Tue Dec 1, Thu Dec 3 and Fri Dec 4, each
+    # opening with a 15-minute talk. (Dec 1 was planned as a second lecture
+    # until Nov 29.) Dec 1 links the Nov 24 page back; Dec 3 and Dec 4 link the
+    # page written for that second lecture, which is now reading.
     WEEK15A = "/lectures/15-cs326-2026-11-24-exec-and-file-descriptors"
     WEEK15A_LECTURE = (("Lecture · given Nov 24", f"{WEEK15A}/"),
                        ("Slides · given Nov 24", f"{WEEK15A}-slides.html"))
+    WEEK15B = "/lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell"
+    WEEK15B_READING = (("Reading · fork, wait, and the User Shell", f"{WEEK15B}/"),)
 
     # ---- Module 1 : Rust, commands, and the bridges to bare metal ---------
     add(1, 'tuesday', 'Aug 25', 'lecture', 'Building an Operating System, and Your First Rust',
@@ -389,14 +413,12 @@ def sessions():
         links=L(("Midterm 2", "/assignments/midterm-2/"), ("Exam Prep", "/guides/exam-prep/")))
     add(13, 'friday', 'Nov 20', 'holiday', 'No class — exam week')
 
-    add(14, 'tuesday', 'Nov 24', 'lecture', "Week 15's first lecture: exec and File Descriptors",
+    add(14, 'tuesday', 'Nov 24', 'lecture', "Week 15's lecture: exec and File Descriptors",
         links=L(("Watch first · Week 15", "/videos/week15/")))
     add(14, 'thursday', 'Nov 26', 'holiday', 'Thanksgiving — no class')
     add(14, 'friday', 'Nov 27', 'holiday', 'Thanksgiving — no class')
 
-    add(15, 'tuesday', 'Dec 1', 'lecture', 'fork, wait, and the User Shell',
-        links=L(("Watch first · Week 15", "/videos/week15/")))
-    add(15, 'thursday', 'Dec 3', 'exercise', '49k exec · 50k file_descriptors',
+    add(15, 'tuesday', 'Dec 1', 'exercise', '49k exec · 50k file_descriptors',
         exercises=['49k_exec', '50k_file_descriptors'],
         links=L(*WEEK15A_LECTURE,
                 ("Watch first · Week 15", "/videos/week15/"),
@@ -404,15 +426,18 @@ def sessions():
                 ("Video · Four Registers Start It", "/videos/week15-start/"),
                 ("Video · A Slot in Your Table", "/videos/week15-fds/"),
                 ("Video · The Offset Remembers", "/videos/week15-offset/")))
-    add(15, 'friday', 'Dec 4', 'exercise',
-        '51k fork_wait · 52k userland · 53k ship_your_commands',
-        exercises=['51k_fork_wait', '52k_userland', '53k_ship_your_commands'],
-        extra=['54k_elf_loader', '60k_preemption'],
-        links=L(("Extra Credit", "/assignments/extra-credit/"),
-                ("Practice Set 3", "/assignments/practice-set-03/"),
+    add(15, 'thursday', 'Dec 3', 'exercise', '51k fork_wait · 52k userland',
+        exercises=['51k_fork_wait', '52k_userland'],
+        links=L(*WEEK15B_READING,
                 ("Video · One Fork, Two Paths", "/videos/week15-fork/"),
                 ("Video · Exit, Then Wait", "/videos/week15-wait/"),
-                ("Video · New Program, Same Process", "/videos/week15-exec/"),
+                ("Video · New Program, Same Process", "/videos/week15-exec/")))
+    add(15, 'friday', 'Dec 4', 'exercise', '53k ship_your_commands',
+        exercises=['53k_ship_your_commands'],
+        extra=['54k_elf_loader', '60k_preemption'],
+        links=L(*WEEK15B_READING,
+                ("Extra Credit", "/assignments/extra-credit/"),
+                ("Practice Set 3", "/assignments/practice-set-03/"),
                 ("Video · Shipped Without an Edit", "/videos/week15-ship/"),
                 ("Video · From Keypress to Exit", "/videos/week15-long/"),
                 ("Video · Headers Say Where", "/videos/week15-elf/"),
@@ -468,7 +493,9 @@ def main():
             # review) is revision nobody lectures, so it is labeled "Optional
             # reading".
             # Exercise and holiday rows get no page by date; the sessions a
-            # lecture is given away from (Oct 22/23, Dec 3) link it by hand.
+            # lecture is given away from (Oct 22/23, Dec 1) link it by hand, and
+            # Dec 3/4 link the Dec 1 page as "Reading". A short talk deck dated
+            # the row's day comes after the lecture links.
             auto = prep_links(s["date"])
             label = {"lecture": "Lecture",
                      "exam": "Optional reading"}.get(s["type"])
@@ -476,6 +503,9 @@ def main():
                 page = lecture_links(s["date"], label)
                 auto += page
                 attached.update(u.split("/")[1] for t, u in page if t == label)
+            auto += talk_links(s["date"])
+            attached.update(l["url"].strip("/").split("/")[1] for l in s["links"]
+                            if l["url"].startswith("/lectures/") and l["url"].endswith("/"))
             # Internal links are written relative to the site root (no leading
             # slash): docs/index.md sits at the root, so they resolve whether
             # the site is served at a domain root or under a repo subpath.
@@ -521,7 +551,7 @@ def main():
     stray = [p for p in pages if p not in attached]
     print(f"lecture pages attached: {len(attached)} of {len(pages)}")
     for p in stray:
-        print(f"  ! {p}.md is not dated to a lecture or exam row, so no row links it")
+        print(f"  ! {p}.md is not dated to a lecture or exam row, and no row links it")
     print(f"section resources: {have('recording') + have('recordings')} recordings, "
           f"{have('notes')} note sets, {have('summary')} summaries")
     print(f"explainers: {len(EXPLAINERS)}")

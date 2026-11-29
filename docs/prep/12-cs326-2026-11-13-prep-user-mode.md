@@ -55,4 +55,4 @@ Every value that crosses the wall lives in the trapframe for the duration. Forge
 
 ## If you finish early
 
-Work [Week 12 · Problem 3: The two top pages](../lectures/12-cs326-2026-11-10-console-shell-and-user-mode.md#problem-3) and [Problem 4: Where does the program resume?](../lectures/12-cs326-2026-11-10-console-shell-and-user-mode.md#problem-4) on paper; they match Midterm 2's shape. Then start the next prep page, [Prep: Exec and File Descriptors](15-cs326-2026-12-03-prep-exec-and-file-descriptors.md).
+Work [Week 12 · Problem 3: The two top pages](../lectures/12-cs326-2026-11-10-console-shell-and-user-mode.md#problem-3) and [Problem 4: Where does the program resume?](../lectures/12-cs326-2026-11-10-console-shell-and-user-mode.md#problem-4) on paper; they match Midterm 2's shape. Then start the next prep page, for Tuesday, Dec 1: [Prep: exec and File Descriptors](15-cs326-2026-12-01-prep-exec-and-file-descriptors.md).

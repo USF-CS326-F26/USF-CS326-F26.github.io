@@ -7,8 +7,10 @@ hide:
 
 **Exercise:** `53k_ship_your_commands` (one command, end to end) · **Fri Dec 4** · **Length:** 6:45 · **Lecture:** [Week 15 · Friday · `53k` Ship your commands](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#fri-53k) · **Explainer:** [From Keypress to Exit](https://claude.ai/artifact/4UU9Q2pVQT7CVysiv3Bzre)
 
-A narrated walk through the explainer, for after the Dec 1 lecture and before
-Friday's session (Dec 4): the Enter key that ends a command at `$` reaches the
+A narrated walk through the explainer, for before Friday's session (Dec 4),
+to go with the Week 15 reading
+[fork, wait, and the User Shell](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md):
+the Enter key that ends a command at `$` reaches the
 kernel as an interrupt from a device, and from there the CPU moves between the
 kernel and two user programs many times before the next prompt; at each
 crossing a register, a CSR or a table decides where it goes next. The video

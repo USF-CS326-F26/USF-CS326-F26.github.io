@@ -1,20 +1,33 @@
 #!/usr/bin/env python3
-"""Generate docs/assignments/exercises.md from OSlings' info.toml.
+"""Generate docs/assignments/exercises.md, and a page for each released README.
 
 The master exercise table is the most-used page on the site and it must not
 drift from the registry the tool actually reads, nor from the schedule. So it
 is generated from both: exercise names, modes, and extra-credit flags come from
 `info.toml`; the session each exercise is released in comes from
-`gen_schedule.sessions()`.
+`gen_schedule.sessions()`. Extra credit sits in line with its module, marked
+with a star, so the table reads in course order.
+
+Each exercise's README.md, the lesson `oslings lesson` shows, also becomes a
+page of its own, docs/assignments/exercises/<name>.md, linked from the table.
+Those pages are copied from the COURSE repo (`oslings-course`), never from the
+instructor repo: the course repo holds exactly what students have been given,
+and a README is there only once `oslings release` has shipped it. This site
+is public, so that is what keeps a README off it until its release day —
+utils/publish_day.py runs this script right after each release. The starter
+code is never published here.
 
 The registry path defaults to the instructor repo next to this one; override
-with `OSLINGS_INFO=/path/to/info.toml`. Old (pre-rename) exercise names are
-translated through RENAME so the page is correct before and after the OSlings
-repo moves to the `NN<letter>_name` scheme.
+with `OSLINGS_INFO=/path/to/info.toml`. The course repo defaults to
+~/sync/cs326/oslings-course; override with `OSLINGS_COURSE=/path`. Old
+(pre-rename) exercise names are translated through RENAME so the page is
+correct before and after the OSlings repo moves to the `NN<letter>_name`
+scheme.
 
 Run from the site repo root:  python3 utils/gen_exercises.py
 """
 import os
+import re
 import sys
 import tomllib
 from pathlib import Path
@@ -24,7 +37,13 @@ from gen_schedule import sessions, session_label  # noqa: E402
 
 INFO = Path(os.environ.get(
     "OSLINGS_INFO", "/Users/benson/sync/cs326/dev/git/cs326-oslings/info.toml"))
-OUT = Path(__file__).resolve().parent.parent / "docs/assignments/exercises.md"
+COURSE = Path(os.environ.get(
+    "OSLINGS_COURSE", "/Users/benson/sync/cs326/oslings-course"))
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "docs/assignments/exercises.md"
+README_DIR = ROOT / "docs/assignments/exercises"
+EXTRA_PAGE = ROOT / "docs/assignments/extra-credit.md"
+GENERATED = "generated_by: utils/gen_exercises.py"
 
 # Old info.toml name -> new name. Identity for names already renamed.
 RENAME = {
@@ -50,8 +69,18 @@ RENAME = {
     '22_userland': '52k_userland', '25_ship_your_commands': '53k_ship_your_commands',
     '23_elf_loader': '54k_elf_loader', '24_pipes': '55k_pipes',
 }
-EXTRA_CREDIT = {'14c_head', '41k_devices', '47k_file_commands', '54k_elf_loader',
-                '60k_preemption'}
+# Extra credit, with the points the Extra Credit page's table gives each one
+# (main() checks them against that table and warns on any difference).
+EXTRA_CREDIT = {
+    '14c_head': 0.5, '41k_devices': 0.5, '47k_file_commands': 0.5,
+    '54k_elf_loader': 1.0, '55k_pipes': 1.0, '60k_preemption': 0.5,
+}
+# Extra credit with no OSlings exercise at all, so no registry entry and no
+# README: its row is written by hand and links its spec on the Extra Credit page.
+DESIGN_ONLY = {
+    '55k_pipes': ('extra-credit.md#55k', 'design only, no starter',
+                  'shown in office hours'),
+}
 
 WHAT = {
  '00r_hello_rust': 'Bindings, integer types, hex literals, and the numbers a kernel is written in',
@@ -95,8 +124,8 @@ WHAT = {
  '52k_userland': '`exec` as a system call — a shell running in user mode',
  '53k_ship_your_commands': 'Run the commands you wrote in Module 1 on your own kernel',
  '54k_elf_loader': 'Read a real ELF executable — entry point, per-segment permissions, and `.bss`',
- '60k_preemption': 'Timer preemption — a time slice per process, so round robin shares the CPU',
  '55k_pipes': 'Design a pipe: a bounded buffer between two processes (design only)',
+ '60k_preemption': 'Timer preemption — a time slice per process, so round robin shares the CPU',
 }
 MODE = {'test': '`cargo test`', 'build': 'compiles', 'qemu': 'boots in QEMU'}
 
@@ -108,16 +137,11 @@ GROUPS = {
         '`20a_asm_bridge` runs bare metal and is the deadline for a working QEMU '
         '(Thu Oct 1), and `21r_unsafe_bridge` is the last stop before the kernel.'),
  'm2': ('Module 2 — Build the Kernel',
-        'Exercises `30k`–`53k`. From an empty crate to a kernel that boots, pages, '
+        'Exercises `30k`–`60k`. From an empty crate to a kernel that boots, pages, '
         'schedules, takes interrupts, runs a shell, and finally runs your own Module 1 '
         'commands in user mode. Kernel exercises are cumulative: each starts from the '
         'reference version of everything before it, so read the given code before you '
         'write the marker. Later exercises give more code and ask for one focused piece.'),
- 'ec': ('Extra credit',
-        'Optional, released alongside the session listed, and not worked in class. '
-        'Nothing later depends on this code. Each is worth a small amount; extra '
-        'credit is capped at +3% of the course grade. See '
-        '[Extra Credit](extra-credit.md).'),
 }
 
 HEADER = """# All Exercises
@@ -130,18 +154,28 @@ exercise's solution ships with the next release. Two hints ship with each
 exercise; the reference solution ships with the next release
 (`oslings solution <name>`).
 
+An exercise's name links to its README, the lesson `oslings lesson` shows,
+once the exercise is released: each README goes up here on its release day,
+never before. The starter code is not published here; it reaches you through
+OSlings, in class on the class network.
+
+★ marks **extra credit**: optional, released alongside the session listed, and
+worked once that day's core exercises pass. Nothing later depends on it, and
+it is capped at +3% of the course grade. See [Extra Credit](extra-credit.md).
+
 Run one with `oslings run <name>`, or just `oslings` for the full-screen app.
 """
 
+BANNER = """!!! info "Released {when}, in class"
+    This is the README OSlings gives every student for `{name}` (`oslings
+    lesson` shows it). The starter code is not published here: it reaches you
+    through OSlings, in class on the class network.{extra} Back to
+    [All Exercises](../exercises.md).
+"""
 
-def group_of(name, entry, old_file):
-    """'m1' | 'm2' | 'ec'. Extra credit comes from the `extra_credit` flag (new
-    registry), the known EC set, or — old registry only — `part = 3`, except
-    that 53k_ship_your_commands was part 3 there and is core now."""
-    if entry.get('extra_credit') or name in EXTRA_CREDIT:
-        return 'ec'
-    if old_file and entry.get('part') == 3 and name != '53k_ship_your_commands':
-        return 'ec'
+
+def group_of(name):
+    """'m1' | 'm2' — the module a row sits in. Extra credit sits in line."""
     return 'm2' if name[2] == 'k' else 'm1'
 
 
@@ -149,6 +183,117 @@ def order_key(row):
     """Sort table rows by exercise number, then track letter."""
     n = row.split('**')[1]
     return (int(n[:2]), n)
+
+
+def points(p):
+    """0.5 -> "+0.5", 1.0 -> "+1.0" — the Extra Credit page's form."""
+    return f"+{p:.1f}"
+
+
+def check_points():
+    """Warn where EXTRA_CREDIT disagrees with the Extra Credit page's table."""
+    page = EXTRA_PAGE.read_text() if EXTRA_PAGE.exists() else ""
+    listed = dict(re.findall(r"^\| \[`(\w+)`\]\(#\w+\) \|[^|]*\| \+(\d\.\d) \|", page, re.M))
+    for name, p in EXTRA_CREDIT.items():
+        if name not in listed:
+            print(f"  ! {name} is not in the Extra Credit page's table")
+        elif float(listed[name]) != p:
+            print(f"  ! {name}: +{p} here, +{listed[name]} on the Extra Credit page")
+
+
+# ---- README pages ------------------------------------------------------------
+MARKER = re.compile(r"^( *)([-*+]|\d+[.)])( +)(?=\S)")
+FENCE = re.compile(r"^ *(`{3,}|~{3,})")
+
+
+def normalize(md):
+    """Re-indent a README's lists for Python-Markdown, which MkDocs uses.
+
+    The READMEs are written for GitHub's renderer, which nests a list item's
+    content under the item's text: 2 spaces under "- ", 3 under "1. ".
+    Python-Markdown nests by 4, so those nested lists flatten and code blocks
+    in a list item fall out of it. Every line inside a list item is shifted so
+    the item's content starts 4 columns past its marker, a fenced block
+    moving with the item that holds it. And since a list cannot interrupt a
+    paragraph in Python-Markdown, a blank line goes before a top-level list
+    that follows paragraph text directly. Nothing else changes.
+    """
+    out = []
+    stack = []        # open list items: (original content column, new content column)
+    fence = None      # (fence characters, shift) while inside a fenced block
+    prev = "blank"    # "blank" | "list" | "text": what the previous line was
+    for line in md.split("\n"):
+        if fence:
+            seq, shift = fence
+            body = line.lstrip(" ")
+            ind = len(line) - len(body)
+            out.append(" " * max(0, ind + shift) + body if body else line)
+            if body.rstrip() and set(body.rstrip()) == {seq[0]} and len(body.rstrip()) >= len(seq):
+                fence = None
+            continue
+        if not line.strip():
+            out.append("")
+            prev = "blank"
+            continue
+        ind = len(line) - len(line.lstrip(" "))
+        while stack and ind < stack[-1][0]:
+            stack.pop()
+        m = MARKER.match(line)
+        if m:
+            new = stack[-1][1] if stack else ind
+            if not stack and prev == "text":
+                out.append("")
+            stack.append((ind + len(m.group(2)) + len(m.group(3)), new + 4))
+            out.append(" " * new + line[ind:])
+            prev = "list"
+            continue
+        shift = stack[-1][1] - stack[-1][0] if stack else 0
+        out.append(" " * (ind + shift) + line[ind:])
+        if (f := FENCE.match(line)):
+            fence = (f.group(1), shift)
+        prev = "list" if stack else "text"
+    return "\n".join(out)
+
+
+def readme_page(name, text, when):
+    """The site page for one README: its H1, a banner, then the README."""
+    first, _, rest = text.partition("\n")
+    if not first.startswith("# "):
+        raise SystemExit(f"{name}: README.md does not start with an H1")
+    extra = ""
+    if name in EXTRA_CREDIT:
+        extra = (f" It is extra credit, {points(EXTRA_CREDIT[name])}: see\n    "
+                 f"[Extra Credit](../extra-credit.md#{name.split('_')[0]}).")
+    banner = BANNER.format(when=when, name=name, extra=extra)
+    return (f"---\nrender_macros: false\n{GENERATED}\n---\n\n"
+            f"{first}\n\n{banner}\n{normalize(rest.lstrip(chr(10)))}")
+
+
+def write_readmes(names, session):
+    """Write a page for every README in the course repo; drop stale pages.
+
+    Returns the set of exercise names that have a page.
+    """
+    shipped = COURSE / "exercises"
+    if not shipped.is_dir():
+        raise SystemExit(f"no course repo at {COURSE} (set OSLINGS_COURSE)")
+    README_DIR.mkdir(parents=True, exist_ok=True)
+    released = set()
+    for n in names:
+        src = shipped / n / "README.md"
+        if not src.exists():
+            continue
+        when = session.get(n, "")
+        page = readme_page(n, src.read_text(), when or "in class")
+        dst = README_DIR / f"{n}.md"
+        if not dst.exists() or dst.read_text() != page:
+            dst.write_text(page)
+        released.add(n)
+    for old in README_DIR.glob("*.md"):
+        if old.stem not in released and GENERATED in old.read_text():
+            old.unlink()
+            print(f"  removed {old.relative_to(ROOT)}: not in the course repo")
+    return released
 
 
 def main():
@@ -161,21 +306,30 @@ def main():
         for n in s['exercises'] + s['extra']:
             session[n] = session_label(s)
 
-    rows = {'m1': [], 'm2': [], 'ec': []}
+    entries = [(RENAME.get(e['name'], e['name']), e) for e in info['exercises']]
+    released = write_readmes([n for n, _ in entries], session)
+
+    rows = {'m1': [], 'm2': []}
     unknown = []
-    for e in info['exercises']:
-        n = RENAME.get(e['name'], e['name'])
+    for n, e in entries + [(n, None) for n in DESIGN_ONLY]:
         if n not in WHAT:
             unknown.append(n)
-        g = group_of(n, e, old_file)
-        rows[g].append(
-            f"| `{n.split('_')[0]}` | **{n}** | {WHAT.get(n, '')} | "
-            f"{session.get(n, 'TBA')} | {MODE[e['mode']]} |")
+        short = f"`{n.split('_')[0]}`"
+        what = WHAT.get(n, '')
+        if n in EXTRA_CREDIT or (e and e.get('extra_credit')):
+            short += " ★"
+            what = f"*Extra credit, {points(EXTRA_CREDIT.get(n, 0))}.* {what}"
+        if n in DESIGN_ONLY:
+            link, when, passes = DESIGN_ONLY[n]
+            name = f"[**{n}**]({link})"
+        else:
+            when, passes = session.get(n, 'TBA'), MODE[e['mode']]
+            name = (f"[**{n}**](exercises/{n}.md)" if n in released
+                    else f"**{n}** (README on release day)")
+        rows[group_of(n)].append(f"| {short} | {name} | {what} | {when} | {passes} |")
 
     out = [HEADER]
-    for g in ('m1', 'm2', 'ec'):
-        if not rows[g]:
-            continue
+    for g in ('m1', 'm2'):
         title, blurb = GROUPS[g]
         out += [f"\n## {title}\n\n{blurb}\n",
                 "| # | Exercise | What you build | Session | Passes when |",
@@ -194,16 +348,21 @@ the cat sat
 
     OUT.write_text("\n".join(out))
     n = len(info['exercises'])
-    print(f"exercises.md: {n} exercises — Module 1 {len(rows['m1'])}, "
-          f"Module 2 {len(rows['m2'])}, extra credit {len(rows['ec'])}"
+    n_ec = sum(1 for r in rows['m1'] + rows['m2'] if '★' in r)
+    print(f"exercises.md: {n} exercises + {len(DESIGN_ONLY)} design-only — "
+          f"Module 1 {len(rows['m1'])}, Module 2 {len(rows['m2'])}, "
+          f"{n_ec} of them extra credit"
           f"{' (names translated from the old scheme)' if old_file else ''}")
+    print(f"README pages: {len(released)} released (from {COURSE}), "
+          f"{n - len(released)} not yet")
+    check_points()
     unscheduled = [r.split('**')[1] for g in rows.values() for r in g if '| TBA |' in r]
     if unscheduled:
         print(f"  ! not on the schedule: {', '.join(unscheduled)}")
     if unknown:
         print(f"  ! no WHAT blurb for: {', '.join(unknown)}")
     scheduled = set(session)
-    registered = {RENAME.get(e['name'], e['name']) for e in info['exercises']}
+    registered = {n for n, _ in entries}
     for n in sorted(scheduled - registered):
         print(f"  ! scheduled but not in info.toml: {n}")
 

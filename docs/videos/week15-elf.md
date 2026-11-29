@@ -7,8 +7,10 @@ hide:
 
 **Exercise:** `54k_elf_loader` (extra credit) · **Fri Dec 4** · **Length:** 6:25 · **Lecture:** [Week 15 · What a flat image costs](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#deeper-flat) · **Explainer:** [Headers Say Where](https://claude.ai/artifact/9zsP6AY1tpZmeKj5kHqyaL)
 
-A narrated walk through the explainer, for after the Dec 1 lecture and before
-Friday's session (Dec 4), for the extra credit: an ELF file says where its
+A narrated walk through the explainer, for before Friday's session (Dec 4),
+to go with the Week 15 reading
+[fork, wait, and the User Shell](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md),
+for the extra credit: an ELF file says where its
 bytes go. Its header names the program's first instruction and where in the
 file the program headers are, and each loadable program header gives a range
 of the file, an address, a size in memory and permissions. The video reads an

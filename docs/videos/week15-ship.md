@@ -7,8 +7,10 @@ hide:
 
 **Exercise:** `53k_ship_your_commands` · **Fri Dec 4** · **Length:** 6:52 · **Lecture:** [Week 15 · What `oslings ship` does](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#53k-ship) · **Explainer:** [Shipped Without an Edit](https://claude.ai/artifact/CDEnn8ordtoJd4wwSwY2yn)
 
-A narrated walk through the explainer, for after the Dec 1 lecture and before
-Friday's session (Dec 4): a September command compiles twice from one unedited
+A narrated walk through the explainer, for before Friday's session (Dec 4),
+to go with the Week 15 reading
+[fork, wait, and the User Shell](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md):
+a September command compiles twice from one unedited
 source, once for your laptop and once for rv6, and `oslings ship` turns the
 rv6 build into a flat image inside the kernel, which `exec` finds by name. The
 video reads the course's own `wc`, built for the lab's laptop and for rv6,

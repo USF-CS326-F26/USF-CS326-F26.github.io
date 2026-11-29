@@ -7,8 +7,10 @@ hide:
 
 **Exercise:** `60k_preemption` (extra credit) · **Fri Dec 4** · **Length:** 6:36 · **Lecture:** [Week 15 · The scheduler finally has work](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-scheduler) · **Explainer:** [The Timer Takes It Back](https://claude.ai/artifact/HxX9xDiAcyp99Gf7cJvsTb)
 
-A narrated walk through the explainer, for after the Dec 1 lecture and before
-Friday's session (Dec 4), for the extra credit: a timer tick that interrupts
+A narrated walk through the explainer, for before Friday's session (Dec 4),
+to go with the Week 15 reading
+[fork, wait, and the User Shell](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md),
+for the extra credit: a timer tick that interrupts
 user code can take the CPU away from the process that was running. After its
 turn that process stays `Runnable`, and round robin runs the next one. The
 video reads the path a tick takes from a program that never makes a system

@@ -137,9 +137,9 @@ What the alternatives cost:
 |---|---|---|
 | `exec` | [Nov 24: `49k`](15-cs326-2026-11-24-exec-and-file-descriptors.md#thu-49k) | A fresh address space: the image at 0, one stack page holding the strings and a NULL-terminated pointer array, and a trapframe with pc 0, `sp`, argc and argv |
 | File descriptors | [Nov 24: `50k`](15-cs326-2026-11-24-exec-and-file-descriptors.md#thu-50k), [exam](15-cs326-2026-11-24-exec-and-file-descriptors.md#exam-two-tables) | A capability: an index into a per-process table (0, 1, 2 start on the console) pointing into a system-wide one that holds the offset and a count |
-| `fork`, `exit`, `wait` | [Dec 1: `51k`](15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#fri-51k), [orphans](15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#exam-init) | Parent and child resume from one `ecall` with different saved `a0`s; a dead child stays a zombie until `wait` reaps it; an orphan passes to `init` |
-| `fork` + `exec` | [Dec 1: exam](15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#exam-two-calls) | Between the calls a child rearranges its descriptors, so `exec` needs no redirection parameter |
-| Userland | [Dec 1: `52k`](15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#52k-shell), [`init`](15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#exam-init), [unprivileged](15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#exam-shell) | `init` is pid 1, reaper of orphans (rv6 has none); the shell reaches the kernel only through `ecall` |
+| `fork`, `exit`, `wait` | [Week 15 page: `51k`](15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#fri-51k), [orphans](15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#exam-init) | Parent and child resume from one `ecall` with different saved `a0`s; a dead child stays a zombie until `wait` reaps it; an orphan passes to `init` |
+| `fork` + `exec` | [Week 15 page: exam](15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#exam-two-calls) | Between the calls a child rearranges its descriptors, so `exec` needs no redirection parameter |
+| Userland | [Week 15 page: `52k`](15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#52k-shell), [`init`](15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#exam-init), [unprivileged](15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#exam-shell) | `init` is pid 1, reaper of orphans (rv6 has none); the shell reaches the kernel only through `ecall` |
 
 ---
 

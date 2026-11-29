@@ -1,13 +1,13 @@
 # Week 15 · exec and File Descriptors
 
-> **Thu Dec 3** `49k_exec`, `50k_file_descriptors`
+> **Tue Dec 1** `49k_exec`, `50k_file_descriptors`
 >
-> Presented Tue Nov 24 for Thursday Dec 3; Thanksgiving falls between.
-> Read **Essentials** before Nov 24 and again before Dec 3.
+> Presented Tue Nov 24 for Tuesday Dec 1; Thanksgiving falls between.
+> Read **Essentials** before Nov 24 and again before Dec 1.
 > **Going deeper** is optional and is not on the exam.
 
 [Slides](15-cs326-2026-11-24-exec-and-file-descriptors-slides.html){ .md-button }
-[Thursday Dec 3 prep](../prep/15-cs326-2026-12-03-prep-exec-and-file-descriptors.md){ .md-button }
+[Tuesday Dec 1 prep](../prep/15-cs326-2026-12-01-prep-exec-and-file-descriptors.md){ .md-button }
 [Explainers](../videos/week15.md){ .md-button }
 
 ## This week { #this-week }
@@ -17,19 +17,19 @@ programs. Your kernel must start each one by name, pass it the rest of the
 command line, and let it open files. This week builds both halves.
 
 Thanksgiving sits between this lecture and its session, so reread Essentials
-before Dec 3; the Dec 1 lecture walks the prep page. The Final, Tue Dec 8,
+before Dec 1; that session opens with a 15-minute talk. The Final, Tue Dec 8,
 covers all of Essentials; the [two-table design](#exam) is needed only there.
 
-On Thursday Dec 3 you finish `exec`, which builds a fresh address space for a
+On Tuesday Dec 1 you finish `exec`, which builds a fresh address space for a
 named program and hands it its arguments, then give user programs file
-descriptors. By Thursday night, `run cat notes.txt` at the `rv6$` prompt prints
+descriptors. By Tuesday night, `run cat notes.txt` at the `rv6$` prompt prints
 a file that an unprivileged program opened and read for itself.
 
 ---
 
 ## Essentials { #essentials }
 
-### Thursday · `49k` exec { #thu-49k }
+### Tuesday · `49k` exec { #thu-49k }
 
 In `52k` the shell becomes a user program that asks the kernel to start each
 command by name. `49k_exec` builds that start, called for now from the kernel
@@ -45,7 +45,7 @@ kernel answers in `a0` and reaches user memory only through `copyin` and
 
 Unix starts a program with two calls. `fork` copies the running process, and
 `exec` keeps the process but replaces its program: new memory, new code, same
-pid. `fork` arrives on Dec 4.
+pid. `fork` arrives on Dec 3.
 
 #### Programs by name: flat binaries { #49k-flat }
 
@@ -137,7 +137,7 @@ one level up: the trampoline loads all 31 registers, and `sret` drops to user mo
 
 Building can fail: no such program, no free page, more than 16 words counting
 the name, or a word over 63 characters. A failed launch leaves no trace, so in
-`49k` given code releases whatever the build had claimed. On Dec 4 `exec`
+`49k` given code releases whatever the build had claimed. On Dec 3 `exec`
 replaces a running program, and a failed `exec` returns -1 to it. The
 principle becomes an order: build the new world before destroying the old.
 
@@ -146,7 +146,7 @@ principle becomes an order: build the new world before destroying the old.
 > register. A program's first registers come from its trapframe, which starts as
 > zeros, so a value nobody stored arrives as 0.
 
-### Thursday · `50k` File descriptors { #thu-50k }
+### Tuesday · `50k` File descriptors { #thu-50k }
 
 In `53k` your Module 1 `cat` opens a file by name and reads it to the end.
 `50k_file_descriptors` adds the four calls it makes: `open`, `read`, `write`
@@ -254,7 +254,7 @@ interface over very different things, like `07r`'s `Out` trait.
 
 ### For the exam { #exam }
 
-*Not needed on Thursday. On the Final.*
+*Not needed on Tuesday. On the Final.*
 
 **Two tables, not one** · *Final.* Unix splits what rv6 keeps in one entry.
 Each process has a **descriptor table** of pointers into one system-wide
@@ -291,7 +291,7 @@ slot.
 
 ## Going deeper { #deeper }
 
-*Optional. Nothing here is needed on Thursday, and nothing here is on the
+*Optional. Nothing here is needed on Tuesday, and nothing here is on the
 exam.*
 
 ### What a real `exec` puts on the stack { #deeper-real-stack }

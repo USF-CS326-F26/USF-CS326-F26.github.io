@@ -52,7 +52,7 @@ After completing this course you will be able to:
 
 **Tuesday is lecture. Thursday and Friday are exercise sessions, and the
 programming happens there, in the room.** Your time outside class is for
-reading.
+reading. In week 15, Tuesday is an exercise session too; see below.
 
 | Day | Length | Shape |
 |---|---|---|
@@ -70,8 +70,10 @@ row of the [schedule](index.md) with its slides, has three parts:
 
 The lecture cannot cover everything on the page; it covers the Essentials.
 Two weeks shift because of the calendar: week 9's lecture is given on Tuesday,
-October 13 (October 20 is fall break), and week 15's two lectures are given on
-November 24 and December 1.
+October 13 (October 20 is fall break), and week 15's lecture is given on
+November 24. Week 15's Tuesday, December 1 is an exercise day, like Thursday,
+December 3 and Friday, December 4, and each of the three opens with a short
+talk.
 
 Every exercise session has a **Prep page**, linked from its row on the
 [schedule](index.md). It says what you will build, which sections of the
@@ -179,7 +181,7 @@ minutes, and every version of every exercise with its commit, its time and its
 tier — and that is the first thing we will do.
 
 **Five exercise days are dropped**, from anywhere in the semester — five of
-your 24, not a quota per module. They are applied at the end of the term, once
+your 25, not a quota per module. They are applied at the end of the term, once
 every day has closed, and appear in Canvas as days marked excused. Until then
 your running total is computed without them, so it can only go up when they
 land.

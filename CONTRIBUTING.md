@@ -117,20 +117,28 @@ written without a leading slash, so they resolve under a repo subpath too.
   reading**. Only the Dec 8 final review has one; it is read, not lectured,
   and has no deck.
 - An **exercise** row gets its Prep page and no other page by date. Its lecture
-  is the one on that week's Tuesday row, except in the two cases below.
+  is the one on that week's Tuesday row, except in the cases below.
+- Any row gets the short **talk** deck dated that day, if one sits in
+  `docs/talks/`, as **Talk · slides**. Week 15's three exercise days open with
+  one; see "Exercise READMEs on the site" for when a deck may go up.
 
-Two sets of sessions are served by a lecture given in an earlier week, so they
-link it by hand. Week 9's Oct 22 and Oct 23 rows link the Oct 13 page, and
-the Dec 3 row links the Nov 24 page (week 15's first half). The links are
-labeled `Lecture · given Oct 13` and `Slides · given Oct 13` (or `Nov 24`),
-and they come from the `WEEK9_LECTURE` and `WEEK15A_LECTURE` constants at the
-top of `sessions()`. Nothing matches them by date, so rename one of those
-pages and you must update its constant; `check_links.py` catches the dead link
-if you forget.
+Some sessions are served by a lecture given in an earlier week, so they link
+it by hand. Week 9's Oct 22 and Oct 23 rows link the Oct 13 page, and the
+Dec 1 row links the Nov 24 page. The links are labeled `Lecture · given Oct 13`
+and `Slides · given Oct 13` (or `Nov 24`), and they come from the
+`WEEK9_LECTURE` and `WEEK15A_LECTURE` constants at the top of `sessions()`.
+Week 15's Tuesday, Dec 1, was planned as a second lecture and became an
+exercise day on Nov 29 (49k, 50k on Dec 1; 51k, 52k on Dec 3; 53k with 54k and
+60k on Dec 4). Its page stays as reading: the Dec 3 and Dec 4 rows link it as
+`Reading · fork, wait, and the User Shell`, from `WEEK15B_READING`, and
+`check_links.py` accepts a lecture page dated to an exercise row only while a
+row links it this way. Nothing matches these links by date, so rename one of
+those pages and you must update its constant; `check_links.py` catches the
+dead link if you forget.
 
 Day keys are `tuesday`, `thursday`, `friday`. Types are `lecture` (a
-Tuesday), `exercise` (Thursday and Friday sessions), `exam`, and `holiday`
-(including the Friday of an exam week). The `due` string is derived from
+Tuesday), `exercise` (Thursday and Friday sessions, and Week 15's Tuesday,
+Dec 1), `exam`, and `holiday` (including the Friday of an exam week). The `due` string is derived from
 `exercises=` and `extra=` (short forms, e.g. `12c, 13c · 14c extra credit`)
 and rendered as the SUBMIT line. Prep, Lecture and Slides links are found on
 the filesystem by date.
@@ -393,9 +401,12 @@ Filename: `{WW}-cs326-{YYYY-MM-DD}-{kebab-topic}.md` plus a matching
 how `gen_schedule.py` attaches it to that Tuesday's row. `WW` is the
 zero-padded week **the page serves**. That is the same week except in two
 places: the week-9 page is presented Tue Oct 13 (week 8, because Oct 20 is
-fall break), and the two week-15 pages are presented Nov 24 and Dec 1. The
-one page nobody presents is the Dec 8 final review: it is dated the final
-exam's Tuesday, attaches to that row as **Optional reading**, and has no deck.
+fall break), and week 15's first page is presented Nov 24. Week 15's second
+page is dated Dec 1, the lecture it was written for, but Dec 1 became an
+exercise day, so it is read, not presented, and the Dec 3 and Dec 4 rows link
+it by hand. The one page nobody presents is the Dec 8 final review: it is
+dated the final exam's Tuesday, attaches to that row as **Optional reading**,
+and has no deck.
 
 ```markdown
 # Week N · <Title>
@@ -516,7 +527,9 @@ Every exercise session has one page in `docs/prep/`, named
 `gen_schedule.py` can link it and `check_links.py` can insist on it. It is the
 bridge between the week's lecture page and the in-class exercise: students read
 it before the session, and the Tuesday deck ends with a walk-through of both of
-the week's prep pages.
+the week's prep pages. Week 15 has three, Dec 1, Dec 3 and Dec 4, and no
+Tuesday deck walks them: each of those sessions opens with a short talk
+instead.
 
 ```markdown
 # Prep: <Topic> — <short forms, e.g. 12c, 13c (+14c extra credit)>
@@ -585,8 +598,36 @@ voice, with **different examples**. Every page, deck, speaker note, and
 The test: a student who reads only Essentials walks into Thursday ready, and
 the README still has everything left to teach.
 
-The only exception is a walk-through of a shipped solution, linked from its
-session's schedule row: see Solutions.
+There are two exceptions. A walk-through of a shipped solution, linked from
+its session's schedule row: see Solutions. And the READMEs themselves, with
+the short talk decks built from them, which go up on their release day and
+never before: see the next section.
+
+### Exercise READMEs on the site
+
+Every README students have been given is also a page on the site,
+`docs/assignments/exercises/<name>.md`, linked from its row on All Exercises.
+The starter code never is: it reaches students only through OSlings, in class
+on the class network.
+
+- **Source.** `utils/gen_exercises.py` copies each README from the **course
+  repo** (`~/sync/cs326/oslings-course`, or `OSLINGS_COURSE`), never from the
+  instructor repo. The course repo holds exactly what students have, and a
+  README is in it only once `oslings release` has shipped it, so the script
+  cannot publish one early. It re-indents the READMEs' GitHub-style nested
+  lists for Python-Markdown and adds a banner; it changes no words. A README
+  fixed after release has to be fixed in the course repo, as `04r`'s was.
+- **When.** The site is public and deploys on every push to `main`, so a
+  README, or a talk deck drawn from one, is committed only on its release
+  day. Right after `oslings release` at the start of the session, run
+  `~/.venvs/gdb/bin/python utils/publish_day.py "Dec 1"` on `main`. It pulls
+  the course repo, stops unless every exercise of that day has its README
+  there, copies the day's talk deck from `~/sync/cs326/talks/week15/`
+  (outside every repo) into `docs/talks/`, regenerates All Exercises and the
+  schedule, builds strictly, runs the three checks, then commits and pushes.
+  `--dry-run` does everything but commit and push.
+- **Never** stage a README page or a talk deck by hand ahead of its day, and
+  never put a deck in `docs/talks/` before its exercises are released.
 
 ## Formatting conventions
 

@@ -215,9 +215,11 @@
 
 CS 326 Operating Systems · Tuesday, December 1
 
-**Thu Dec 3** `49k_exec`, `50k_file_descriptors` (taught Nov 24) · **Fri Dec 4** `51k_fork_wait`, `52k_userland`, `53k_ship_your_commands` · extra credit `54k_elf_loader`, `60k_preemption`
+<div class="highlight-box">Not presented: Dec 1 became an exercise day, so this deck is reading for Dec 3 and Dec 4.</div>
 
-[The Week 15 page](15-cs326-2026-12-01-fork-wait-and-the-user-shell/): read **Essentials** before Friday. The final is Tuesday, Dec 8.
+**Tue Dec 1** `49k_exec`, `50k_file_descriptors` (taught Nov 24) · **Thu Dec 3** `51k_fork_wait`, `52k_userland` · **Fri Dec 4** `53k_ship_your_commands` · extra credit `54k_elf_loader`, `60k_preemption`
+
+[The Week 15 page](15-cs326-2026-12-01-fork-wait-and-the-user-shell/): read **Essentials** before Thursday. The final is Tuesday, Dec 8.
 
 Notes:
 **Minute plan** (105 minutes)
@@ -249,7 +251,7 @@ Never cut: the eight exam slides, all on the final (Tue Dec 8): recap-two-tables
 
 **Practice Set 3 anchors** (it goes out Fri Dec 4): Part B P4 → recap-two-tables, recap-shared-offset · P5 → recap-shared-offset · Part C P7 → 51k-child · P8 → 51k-scheduler; ↓ Problem 1 drills more · P9 (a) → 51k-zombie, (b) and (c) → exam-init; ↓ Problem 2 drills (c) · Part D P10 → exam-two-calls; ↓ Problem 3 · Part E P12 (b) → exam-sfence; (a) and (c) → exam-sfence's box and the page's exam-retrieval, which point to the Week 7, Week 11 and Week 12 pages · Part F P13 → 53k-layers, exam-long. Part A and P6 → the Nov 24 page.
 
-- **Q:** "Why does today recap a lecture from a week ago?" Thanksgiving fell between Nov 24 and its session, so Thursday's prep walk and the two-table exam slides come today, two days before Thursday.
+- **Q:** "Why does this deck recap a lecture from a week ago?" Thanksgiving fell between Nov 24 and its session, now Tue Dec 1, so that session's prep walk (Before Tuesday) and the two-table exam slides come here.
 
 ---
 
@@ -259,18 +261,18 @@ Never cut: the eight exam slides, all on the final (Tue Dec 8): recap-two-tables
 
 | Day | Exercise | You build | The one idea |
 |---|---|---|---|
-| Thu Dec 3 | `49k_exec` | programs by name | four registers start it |
-| Thu Dec 3 | `50k_file_descriptors` | open, read, write, close | an fd indexes your table |
-| Fri Dec 4 | `51k_fork_wait` | a process tree | the copy differs in one register |
-| Fri Dec 4 | `52k_userland` | `exec` as a system call | replace the program, keep the process |
+| Tue Dec 1 | `49k_exec` | programs by name | four registers start it |
+| Tue Dec 1 | `50k_file_descriptors` | open, read, write, close | an fd indexes your table |
+| Thu Dec 3 | `51k_fork_wait` | a process tree | the copy differs in one register |
+| Thu Dec 3 | `52k_userland` | `exec` as a system call | replace the program, keep the process |
 | Fri Dec 4 | `53k_ship_your_commands` | your September commands | one source, two backends |
 
-<div class="highlight-box">Thursday was taught Nov 24. The final: Tue Dec 8.</div>
+<div class="highlight-box">Dec 1's exercises were taught Nov 24. The final: Tue Dec 8.</div>
 
 Notes:
 - Start from where this goes: the final always asks one long question, one command walked from a keypress to the next prompt. This week supplies its last layers.
 - By Friday night, `$ mycat notes.txt` runs the `cat` you wrote in September on your own kernel. Extra credit `54k_elf_loader` and `60k_preemption` are released Friday too.
-- **Q:** "Why is Thursday not taught today?" It was, on Nov 24. Today recaps its exam part, and Before Thursday walks its prep page near the end.
+- **Q:** "Why are `49k` and `50k` not taught here?" They were, on Nov 24, for their exercise day, Tue Dec 1. This deck recaps their exam part, and Before Tuesday walks their prep page near the end.
 
 ---
 
@@ -309,7 +311,7 @@ open("f") twice          two open files, two offsets, on any system
 rv6, after a fork        the child's offset is a copy: its write can overwrite
 ```
 
-<div class="info-box">Friday's <code>fork</code> copies the file table. In rv6 each offset comes along by value, so parent and child move separately.</div>
+<div class="info-box">Thursday's <code>fork</code> copies the file table. In rv6 each offset comes along by value, so parent and child move separately.</div>
 
 Notes:
 - On the final (the Nov 24 page's exam-shared-offset). This is the bridge into `51k`: "the child's open files are copied" means something different for an offset in rv6 and in Unix.
@@ -320,7 +322,7 @@ Notes:
 
 <!-- .slide: id="fri-51k" -->
 
-## Friday · `51k_fork_wait`: one call, two returns
+## Thursday · `51k_fork_wait`: one call, two returns
 
 `fork` creates a **child**, a copy of the calling **parent**. Both return from the same call, with the same memory; only the return value differs:
 
@@ -574,7 +576,7 @@ C         1      4     slot 0 (P)      C reuses A's slot
 
 <!-- .slide: id="fri-52k" -->
 
-## Friday · `52k_userland`: replace the program, keep the process
+## Thursday · `52k_userland`: replace the program, keep the process
 
 After `fork` the child still runs the shell's code. **`exec`** replaces the program and keeps the process.
 
@@ -802,7 +804,7 @@ Notes:
 - Two of `oslings ship`'s refusals exist only because its output is flat.
 - The image must start at 0 and its entry must be 0, since a flat image has nowhere to record either; `ulib`'s entry macro and the user linker script arrange both.
 - The loader maps every image page alike, `R X U`, so the only page a shipped command can store to is its stack page.
-- **Extra credit · `54k_elf_loader`:** `oslings ship` does rv6's loading ahead of time, and the flat image forgets what the ELF file knew. `54k` moves that job into the kernel, reading the file's own headers at `exec` time, and lifts both limits. Done outside class; not on the exam.
+- **Extra credit · `54k_elf_loader`:** `oslings ship` does rv6's loading ahead of time, and the flat image forgets what the ELF file knew. `54k` moves that job into the kernel, reading the file's own headers at `exec` time, and lifts both limits. Released Fri Dec 4, worked once `53k` passes; not on the exam.
 
 --
 
@@ -850,7 +852,7 @@ On your laptop the `std` prelude supplied it. On the kernel target the crate is 
 <div class="highlight-box"><code>format!</code>, <code>println!</code>, <code>Vec</code> and <code>String</code> do not exist on rv6.</div>
 
 Notes:
-- The compiler error teaches: "cannot find" means the name was never in scope on this target, not a typo. The Dec 4 prep's second question asks this. Its answer gives the size reason: `core`'s `write!` does compile but drags in `core::fmt`, 12–18 KiB. This slide gives the earlier reason: `println!` is `std`'s, and on rv6 it does not exist.
+- The compiler error teaches: "cannot find" means the name was never in scope on this target, not a typo. The Dec 4 prep's Check yourself asks this. Its answer gives the size reason: `core`'s `write!` does compile but drags in `core::fmt`, 12–18 KiB. This slide gives the earlier reason: `println!` is `std`'s, and on rv6 it does not exist.
 - **Q:** "Why does `format!` need an allocator?" It returns a `String`, which lives on the heap, and a shipped command has no heap: its only writable memory is one stack page.
 
 ---
@@ -922,14 +924,14 @@ Notes:
 - `ulib` picks a backend by target; `ship` makes a flat image
 
 Notes:
-- One sentence per bullet, in the order of the page. Every bullet is Friday's or the final's.
-- **Q:** "What should I study for the final from today?" The exam slides, then Practice Set 3 on paper; the page's four problems are the same material.
+- One sentence per bullet, in the order of the page. Every bullet is Thursday's, Friday's or the final's.
+- **Q:** "What should I study for the final from this deck?" The exam slides, then Practice Set 3 on paper; the page's four problems are the same material.
 
 ---
 
 <!-- .slide: id="before-thursday" -->
 
-## [Before Thursday, Dec 3](../prep/15-cs326-2026-12-03-prep-exec-and-file-descriptors/): check yourself
+## [Before Tuesday, Dec 1](../prep/15-cs326-2026-12-01-prep-exec-and-file-descriptors/): check yourself
 
 You build `exec` and file descriptors. Reread the [Nov 24 Essentials](15-cs326-2026-11-24-exec-and-file-descriptors/#essentials) first. Prep: about 55 minutes.
 
@@ -948,18 +950,18 @@ Notes:
 
 <!-- .slide: id="before-friday" -->
 
-## [Before Friday, Dec 4](../prep/15-cs326-2026-12-04-prep-fork-userland-and-ship/): check yourself
+## Before [Thursday, Dec 3](../prep/15-cs326-2026-12-03-prep-fork-and-exec/) and [Friday, Dec 4](../prep/15-cs326-2026-12-04-prep-fork-userland-and-ship/): check yourself
 
-You build `fork`, then `exec` as a system call, then ship your commands. Reread today's Essentials first. Prep: about 80 minutes.
+On Thursday you build `fork`, then `exec` as a system call. On Friday you ship your commands. Read the Week 15 page's Essentials before Thursday. Prep: about 40 minutes each.
 
 **1.** Two processes return from the same `fork` with identical memory. How does each know which it is?
 
 **2.** Your `echo` source has no `#[cfg]`, yet it runs on your laptop and on rv6. Where is the switch, and why is `println!` still forbidden?
 
 Notes:
-- Walk the prep page. What you build: a tree of processes (`fork`, `exit`, `wait`), then `exec` as a system call and the user shell `sh`, then `oslings ship` puts your September commands into the kernel as `myecho`, `mycat` and the rest.
-- The two questions are the prep's own Check yourself; answers are on the prep page. In short: only the saved `a0` differs, 0 in the child and the pid in the parent; the switch is inside `ulib`, chosen by `target_os`, and `println!` does not exist on the `no_std` target (53k-one-thing). Its Mental model is `ls > out.txt` done in the window; exam-two-calls makes the same point with `2>&1`.
-- **Q:** "Is `54k` due Friday?" It is extra credit, released Friday and done outside class, and it is not on the exam.
+- Walk the two prep pages. What you build: on Thursday, a tree of processes (`fork`, `exit`, `wait`), then `exec` as a system call and the user shell `sh`; on Friday, `oslings ship` puts your September commands into the kernel as `myecho`, `mycat` and the rest.
+- The two questions come from the preps' Check yourself, the first for Thursday and the second for Friday; answers are on the prep pages. In short: only the saved `a0` differs, 0 in the child and the pid in the parent; the switch is inside `ulib`, chosen by `target_os`, and `println!` does not exist on the `no_std` target (53k-one-thing). The Thursday prep's Mental model is `ls > out.txt` done in the window; exam-two-calls makes the same point with `2>&1`.
+- **Q:** "Is `54k` due Friday?" It is extra credit, released Friday with `60k` and worked once `53k` passes, and it is not on the exam.
 
 ---
 

@@ -1,8 +1,8 @@
 # Prep: exec and File Descriptors — 49k · 50k
 
-**Session:** Thu Dec 3, 1h45 · **Exercises:** `49k_exec` · `50k_file_descriptors` · **Prep time:** ~55 min · **Lecture:** [Week 15 · exec and File Descriptors](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md)
+**Session:** Tue Dec 1, 1h45 · **Exercises:** `49k_exec` · `50k_file_descriptors` · **Prep time:** ~55 min · **Lecture:** [Week 15 · exec and File Descriptors](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md)
 
-**Back from Thanksgiving.** This session's lecture was Tue Nov 24, before Thanksgiving: reread [Week 15 · Essentials](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#essentials) before class. The Tue Dec 1 lecture also walks this page.
+**Back from Thanksgiving.** This session's lecture was Tue Nov 24, before Thanksgiving: reread [Week 15 · Essentials](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#essentials) before class. The session opens with a 15-minute talk.
 
 ## What you will build
 
@@ -24,9 +24,9 @@ Two focused pieces over given plumbing. For `exec`: a program named at the promp
 | What | Time |
 |---|---|
 | Watch the videos [Strings Above, Pointers Below](../videos/week15-argv.md) (6:18), then [Four Registers Start It](../videos/week15-start.md) (7:00), [A Slot in Your Table](../videos/week15-fds.md) (6:25) and [The Offset Remembers](../videos/week15-offset.md) (6:38). Each video's page links the explainer page it walks through | 26 min |
-| [Week 15 · This week](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#this-week), then [Thursday · `49k` exec](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#thu-49k) through [Programs by name: flat binaries](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#49k-flat) | 3 min |
+| [Week 15 · This week](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#this-week), then [Tuesday · `49k` exec](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#thu-49k) through [Programs by name: flat binaries](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#49k-flat) | 3 min |
 | [Week 15 · Loading more than a page, and where it lands](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#49k-load), [argc and argv, on the new stack](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#49k-argv) and [Starting it, and failing cleanly](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#49k-start) | 6 min |
-| [Week 15 · Thursday · `50k` File descriptors](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#thu-50k) through [The offset makes a descriptor stateful](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#50k-offset) | 4 min |
+| [Week 15 · Tuesday · `50k` File descriptors](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#thu-50k) through [The offset makes a descriptor stateful](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#50k-offset) | 4 min |
 | [Week 15 · `open` and its flags](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#50k-open) and [One read and write path](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#50k-uniform) | 3 min |
 | [Week 15 · For the exam](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#exam). Not needed today; on the Final | 2 min |
 | [rv6 Architecture: Address spaces](../guides/rv6-architecture.md#address-spaces), the user address space and its constants | 3 min |
@@ -59,4 +59,4 @@ The cursor is the only state the kernel keeps between calls; the returned count 
 
 ## If you finish early
 
-Work [Week 15 · Problem 1: Build the argv block](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#problem-1), [Problem 4: Two designs, one fork](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#problem-4) and [Problem 5: Try to forge authority](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#problem-5) on paper, then read xv6 book chapter 1 and chapter 3's "Code: exec" section. Then start Friday's prep page, [Prep: fork, Userland, and Ship](15-cs326-2026-12-04-prep-fork-userland-and-ship.md).
+Work [Week 15 · Problem 1: Build the argv block](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#problem-1), [Problem 4: Two designs, one fork](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#problem-4) and [Problem 5: Try to forge authority](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#problem-5) on paper, then read xv6 book chapter 1 and chapter 3's "Code: exec" section. Then start Thursday's prep page, [Prep: fork, wait, and exec](15-cs326-2026-12-03-prep-fork-and-exec.md).

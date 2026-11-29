@@ -107,7 +107,8 @@ hide:
 </div>
 
 !!! info "How this course runs"
-    **Tuesday is lecture. Thursday and Friday are exercise sessions.** Every
+    **Tuesday is lecture. Thursday and Friday are exercise sessions.** In
+    Week 15, Tuesday is an exercise session too. Every
     line of code in this course is written in the room, on the classroom
     network — join **cs326** and sign in once per laptop at
     [signin.cs326](guides/classroom-network.md). Read the **Prep** page before
@@ -119,7 +120,10 @@ hide:
     Each week's **Lecture** is linked on its Tuesday row and is about that
     week's Thursday and Friday exercises: read its **Essentials** before
     Tuesday. Week 9's lecture is given on Tue Oct 13, before fall break, and
-    its sessions link back to it.
+    its sessions link back to it. Week 15's lecture is given on Tue Nov 24,
+    before Thanksgiving. Its Tue Dec 1, Thu Dec 3 and Fri Dec 4 are exercise
+    sessions, each opening with a short talk: Tuesday's row links back to the
+    lecture, and Thursday's and Friday's rows link their **Reading**.
 
     An **Explainer** on an exercise row is an interactive page, on claude.ai,
     about what that session works with: its exercise, or the `ulib` code it

@@ -18,8 +18,8 @@ the end of the semester.
 | [`14c_head`](#14c) | Fri Sep 25, with `12c`/`13c` | +0.5 | `head -n`: stop early on a line-oriented stream |
 | [`41k_devices`](#41k) | Thu Nov 5, with `40k` | +0.5 | The polled NS16550A UART driver |
 | [`47k_file_commands`](#47k) | Thu Nov 12, with `45k`/`46k` | +0.5 | `touch`, `cat`, `echo >`, `rm`, `rmdir` over your filesystem |
-| [`54k_elf_loader`](#54k) | Fri Dec 4, with `51k`–`53k` | +1.0 | Teach the kernel to read a real ELF executable |
-| [`60k_preemption`](#60k) | Fri Dec 4, with `51k`–`53k` | +0.5 | Let the timer take the CPU away from a user process |
+| [`54k_elf_loader`](#54k) | Fri Dec 4, with `53k` | +1.0 | Teach the kernel to read a real ELF executable |
+| [`60k_preemption`](#60k) | Fri Dec 4, with `53k` | +0.5 | Let the timer take the CPU away from a user process |
 | [`55k_pipes`](#55k) | design-only, no starter | +1.0 | A bounded ring buffer behind two file descriptors, so `a \| b` works |
 
 4.0 points are available; the total is capped at 3.
@@ -121,8 +121,8 @@ An ELF file answers all three. You implement `elf::load`:
 
 About eighty lines. It is exactly what xv6's `exec` does, and after it, the
 kernel loads a real executable format rather than a blob. It is released on
-Friday, December 4 with `51k`–`53k` and builds on `53k`'s finished kernel, so
-start it only once the core exercises for the day pass.
+Friday, December 4 with `53k` and builds on `53k`'s finished kernel, so start
+it only once `53k`, the day's core exercise, passes.
 
 > One detail that trips everyone: `include_bytes!` gives you a byte slice with
 > alignment 1, so you cannot cast it to a header struct and read fields. Read
@@ -156,10 +156,10 @@ few ticks, and after its turn it stays `Runnable` while round robin, your
 CPU in turns, and one stuck program can no longer freeze the machine.
 
 You write `preempt` and its call; everything else is given. It is released on
-Friday, December 4 with `51k`–`53k`, and its prerequisite is `51k_fork_wait`:
+Friday, December 4 with `53k`, and its prerequisite is `51k_fork_wait`:
 do `53k_ship_your_commands` first if you want your own commands to keep
-working. Nothing later depends on it. Like `54k`, start it only once the core
-exercises for the day pass.
+working. Nothing later depends on it. Like `54k`, start it only once `53k`,
+the day's core exercise, passes.
 
 Before you start, the explainer
 [The Timer Takes It Back](https://claude.ai/artifact/HxX9xDiAcyp99Gf7cJvsTb)

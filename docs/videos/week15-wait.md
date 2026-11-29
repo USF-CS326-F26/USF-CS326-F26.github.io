@@ -5,10 +5,12 @@ hide:
 
 # Exit, Then Wait
 
-**Exercise:** `51k_fork_wait` · **Fri Dec 4** · **Length:** 6:31 · **Lecture:** [Week 15 · `exit`, the zombie, and `wait`](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-zombie) · **Explainer:** [Exit, Then Wait](https://claude.ai/artifact/27hUGfhqXxLzZNR4e4eBV4)
+**Exercise:** `51k_fork_wait` · **Thu Dec 3** · **Length:** 6:31 · **Lecture:** [Week 15 · `exit`, the zombie, and `wait`](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-zombie) · **Explainer:** [Exit, Then Wait](https://claude.ai/artifact/27hUGfhqXxLzZNR4e4eBV4)
 
-A narrated walk through the explainer, for after the Dec 1 lecture and before
-Friday's session (Dec 4): `exit` makes a process a Zombie, which never runs
+A narrated walk through the explainer, for before Thursday's session (Dec 3),
+to go with the Week 15 reading
+[fork, wait, and the User Shell](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md):
+`exit` makes a process a Zombie, which never runs
 again, and its slot keeps its pid, its status and its pages until its parent's
 `wait` collects them. The video reads a slot's four states and what moves a
 slot from one to the next, then steps through the example program from One

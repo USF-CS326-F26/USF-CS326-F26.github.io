@@ -5,10 +5,10 @@ hide:
 
 # Strings Above, Pointers Below
 
-**Exercise:** `49k_exec` · **Thu Dec 3** · **Length:** 6:18 · **Lecture:** [Week 15 · argc and argv, on the new stack](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#49k-argv) · **Explainer:** [Strings Above, Pointers Below](https://claude.ai/artifact/9wu81QpguTtcoYAA5GuACC)
+**Exercise:** `49k_exec` · **Tue Dec 1** · **Length:** 6:18 · **Lecture:** [Week 15 · argc and argv, on the new stack](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#49k-argv) · **Explainer:** [Strings Above, Pointers Below](https://claude.ai/artifact/9wu81QpguTtcoYAA5GuACC)
 
 A narrated walk through the explainer, for after the Nov 24 lecture and before
-Thursday's session (Dec 3): `exec` copies the command line onto the new
+Tuesday's session (Dec 1): `exec` copies the command line onto the new
 program's stack from the top down, each string below the last, then an array
 of pointers to them, and the program finds its arguments through that array.
 The video reads the two kinds of data that end up on the stack page, then

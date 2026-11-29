@@ -346,7 +346,7 @@ out in an exercise session.
 | Aug 27 – Sep 25 | `00r`–`13c` (Rust and command exercises) | stable Rust only |
 | **Thu Oct 1** | `20a_asm_bridge` | **stable + RISC-V target + QEMU** |
 | Oct 2 onward | `21r`, kernel `30k`–`48k` | nightly + RISC-V target + QEMU |
-| Dec 3 onward | `49k`–`53k`, `oslings ship` | same, plus the stable RISC-V target for `commands/` |
+| Dec 1 onward | `49k`–`53k`, `oslings ship` | same, plus the stable RISC-V target for `commands/` |
 
 **October 1 is the hard deadline.** `20a_asm_bridge` is `mode = "qemu"` in
 `info.toml`: it builds `asmlab/` for `riscv64gc-unknown-none-elf` and boots it

@@ -18,13 +18,15 @@ Seven checks:
      "Slides" link, and the final-exam row (Dec 8) has an "Optional reading"
      link — the page read in place of a lecture that week
   5. every docs/lectures/*.md is dated, by its filename, to a lecture or exam
-     row in gen_schedule.sessions(), since that is the only way a page reaches
-     the schedule
+     row in gen_schedule.sessions(), since that is how a page reaches the
+     schedule — or, when its day became an exercise day (Dec 1), some row
+     links it by hand
   6. every prep page's **Lecture:** header cites docs/lectures pages that exist
      and whose WW prefix is the prep page's own WW
-  7. every relative link in docs/lectures/*-slides.html (href and src
-     attributes, and markdown links in the slide source) resolves inside the
-     built site/; #fragments are ignored, and http(s)/mailto links skipped
+  7. every relative link in docs/lectures/*-slides.html and the short talk
+     decks in docs/talks/ (href and src attributes, and markdown links in the
+     slide source) resolves inside the built site/; #fragments are ignored,
+     and http(s)/mailto links skipped
 
 Run after `mkdocs build`:  python3 utils/check_links.py
 """
@@ -40,6 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 PREP = ROOT / "docs/prep"
 LECTURES = ROOT / "docs/lectures"
+TALKS = ROOT / "docs/talks"
 MONTHS = {m: i for i, m in enumerate(
     ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
@@ -149,8 +152,13 @@ else:
     no_prep = []
 
 # Lecture pages: the schedule attaches a page only to the lecture or exam row
-# of its date, so a page dated to any other day never appears on it.
+# of its date, so a page dated to any other day never appears on it — unless a
+# row links it by hand, as Dec 3 and Dec 4 link the Dec 1 page, whose lecture
+# became an exercise day.
 row_type = {stamp(s["date"]): (s["type"], s["day"], s["date"]) for s in sessions()}
+linked_by_hand = {l["url"].strip("/").split("/")[1]
+                  for s in sessions() for l in s["links"]
+                  if l["url"].startswith("/lectures/") and l["url"].endswith("/")}
 lecture_pages = sorted(LECTURES.glob("*.md"))
 bad_lec = []
 for md in lecture_pages:
@@ -161,9 +169,10 @@ for md in lecture_pages:
     st = m.group(2)
     if st not in row_type:
         bad_lec.append(f"{md.name}: {st} is not a session date")
-    elif row_type[st][0] not in ("lecture", "exam"):
+    elif row_type[st][0] not in ("lecture", "exam") and md.stem not in linked_by_hand:
         typ, day, date = row_type[st]
-        bad_lec.append(f"{md.name}: {date} is a {day} {typ} row, not a lecture or exam")
+        bad_lec.append(f"{md.name}: {date} is a {day} {typ} row, not a lecture or "
+                       f"exam, and no row links it")
 print(f"lecture pages checked: {len(lecture_pages)}")
 if bad_lec:
     print(f"\n{len(bad_lec)} lecture page(s) not dated to a lecture or exam row:")
@@ -199,8 +208,9 @@ if bad_cite:
         print(f"  {b}")
 
 
-# Decks: MkDocs copies docs/lectures/*-slides.html to site/lectures/ untouched,
-# so their links are relative to site/lectures/ and nothing else checks them.
+# Decks: MkDocs copies docs/lectures/*-slides.html to site/lectures/ (and the
+# talk decks to site/talks/) untouched, so their links are relative to that
+# folder and nothing else checks them.
 def blank(s):
     """`s` as spaces, newlines kept, so offsets and line numbers still hold."""
     return re.sub(r"[^\n]", " ", s)
@@ -213,11 +223,11 @@ FENCE = re.compile(r"^[ \t]*```.*?^[ \t]*```[^\n]*$", re.S | re.M)
 INLINE = re.compile(r"`[^`\n]*`")
 SKIP = ("http://", "https://", "mailto:", "//", "javascript:", "data:")
 site_root = os.path.normpath(SITE)
-deck_base = os.path.join(site_root, "lectures")
 
-decks = sorted(LECTURES.glob("*-slides.html"))
+decks = sorted(LECTURES.glob("*-slides.html")) + sorted(TALKS.glob("*-slides.html"))
 bad_deck, n_deck = [], 0
 for deck in decks:
+    deck_base = os.path.join(site_root, deck.parent.name)
     text = deck.read_text()
     # Inside the slide source, code is code: `v[i](x)` or a pasted <a href> in a
     # fence is not a link. Blank it out (same length) before looking.

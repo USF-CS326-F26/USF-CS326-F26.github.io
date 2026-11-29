@@ -5,10 +5,10 @@ hide:
 
 # Four Registers Start It
 
-**Exercise:** `49k_exec` · **Thu Dec 3** · **Length:** 7:00 · **Lecture:** [Week 15 · Starting it, and failing cleanly](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#49k-start) · **Explainer:** [Four Registers Start It](https://claude.ai/artifact/GxrSkCV5ddu56RuJchdfwC)
+**Exercise:** `49k_exec` · **Tue Dec 1** · **Length:** 7:00 · **Lecture:** [Week 15 · Starting it, and failing cleanly](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#49k-start) · **Explainer:** [Four Registers Start It](https://claude.ai/artifact/GxrSkCV5ddu56RuJchdfwC)
 
 A narrated walk through the explainer, for after the Nov 24 lecture and before
-Thursday's session (Dec 3): a new program has nothing to resume, so it starts
+Tuesday's session (Dec 1): a new program has nothing to resume, so it starts
 from its trapframe; `exec` leaves values there, and the given return path loads
 every register from it and drops into user mode. The video reads an example
 program's address space, top to bottom, then steps through one command that

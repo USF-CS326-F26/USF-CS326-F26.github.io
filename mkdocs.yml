@@ -193,8 +193,9 @@ nav:
       - "Nov 6 · Prep: Boot to Life, Traps, and Interrupts — 42k · 43k · 44k": prep/11-cs326-2026-11-06-prep-boot-to-life-traps-and-interrupts.md
       - "Nov 12 · Prep: The Console and the Kernel Shell — 45k · 46k": prep/12-cs326-2026-11-12-prep-console-and-shell.md
       - "Nov 13 · Prep: User Mode — 48k": prep/12-cs326-2026-11-13-prep-user-mode.md
-      - "Dec 3 · Prep: exec and File Descriptors — 49k · 50k": prep/15-cs326-2026-12-03-prep-exec-and-file-descriptors.md
-      - "Dec 4 · Prep: fork, the User Shell, and Your Commands — 51k · 52k · 53k": prep/15-cs326-2026-12-04-prep-fork-userland-and-ship.md
+      - "Dec 1 · Prep: exec and File Descriptors — 49k · 50k": prep/15-cs326-2026-12-01-prep-exec-and-file-descriptors.md
+      - "Dec 3 · Prep: fork, wait, and exec — 51k · 52k": prep/15-cs326-2026-12-03-prep-fork-and-exec.md
+      - "Dec 4 · Prep: Ship Your Commands — 53k": prep/15-cs326-2026-12-04-prep-fork-userland-and-ship.md
   - Lectures:
       - "Aug 25 · Week 1 · Building an Operating System, and Your First Rust": lectures/01-cs326-2026-08-25-building-an-os-and-first-rust.md
       - "Aug 25 · Slides": lectures/01-cs326-2026-08-25-building-an-os-and-first-rust-slides.html

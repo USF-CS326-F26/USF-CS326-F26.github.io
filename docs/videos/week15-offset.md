@@ -5,10 +5,10 @@ hide:
 
 # The Offset Remembers
 
-**Exercise:** `50k_file_descriptors` · **Thu Dec 3** · **Length:** 6:38 · **Lecture:** [Week 15 · The offset makes a descriptor stateful](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#50k-offset) · **Explainer:** [The Offset Remembers](https://claude.ai/artifact/EFC9tRmj3c5EazoUMoQN8z)
+**Exercise:** `50k_file_descriptors` · **Tue Dec 1** · **Length:** 6:38 · **Lecture:** [Week 15 · The offset makes a descriptor stateful](../lectures/15-cs326-2026-11-24-exec-and-file-descriptors.md#50k-offset) · **Explainer:** [The Offset Remembers](https://claude.ai/artifact/EFC9tRmj3c5EazoUMoQN8z)
 
 A narrated walk through the explainer, for after the Nov 24 lecture and before
-Thursday's session (Dec 3): the place a descriptor has reached in its file is
+Tuesday's session (Dec 1): the place a descriptor has reached in its file is
 kept in its entry in the process's file table, and each `read` starts there.
 The video reads where that place is kept, then steps through the given `cat`
 reading an example file under `cargo run`, one system call at a time, watching

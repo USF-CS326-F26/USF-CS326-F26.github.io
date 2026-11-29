@@ -215,9 +215,9 @@
 
 CS 326 Operating Systems · Tuesday, November 24
 
-**Thu Dec 3** `49k_exec`, `50k_file_descriptors`
+**Tue Dec 1** `49k_exec`, `50k_file_descriptors`
 
-[The Week 15 page](15-cs326-2026-11-24-exec-and-file-descriptors/): Thanksgiving falls between today and Dec 3, so read **Essentials** now and again before the session.
+[The Week 15 page](15-cs326-2026-11-24-exec-and-file-descriptors/): Thanksgiving falls between today and Dec 1, so read **Essentials** now and again before the session.
 
 Notes:
 **Minute plan** (105 minutes; the session is Thu Dec 3, nine days and Thanksgiving away)
@@ -265,21 +265,21 @@ Never cut: exam-two-tables, exam-shared-offset and exam-refcount (On the Final).
 
 | Day | Exercise | You build | The one idea |
 |---|---|---|---|
-| Thu Dec 3 | `49k_exec` | `exec`: a program by name, with its arguments | a program starts from the registers you stored |
-| Thu Dec 3 | `50k_file_descriptors` | `open`, `read`, `write` and `close` for user programs | the offset is a descriptor's state |
+| Tue Dec 1 | `49k_exec` | `exec`: a program by name, with its arguments | a program starts from the registers you stored |
+| Tue Dec 1 | `50k_file_descriptors` | `open`, `read`, `write` and `close` for user programs | the offset is a descriptor's state |
 
-<div class="highlight-box">Thanksgiving: no sessions Nov 26–27, so reread Essentials before Dec 3. Everything today except the ↓ slides is on the Final, Tue Dec 8.</div>
+<div class="highlight-box">Thanksgiving: no sessions Nov 26–27, so reread Essentials before Dec 1. Everything today except the ↓ slides is on the Final, Tue Dec 8.</div>
 
 Notes:
 - Start from where this goes: in `53k` the `cat` and `wc` you wrote in Module 1 run on rv6 as ordinary user programs. The kernel must start each one by name, pass it the rest of the command line, and let it open files.
-- By Thursday night, Dec 3: `run cat notes.txt` at the `rv6$` prompt prints a file that an unprivileged program opened and read for itself.
-- **Q:** "Why is this lecture nine days before its session?" Thanksgiving takes Nov 26 and 27, and the Dec 1 lecture needs all its time for Friday Dec 4's exercises. So today teaches Thursday, and Dec 1 walks Thursday's prep.
+- By Tuesday night, Dec 1: `run cat notes.txt` at the `rv6$` prompt prints a file that an unprivileged program opened and read for itself.
+- **Q:** "Why is this lecture a week before its session?" Thanksgiving takes Nov 26 and 27, and today is Week 15's only lecture: Dec 1, Dec 3 and Dec 4 are exercise days, each opening with a 15-minute talk.
 
 ---
 
 <!-- .slide: id="thu-49k" -->
 
-# Part I · Thursday Dec 3
+# Part I · Tuesday Dec 1
 
 ## `49k_exec`: where `48k` left you
 
@@ -304,15 +304,15 @@ Notes:
 
 | Call | What it does | When |
 |---|---|---|
-| `fork` | copies the running process | Dec 4, `51k` |
-| `exec` | keeps the process but replaces its program: new memory, new code, same pid | Thursday, `49k` |
+| `fork` | copies the running process | Dec 3, `51k` |
+| `exec` | keeps the process but replaces its program: new memory, new code, same pid | Tuesday, `49k` |
 
-On Thursday the kernel shell's `run` calls `exec`, and the program gets a brand-new process. From Dec 4, a running program calls `exec` to replace itself.
+On Tuesday the kernel shell's `run` calls `exec`, and the program gets a brand-new process. From Dec 3, a running program calls `exec` to replace itself.
 
 Notes:
 - Read `exec` as "same process, new program": the PCB and the pid stay, and everything the old program had in memory goes.
-- In `49k` nothing is replaced yet: the process is new, so a failure has nothing to protect. That changes on Dec 4 (49k-fail).
-- **Q:** "Why two calls, not one that makes a process running a new program?" Dec 1 answers it for the Final. In short: between the two calls the child can rearrange its own descriptors, and today's lowest-free-slot rule (50k-table) is how.
+- In `49k` nothing is replaced yet: the process is new, so a failure has nothing to protect. That changes on Dec 3 (49k-fail).
+- **Q:** "Why two calls, not one that makes a process running a new program?" The Dec 3 reading (fork, wait, and the User Shell) answers it for the Final. In short: between the two calls the child can rearrange its own descriptors, and today's lowest-free-slot rule (50k-table) is how.
 
 ---
 
@@ -363,8 +363,8 @@ virtual       0x0000          0x1000           0x2000          (all R X U)
 Zeroing matters: the allocator hands out pages as their last owner left them.
 
 Notes:
-- The loader is given on Thursday: you read it, not write it. The arithmetic is yours: 10,000 = 2 × 4,096 + 1,808, so three pages, and the last one's tail is 4,096 − 1,808 = 2,288 bytes.
-- Week 7's free list never zeroes a page (32k-building): a page fresh from it may hold another process's bytes, or the kernel's. The Dec 3 prep's third question is this slide.
+- The loader is given on Tuesday: you read it, not write it. The arithmetic is yours: 10,000 = 2 × 4,096 + 1,808, so three pages, and the last one's tail is 4,096 − 1,808 = 2,288 bytes.
+- Week 7's free list never zeroes a page (32k-building): a page fresh from it may hold another process's bytes, or the kernel's. The Dec 1 prep's third question is this slide.
 - ↓ below: why the loader ends with `fence.i` (optional).
 - **Q:** "What if the image is exactly 8,192 bytes?" Two full pages and no tail: the loop stops after the second page, and no third page is allocated.
 
@@ -454,7 +454,7 @@ Suppose the program table held a 12,500-byte program. For each access it makes, 
 
 Notes:
 - The strings go first because the array holds their addresses, all of them user virtual addresses, written through `copyout`. C arrays carry no length, hence the NULL, and 16 is the calling convention's rule for `sp` (week 6).
-- The layout is given code on Thursday; the Final asks you to draw it. PS3 Problem 2 is this shape with `echo hi`.
+- The layout is given code on Tuesday; the Final asks you to draw it. PS3 Problem 2 is this shape with `echo hi`.
 - ↓ below: what a real `exec` puts on the stack, then Problem 1 (build the argv block).
 - **Q:** "What is `argv[0]`?" The program's own name. The name counts, so `run echo pie is good` has argc 4, and a program that walks its arguments starts at `argv[1]`.
 
@@ -532,12 +532,12 @@ Notes:
 
 Building can fail: no such program, no free page, more than 16 words counting the name, or a word over 63 characters.
 
-- **Thursday:** the process is brand new; given code releases what the build claimed.
-- **From Dec 4:** `exec` replaces a *running* program and returns -1 when it fails, so the principle becomes an order: build the new world before destroying the old.
+- **Tuesday:** the process is brand new; given code releases what the build claimed.
+- **From Dec 3:** `exec` replaces a *running* program and returns -1 when it fails, so the principle becomes an order: build the new world before destroying the old.
 
 Notes:
 - At the prompt, `run nosuch` prints `run: no such program: nosuch` and suggests `progs`; an over-long argument prints `run: could not start the program`. Either way nothing is left behind, not even a page.
-- On Dec 4, destroying first fails the worst way: a failed lookup would leave a process with no memory and nothing to return -1 to. PS3 Problem 1 asks for the order.
+- On Dec 3, destroying first fails the worst way: a failed lookup would leave a process with no memory and nothing to return -1 to. PS3 Problem 1 asks for the order.
 - ↓ below: Linux's point of no return (optional).
 - **Q:** "Does a failed launch use up a pid?" Yes. The process, pid included, is claimed before the build starts, and week 9's rule holds: slots are recycled, pids never are.
 
@@ -573,7 +573,7 @@ Notes:
 
 <!-- .slide: id="thu-50k" -->
 
-# Part II · Thursday Dec 3
+# Part II · Tuesday Dec 1
 
 ## `50k_file_descriptors`: a descriptor is a small integer
 
@@ -603,7 +603,7 @@ rv6 opens 0, 1 and 2 on the console in each new process: standard input, output 
 Notes:
 - The buffer check is week 7's: the kernel refuses a user pointer to a page without U. The kernel treats none of 0, 1 and 2 specially: fd 1 is just where each process finds the console.
 - ↓ below: capabilities and ambient authority, then Problem 5 (try to forge authority).
-- **Q:** "Can a child use its parent's fd 3?" Only by inheriting it: from Dec 4, `fork` copies the table, so the child starts with the same descriptors. A number alone grants nothing.
+- **Q:** "Can a child use its parent's fd 3?" Only by inheriting it: from Dec 3, `fork` copies the table, so the child starts with the same descriptors. A number alone grants nothing.
 
 --
 
@@ -665,7 +665,7 @@ A new descriptor takes the lowest free slot, and that is a promise: close 0, the
 
 Notes:
 - An entry records what is open, which inode, the offset, and whether reads and writes are allowed. The next two slides are about the offset.
-- The lowest-free-slot promise lets a program choose which number a new file gets: close that number first, as the slide does with 0. Dec 1 builds on it.
+- The lowest-free-slot promise lets a program choose which number a new file gets: close that number first, as the slide does with 0. The Dec 3 reading builds on it.
 - **Q:** "Is this table in the kernel's memory or the program's?" The kernel's: it lives in the PCB, which no user page maps. The program holds only the number.
 
 ---
@@ -802,7 +802,7 @@ User-mode `cat` makes the same two calls for every chunk: `read` on fd 3, `write
 
 Notes:
 - One small interface over very different things, like `07r`'s `Out` trait: the caller holds the interface, and what sits behind it varies.
-- `run cat notes.txt` on Thursday night is the demo: the same two calls, one landing on a file and one on the console.
+- `run cat notes.txt` on Tuesday night is the demo: the same two calls, one landing on a file and one on the console.
 - **Q:** "Where does the choice of console or file live, then?" In the kernel, once inside `read` and once inside `write`. Every program gets the same two calls, so no program branches.
 
 ---
@@ -838,7 +838,7 @@ child   fd 4 --+
 rv6 keeps the whole entry in each process: no middle table.
 
 Notes:
-- On the Final, Tue Dec 8; not needed on Thursday. PS3 Problem 4 is this diagram, traced through `open`, `dup`, `fork` and `close`.
+- On the Final, Tue Dec 8; not needed on Tuesday. PS3 Problem 4 is this diagram, traced through `open`, `dup`, `fork` and `close`.
 - Three levels: the descriptor (per process), the open file (shared: offset, mode, count), and the inode (the file itself). Two separate `open`s of one file share only the inode.
 - **Q:** "Why does Unix need the middle table at all?" So that two descriptors can share one offset: the next slide. rv6's single table cannot share, because each slot holds its own copy of the entry.
 
@@ -931,16 +931,16 @@ Notes:
 - On the Final: two tables, a shared offset, reference counts
 
 Notes:
-- One sentence per bullet, in the order of the page. The last bullet is the exam part; the rest is Thursday's work and the Final's program-loading and descriptor scope.
-- **Q:** "What should I do before Dec 3?" Reread Essentials, then the prep page, which the Dec 1 lecture walks. The page's Problems 1 and 3 are the best rehearsal.
+- One sentence per bullet, in the order of the page. The last bullet is the exam part; the rest is Tuesday's work and the Final's program-loading and descriptor scope.
+- **Q:** "What should I do before Dec 1?" Reread Essentials, then the prep page. The page's Problems 1 and 3 are the best rehearsal.
 
 ---
 
 <!-- .slide: id="before-dec-3" -->
 
-## [Before Dec 3](../prep/15-cs326-2026-12-03-prep-exec-and-file-descriptors/): check yourself
+## [Before Dec 1](../prep/15-cs326-2026-12-01-prep-exec-and-file-descriptors/): check yourself
 
-You build `exec` for programs by name, with arguments, then file descriptors for user programs. Prep: about 55 minutes, after rereading Essentials; the Dec 1 lecture walks it.
+You build `exec` for programs by name, with arguments, then file descriptors for user programs. Prep: about 55 minutes, after rereading Essentials.
 
 **1.** `run wc -l notes.txt`. What are `a0` and `a1` at the first instruction, and what is at `argv[3]`?
 
@@ -949,9 +949,9 @@ You build `exec` for programs by name, with arguments, then file descriptors for
 **3.** A 5,000-byte program loads onto two pages. Why zero the second page before copying the last 904 bytes?
 
 Notes:
-- No prep walk today: Thanksgiving and nine days pass before Dec 3, so the Dec 1 lecture walks the prep page. Show the questions and leave them up; each lands on a slide from today (49k-argv, 50k-fd, 49k-load).
-- The three questions are the prep's own Check yourself; answers are on the prep page. Question 1 is on paper: `wc` joins the program table only in `53k`, so on Dec 3 `run wc` says no such program. `run echo a b` shows the same layout (argc 3).
-- **Q:** "Do I need `fork` for Thursday?" No. `fork` is Friday Dec 4's `51k`. On Thursday the kernel shell's `run` calls `exec` directly.
+- No prep walk today: Dec 1 is a week away, past Thanksgiving. Show the questions and leave them up; each lands on a slide from today (49k-argv, 50k-fd, 49k-load).
+- The three questions are the prep's own Check yourself; answers are on the prep page. Question 1 is on paper: `wc` joins the program table only in `53k`, so on Dec 1 `run wc` says no such program. `run echo a b` shows the same layout (argc 3).
+- **Q:** "Do I need `fork` for Tuesday?" No. `fork` is Thursday Dec 3's `51k`. On Tuesday the kernel shell's `run` calls `exec` directly.
 
 ---
 
@@ -959,11 +959,14 @@ Notes:
 
 ## Next week
 
-[Week 15 · fork, wait, and the User Shell](15-cs326-2026-12-01-fork-wait-and-the-user-shell/) (Tuesday, Dec 1), for Friday Dec 4. Read its Essentials before Tuesday.
+Three exercise days, each opening with a 15-minute talk:
+
+- **Tue Dec 1** `49k`, `50k`: today's Essentials.
+- **Thu Dec 3** `51k`, `52k` and **Fri Dec 4** `53k`: [Week 15 · fork, wait, and the User Shell](15-cs326-2026-12-01-fork-wait-and-the-user-shell/). Read its Essentials before Thursday.
 
 Notes:
-- The Dec 1 lecture also walks the Dec 3 prep, since today could not. The Final is Tue Dec 8, in this room, in the Tuesday slot.
-- **Q:** "Are there sessions over Thanksgiving?" No: Thu Nov 26 and Fri Nov 27 have none. The next session is Thu Dec 3.
+- There is no Dec 1 lecture: today is Week 15's only one. The Final is Tue Dec 8, in this room, in the Tuesday slot.
+- **Q:** "Are there sessions over Thanksgiving?" No: Thu Nov 26 and Fri Nov 27 have none. The next session is Tue Dec 1.
                 </textarea>
             </section>
         </div>

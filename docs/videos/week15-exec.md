@@ -5,10 +5,12 @@ hide:
 
 # New Program, Same Process
 
-**Exercise:** `52k_userland` · **Fri Dec 4** · **Length:** 6:51 · **Lecture:** [Week 15 · Replace the program, keep the process](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#52k-exec) · **Explainer:** [New Program, Same Process](https://claude.ai/artifact/Ag7YkojbjxoChZo8SP5QiX)
+**Exercise:** `52k_userland` · **Thu Dec 3** · **Length:** 6:51 · **Lecture:** [Week 15 · Replace the program, keep the process](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#52k-exec) · **Explainer:** [New Program, Same Process](https://claude.ai/artifact/Ag7YkojbjxoChZo8SP5QiX)
 
-A narrated walk through the explainer, for after the Dec 1 lecture and before
-Friday's session (Dec 4): `exec` keeps the process and gives it a new program,
+A narrated walk through the explainer, for before Thursday's session (Dec 3),
+to go with the Week 15 reading
+[fork, wait, and the User Shell](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md):
+`exec` keeps the process and gives it a new program,
 and `sh` runs every command by forking, letting the child `exec`, and waiting.
 The video reads one process part by part, its slot and the pages it points at,
 then steps through one line the lab typed at `sh`'s `$` prompt under

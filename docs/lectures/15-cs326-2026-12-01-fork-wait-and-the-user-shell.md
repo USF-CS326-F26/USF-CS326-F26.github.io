@@ -1,15 +1,17 @@
 # Week 15 · fork, wait, and the User Shell
 
-> **Thu Dec 3** `49k_exec`, `50k_file_descriptors` · **Fri Dec 4** `51k_fork_wait`, `52k_userland`, `53k_ship_your_commands` · extra credit `54k_elf_loader`, `60k_preemption`
+> **Tue Dec 1** `49k_exec`, `50k_file_descriptors` · **Thu Dec 3** `51k_fork_wait`, `52k_userland` · **Fri Dec 4** `53k_ship_your_commands` · extra credit `54k_elf_loader`, `60k_preemption`
 >
-> Thursday's exercises were taught Tue Nov 24, in
+> This page was written for a Tue Dec 1 lecture. Dec 1 became an exercise day
+> instead, for `49k` and `50k`, which were taught Tue Nov 24 in
 > [Week 15 · exec and File Descriptors](15-cs326-2026-11-24-exec-and-file-descriptors.md).
-> This page is for Friday.
-> Read **Essentials** before Tuesday: it is what Friday assumes.
+> So this page is the reading for Thursday's session (`51k`, `52k`) and
+> Friday's (`53k`, with extra credit `54k` and `60k`).
+> Read **Essentials** before Thursday. Each session opens with a 15-minute talk.
 > **Going deeper** is optional and is not on the exam.
 
 [Slides](15-cs326-2026-12-01-fork-wait-and-the-user-shell-slides.html){ .md-button }
-[Thursday prep](../prep/15-cs326-2026-12-03-prep-exec-and-file-descriptors.md){ .md-button }
+[Thursday prep](../prep/15-cs326-2026-12-03-prep-fork-and-exec.md){ .md-button }
 [Friday prep](../prep/15-cs326-2026-12-04-prep-fork-userland-and-ship.md){ .md-button }
 [Explainers](../videos/week15.md){ .md-button }
 
@@ -19,22 +21,22 @@ The final, Tue Dec 8, always asks one long question: walk one command
 through the whole system, from a keypress to the next prompt. This week
 supplies the last layers of that walk.
 
-Thursday rests on the Nov 24 lecture, where `exec` starts a program by name
-and a file descriptor indexes a table of open files. Reread
-[its Essentials](15-cs326-2026-11-24-exec-and-file-descriptors.md#essentials)
-before Thursday.
+The session on Tuesday, Dec 1, rests on the Nov 24 lecture, where `exec`
+starts a program by name and a file descriptor indexes a table of open files.
+Reread [its Essentials](15-cs326-2026-11-24-exec-and-file-descriptors.md#essentials)
+before Tuesday.
 
-On Friday, `fork` copies a running process, `exit` and `wait` hand its result
+On Thursday, `fork` copies a running process, `exit` and `wait` hand its result
 back, and the round robin from `36k` finally has two processes to choose
-between. Then `exec` becomes a system call and the shell leaves the kernel. By
-Friday night, `$ mycat notes.txt` runs the `cat` you wrote in September on your
-own kernel.
+between. Then `exec` becomes a system call and the shell leaves the kernel.
+On Friday you ship your commands. By Friday night, `$ mycat notes.txt` runs the
+`cat` you wrote in September on your own kernel.
 
 ---
 
 ## Essentials { #essentials }
 
-### Friday · `51k` `fork`, `exit`, and `wait` { #fri-51k }
+### Thursday · `51k` `fork`, `exit`, and `wait` { #fri-51k }
 
 In `52k` your shell copies itself for every command, then waits for the copy.
 `51k_fork_wait` builds the copy, the ending, and the wait.
@@ -137,7 +139,7 @@ parent   wait reaps slot 1, status 7; exit(17)    Zombie    Unused
 > `a0` still held the parent's value from before the call, and it took the
 > parent's branch. A copy that differs in nothing is not yet a child.
 
-### Friday · `52k` `exec` as a system call { #fri-52k }
+### Thursday · `52k` `exec` as a system call { #fri-52k }
 
 In `53k` your September commands run as programs your shell starts.
 `52k_userland` makes `exec` a system call and moves the shell out of the
@@ -284,11 +286,11 @@ walk has no `fork`, `exec` or user mode.
 > **Extra credit · `54k_elf_loader`** `oslings ship` does rv6's loading ahead
 > of time, and the flat image it leaves behind forgets what the ELF file knew.
 > `54k` moves that job into the kernel, reading the file's own headers at
-> `exec` time. Done outside class; not on the exam.
+> `exec` time. Released Fri Dec 4, worked once `53k` passes; not on the exam.
 
 ### For the exam { #exam }
 
-*Not needed on Friday. On the final.*
+*Not needed on Thursday or Friday. On the final.*
 
 **The process tree and `init`** · *Final.* Processes form a **process tree**
 rooted at `init`, pid 1, which starts the shell. An exiting process's children
