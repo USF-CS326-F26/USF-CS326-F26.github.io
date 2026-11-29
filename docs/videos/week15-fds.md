@@ -27,4 +27,4 @@ example names, or the test's own.
   <track kind="captions" src="../week15-fds.vtt" srclang="en" label="English" default>
 </video>
 
-[Download the video](https://cs326-f26.cs.usfca.edu/USF-CS326-F26-media/videos/week15-fds.mp4){ download="week15-fds.mp4" } (MP4, 10 MB) · [Captions](week15-fds.vtt) (WebVTT) · [All four Week 15 videos](week15.md)
+[Download the video](https://cs326-f26.cs.usfca.edu/USF-CS326-F26-media/videos/week15-fds.mp4){ download="week15-fds.mp4" } (MP4, 10 MB) · [Captions](week15-fds.vtt) (WebVTT) · [All eleven Week 15 videos](week15.md)

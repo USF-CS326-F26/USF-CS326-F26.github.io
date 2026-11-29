@@ -375,9 +375,11 @@ Directories; Errors Are Values; Needs This First; Step Past the Breakpoint; and
 Three Gates and a Pending Bit, each with a film of the same title. Week 12's six
 follow: the explainers Four Bytes, One Claim; The First Word Decides; Each
 Command Decides; One Bit Is the Wall; Parked in the Trapframe; and A Number in
-a7, each with a film of the same title. Week 15's Thursday four follow: the
+a7, each with a film of the same title. Week 15's eleven follow: the
 explainers Strings Above, Pointers Below; Four Registers Start It; A Slot in
-Your Table; and The Offset Remembers, each with a film of the same title.
+Your Table; The Offset Remembers; One Fork, Two Paths; Exit, Then Wait; New
+Program, Same Process; Shipped Without an Edit; From Keypress to Exit; Headers
+Say Where; and The Timer Takes It Back, each with a film of the same title.
 
 ## Lecture pages
 

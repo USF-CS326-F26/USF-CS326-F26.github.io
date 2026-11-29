@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00.000 --> 00:06.205
+Week 15: From Keypress to Exit, one command, end to end, in 53k's kernel.
+
+00:06.805 --> 00:13.221
+A script steps this explainer, it was built with Claude, and its numbers are examples, not the lecture's.
+
+00:13.720 --> 00:21.833
+After the December 1 lecture, for Friday, December 4, where 53k runs your September commands on your kernel.
+
+00:22.433 --> 00:27.315
+No solution code here: the machine's state, not the lines that make it so.
+
+00:27.840 --> 00:33.929
+The kernel is the 53k reference, with the course's own September commands shipped in.
+
+00:34.529 --> 00:39.221
+Under cargo run, the session made pantry, a file of 38 bytes.
+
+00:39.821 --> 00:45.313
+At $, the prompt of sh, the user-mode shell, it typed mygrep salt pantry.
+
+00:45.840 --> 00:54.444
+Three lanes: devices, the kernel in supervisor mode, programs in user mode. The thick line is where the CPU is.
+
+00:55.044 --> 00:58.374
+An ecall enters the kernel; an sret leaves it.
+
+00:58.974 --> 01:02.869
+sh, then its child, then mygrep in the same process.
+
+01:03.400 --> 01:14.143
+sh, pid 3, its process id, waits in a one-byte read. The hart, the processor, waits in getc, the console's reader, in supervisor mode.
+
+01:14.743 --> 01:20.682
+HEAD and TAIL, the two counters of the ring of typed bytes, both read 116.
+
+01:22.200 --> 01:29.347
+Enter arrives: the UART, the serial port, holds 0D, and its interrupt source, 10, is Pending.
+
+01:29.947 --> 01:35.275
+The hart traps to kernelvec, the kernel's trap entry, still in supervisor mode.
+
+01:36.800 --> 01:46.960
+The console's handler claims source 10, taking its interrupt, and 0D is in ring slot 116: TAIL reads 117.
+
+01:47.560 --> 01:51.422
+The completion wrote 10 back, and the hart is back in getc.
+
+01:52.920 --> 02:03.850
+The read answers 1, in sh's saved a0, the copy of a0 the kernel keeps for it, and Enter's byte, 0D, is in sh's buffer.
+
+02:04.450 --> 02:08.342
+The hart is back in user mode, on sh's page table.
+
+02:09.840 --> 02:17.605
+sh echoes the byte: its write traps into supervisor mode, and a7, the call's number, holds 16.
+
+02:18.205 --> 02:22.285
+scause, the trap's cause, reads 8, and the write answers 1.
+
+02:23.800 --> 02:30.877
+Back in user mode. The buffer reads mygrep, salt and pantry, each ended by a NUL, a zero byte.
+
+02:31.477 --> 02:34.087
+An array holds their addresses, then 0.
+
+02:35.600 --> 02:48.063
+sh's fork traps into supervisor mode: a7 holds 1. The child is pid 4, in slot 1 of the process table, Runnable, ready to run, its parent slot 0.
+
+02:48.663 --> 02:52.213
+fork answers 4 in sh, and 0 in the child.
+
+02:53.720 --> 03:06.895
+sh's wait traps into supervisor mode: a7 holds 3. No child is a Zombie, an exited process, so sh gives up the CPU to the scheduler, which picks who runs.
+
+03:07.895 --> 03:10.109
+It runs the child, in user mode.
+
+03:11.640 --> 03:19.725
+The child's exec traps into supervisor mode: a7 holds 7, and a0 points at mygrep in the buffer.
+
+03:20.325 --> 03:25.629
+The lookup finds no mygrep among the kernel's 12 programs; the shipped list has it.
+
+03:27.160 --> 03:34.767
+Pid 4 runs on mygrep's new page table: an image page at 0, unmapped pages, the stack page.
+
+03:35.367 --> 03:41.706
+sepc, where the sret returns, is 0: the hart is in user mode at 0.
+
+03:43.240 --> 03:55.605
+mygrep's open traps into supervisor mode: a7 holds 15. It answers 3: file descriptor 3 holds inode 2, pantry's file record, at offset 0.
+
+03:56.605 --> 04:02.971
+The read of fd 3 also traps: it answers 38; its offset reads 38.
+
+04:04.480 --> 04:16.079
+Each call traps into supervisor mode: mygrep writes 37 bytes to fd 1, the console, and the answer is 37. mygrep's line is on the console.
+
+04:17.079 --> 04:20.266
+Then its newline: 1 byte, and the answer is 1.
+
+04:21.800 --> 04:27.761
+The next read of fd 3 answers 0: nothing is left past offset 38.
+
+04:28.761 --> 04:36.108
+mygrep closes fd 3: a7 holds 21, the answer is 0, and fd 3 is free.
+
+04:37.640 --> 04:46.129
+mygrep calls exit with 0, and a7 holds 2: slot 1 is a Zombie, xstate, its exit status, 0.
+
+04:47.129 --> 04:53.122
+sh's wait answers 4, slot 1 is Unused, and sh is back in user mode.
+
+04:54.640 --> 05:00.808
+sh's prompt went out, and sh is in read again; the hart waits in supervisor mode.
+
+05:01.408 --> 05:07.187
+These keys were typed into cargo run; the console shows mygrep's line, then the prompt.
+
+05:07.720 --> 05:16.004
+The second case: the same command, typed earlier at rv6$, the kernel's own prompt. No process is running.
+
+05:17.004 --> 05:23.285
+In supervisor mode, the lookup finds no mygrep among the kernel's 12; the shipped list has it.
+
+05:24.800 --> 05:31.943
+The kernel's shell built mygrep's process, pid 2 in slot 0, and it runs in user mode at 0.
+
+05:32.943 --> 05:38.137
+Its calls get the same answers as at $, from open 3 to close 0.
+
+05:39.640 --> 05:45.889
+mygrep's exit traps into supervisor mode: slot 0 is a Zombie, xstate 0.
+
+05:46.889 --> 05:55.659
+The kernel's shell prints run: pid 2 (mygrep) exited with status 0, then its prompt. These keys were typed into cargo run.
+
+05:56.160 --> 06:00.019
+Both consoles are one session, typed into cargo run.
+
+06:00.619 --> 06:04.905
+At $, mygrep's line is followed by sh's next prompt.
+
+06:05.505 --> 06:11.049
+At rv6$, the kernel's shell prints a run line, with the pid and the status.
+
+06:11.560 --> 06:16.187
+Nothing new to write: every crossing runs code from the exercises.
+
+06:16.787 --> 06:27.919
+The 53k test runs mygrep in its own world. On the reference kernel, the test prints: [ok] mygrep ran on your kernel and printed what it does on your laptop
+
+06:28.440 --> 06:36.414
+From one Enter to the next prompt, at each crossing, a register or a table decides where the CPU goes next.
+
+06:37.014 --> 06:43.729
+Next: the extra-credit explainers Headers Say Where and The Timer Takes It Back, then Friday's session.

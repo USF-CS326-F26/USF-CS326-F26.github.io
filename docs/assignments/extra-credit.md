@@ -19,9 +19,10 @@ the end of the semester.
 | [`41k_devices`](#41k) | Thu Nov 5, with `40k` | +0.5 | The polled NS16550A UART driver |
 | [`47k_file_commands`](#47k) | Thu Nov 12, with `45k`/`46k` | +0.5 | `touch`, `cat`, `echo >`, `rm`, `rmdir` over your filesystem |
 | [`54k_elf_loader`](#54k) | Fri Dec 4, with `51k`–`53k` | +1.0 | Teach the kernel to read a real ELF executable |
+| [`60k_preemption`](#60k) | Fri Dec 4, with `51k`–`53k` | +0.5 | Let the timer take the CPU away from a user process |
 | [`55k_pipes`](#55k) | design-only, no starter | +1.0 | A bounded ring buffer behind two file descriptors, so `a \| b` works |
 
-3.5 points are available; the total is capped at 3.
+4.0 points are available; the total is capped at 3.
 
 <a id="practice"></a>
 
@@ -127,6 +128,44 @@ start it only once the core exercises for the day pass.
 > alignment 1, so you cannot cast it to a header struct and read fields. Read
 > each field with `u32::from_le_bytes` on a subslice. That is both correct and
 > the better lesson — the on-disk format is a byte layout, not a Rust struct.
+
+Before you start, the explainer
+[Headers Say Where](https://claude.ai/artifact/9zsP6AY1tpZmeKj5kHqyaL) steps
+through an example ELF file's loadable headers, each beside the page it fills,
+and [its video](../videos/week15-elf.md) walks through the explainer. Neither
+shows solution code.
+
+---
+
+<a id="60k"></a>
+
+## `60k_preemption` — the timer takes the CPU back
+
+Since `51k`, rv6 runs several processes, but only **cooperatively**: a process
+keeps the CPU until it gives it back, by waiting or by exiting. A program that
+spins in a loop and never makes a system call never gives it back, and at the
+`rv6$` prompt it freezes the machine. The odd part is that the kernel already
+gets control: the timer from `44k_interrupts` still ticks while user code
+runs, and every tick traps into the kernel, which hands the CPU straight back
+to the same process.
+
+**Preemption** is the kernel taking the CPU away from a process that did not
+offer it. You give the tick that use: each process gets a **time slice** of a
+few ticks, and after its turn it stays `Runnable` while round robin, your
+`36k` policy, runs the next one. Then three programs that never stop share the
+CPU in turns, and one stuck program can no longer freeze the machine.
+
+You write `preempt` and its call; everything else is given. It is released on
+Friday, December 4 with `51k`–`53k`, and its prerequisite is `51k_fork_wait`:
+do `53k_ship_your_commands` first if you want your own commands to keep
+working. Nothing later depends on it. Like `54k`, start it only once the core
+exercises for the day pass.
+
+Before you start, the explainer
+[The Timer Takes It Back](https://claude.ai/artifact/HxX9xDiAcyp99Gf7cJvsTb)
+steps through four spinning processes tick by tick, and
+[its video](../videos/week15-preempt.md) walks through the explainer. Neither
+shows solution code.
 
 ---
 

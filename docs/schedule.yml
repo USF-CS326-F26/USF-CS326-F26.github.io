@@ -704,6 +704,8 @@ weeks:
           url: "lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell/"
         - text: "Slides"
           url: "lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell-slides.html"
+        - text: "Watch first · Week 15"
+          url: "videos/week15/"
 
     thursday:
       date: "Dec 3"
@@ -740,10 +742,10 @@ weeks:
     friday:
       date: "Dec 4"
       type: "exercise"
-      topic: "51k fork_wait · 52k userland · 53k ship_your_commands · extra credit 54k elf_loader"
+      topic: "51k fork_wait · 52k userland · 53k ship_your_commands · extra credit 54k elf_loader · 60k preemption"
       exercises: [51k_fork_wait, 52k_userland, 53k_ship_your_commands]
-      extra: [54k_elf_loader]
-      due: "51k, 52k, 53k · 54k extra credit"
+      extra: [54k_elf_loader, 60k_preemption]
+      due: "51k, 52k, 53k · 54k, 60k extra credit"
       links:
         - text: "Prep"
           url: "prep/15-cs326-2026-12-04-prep-fork-userland-and-ship/"
@@ -751,6 +753,34 @@ weeks:
           url: "assignments/extra-credit/"
         - text: "Practice Set 3"
           url: "assignments/practice-set-03/"
+        - text: "Video · One Fork, Two Paths"
+          url: "videos/week15-fork/"
+        - text: "Video · Exit, Then Wait"
+          url: "videos/week15-wait/"
+        - text: "Video · New Program, Same Process"
+          url: "videos/week15-exec/"
+        - text: "Video · Shipped Without an Edit"
+          url: "videos/week15-ship/"
+        - text: "Video · From Keypress to Exit"
+          url: "videos/week15-long/"
+        - text: "Video · Headers Say Where"
+          url: "videos/week15-elf/"
+        - text: "Video · The Timer Takes It Back"
+          url: "videos/week15-preempt/"
+        - text: "Explainer · One Fork, Two Paths"
+          url: "https://claude.ai/artifact/6ECwpF44qgTXfQfxUwvxP4"
+        - text: "Explainer · Exit, Then Wait"
+          url: "https://claude.ai/artifact/27hUGfhqXxLzZNR4e4eBV4"
+        - text: "Explainer · New Program, Same Process"
+          url: "https://claude.ai/artifact/Ag7YkojbjxoChZo8SP5QiX"
+        - text: "Explainer · Shipped Without an Edit"
+          url: "https://claude.ai/artifact/CDEnn8ordtoJd4wwSwY2yn"
+        - text: "Explainer · From Keypress to Exit"
+          url: "https://claude.ai/artifact/4UU9Q2pVQT7CVysiv3Bzre"
+        - text: "Explainer · Headers Say Where"
+          url: "https://claude.ai/artifact/9zsP6AY1tpZmeKj5kHqyaL"
+        - text: "Explainer · The Timer Takes It Back"
+          url: "https://claude.ai/artifact/HxX9xDiAcyp99Gf7cJvsTb"
 
 
 # === WEEK 16 ===

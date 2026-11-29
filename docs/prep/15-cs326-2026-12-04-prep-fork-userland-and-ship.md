@@ -1,6 +1,6 @@
 # Prep: fork, the User Shell, and Your Commands — 51k · 52k · 53k
 
-**Session:** Fri Dec 4, 1h30 · **Exercises:** `51k_fork_wait` · `52k_userland` · `53k_ship_your_commands` · **Prep time:** ~35 min · **Lecture:** [Week 15 · fork, wait, and the User Shell](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md)
+**Session:** Fri Dec 4, 1h30 · **Exercises:** `51k_fork_wait` · `52k_userland` · `53k_ship_your_commands` · **Prep time:** ~80 min · **Lecture:** [Week 15 · fork, wait, and the User Shell](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md)
 
 ## What you will build
 
@@ -32,6 +32,7 @@ Reference images (64 KiB budget):
 
 | What | Time |
 |---|---|
+| Watch the videos [One Fork, Two Paths](../videos/week15-fork.md) (6:33), then [Exit, Then Wait](../videos/week15-wait.md) (6:31), [New Program, Same Process](../videos/week15-exec.md) (6:51), [Shipped Without an Edit](../videos/week15-ship.md) (6:52) and [From Keypress to Exit](../videos/week15-long.md) (6:45), and, for the extra credit, [Headers Say Where](../videos/week15-elf.md) (6:25) and [The Timer Takes It Back](../videos/week15-preempt.md) (6:36). Each video's page links the explainer page it walks through | 47 min |
 | [Week 15 · This week](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#this-week), then [Friday · `51k` `fork`, `exit`, and `wait`](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#fri-51k) through [What the child gets](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-child) | 5 min |
 | [Week 15 · `exit`, the zombie, and `wait`](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-zombie) and [The scheduler finally has work](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-scheduler) | 3 min |
 | [Week 15 · Friday · `52k` `exec` as a system call](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#fri-52k), all three sections | 4 min |
@@ -68,6 +69,8 @@ parent: wait(&status)    yields until slot 2 is a Zombie, then reaps it
 ## Extra credit today
 
 `54k_elf_loader` (+1.0). Every program so far is a flat image: byte 0 is the entry point, every page read-execute, no `.bss`. This exercise teaches the kernel to read the ELF the compiler already emits, taking entry point, segment permissions, and a zeroed `.bss` from its `PT_LOAD` headers.
+
+`60k_preemption` (+0.5). A user process that never makes a system call never gives the CPU back; this exercise lets the timer take it away, so processes that spin share the CPU in turns. See [Extra Credit](../assignments/extra-credit.md#60k).
 
 ## If you finish early
 

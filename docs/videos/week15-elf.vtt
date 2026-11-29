@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00.000 --> 00:05.983
+Week 15: Headers Say Where, for the extra-credit exercise 54k_elf_loader.
+
+00:06.583 --> 00:12.998
+A script steps this explainer, it was built with Claude, and its numbers are examples, not the lecture's.
+
+00:13.520 --> 00:15.930
+This follows the December 1 lecture.
+
+00:16.530 --> 00:26.293
+On Friday, December 4, once the day's exercise passes, you can write elf::load for extra credit: it puts a program where its headers say.
+
+00:26.893 --> 00:30.060
+No solution code here: only the machine's state.
+
+00:30.560 --> 00:34.409
+An ELF file holds a program, and says where its bytes go.
+
+00:35.009 --> 00:43.241
+This page's example file is 8,485 bytes: a 64-byte header, five program headers,
+
+00:43.841 --> 00:48.722
+and the ranges of bytes they name, three of them the segments, with gaps between.
+
+00:49.240 --> 00:56.663
+In the header, e_entry holds 0x6134, the address of the program's first instruction.
+
+00:57.263 --> 01:04.115
+e_phoff, 64, is where the program headers start, and e_phnum, 5, how many.
+
+01:04.640 --> 01:10.729
+p_type is the kind, p_flags the permissions, p_offset where the bytes start in the file,
+
+01:11.329 --> 01:13.398
+p_vaddr the address they belong at,
+
+01:13.998 --> 01:19.703
+p_filesz how many the file holds, p_memsz how much memory they take.
+
+01:20.200 --> 01:25.713
+PH1, PH2 and PH3 are PT_LOAD, the loadable kind.
+
+01:26.313 --> 01:33.124
+This page calls them .text, .rodata and .data: code, constants and variables.
+
+01:33.724 --> 01:37.371
+PH0 and PH4 describe no memory.
+
+01:37.880 --> 01:41.900
+The stepper shows each loadable header beside the page it fills.
+
+01:42.500 --> 01:51.736
+PH1: p_flags R X, 1,740 bytes, from the file's 0x1000, to belong at 0x6000.
+
+01:52.240 --> 01:54.884
+Page 0x6000, mapped R X U,
+
+01:55.484 --> 02:01.755
+holds them at offsets 0x000 to 0x6CB; the rest of the page is zero fill.
+
+02:02.355 --> 02:06.951
+Those are the header's letters, and the U bit, which lets user mode reach it.
+
+02:08.480 --> 02:17.243
+PH2: p_flags just R, 156 bytes, from the file's 0x2000 to belong at 0x7000.
+
+02:17.843 --> 02:23.688
+That page, with letters R and U, holds them at offsets 0x000 to 0x09B.
+
+02:25.200 --> 02:27.781
+PH3: p_flags R W.
+
+02:28.381 --> 02:32.284
+48 bytes in the file, 440 in memory.
+
+02:32.884 --> 02:40.158
+The explainer asks: this segment begins at 0x90A8. At which address is its page mapped?
+
+02:43.660 --> 02:46.475
+Page 0x9000, R W U.
+
+02:47.075 --> 02:51.917
+The file's 48 bytes sit at offsets 0x0A8 to 0x0D7.
+
+02:52.517 --> 02:56.004
+Before them, zero fill: the page outside the segment.
+
+02:56.520 --> 03:06.147
+Offsets 0x0D8 to 0x25F are .bss: memory the header asks for past the file's bytes. It holds zeros.
+
+03:06.747 --> 03:08.911
+The rest of the page is zero fill.
+
+03:09.511 --> 03:12.123
+Around the three pages, nothing is mapped.
+
+03:13.640 --> 03:24.857
+In user mode, pc is 0x6134, the program's first instruction; epc, the saved pc in the trapframe, holds it too.
+
+03:25.457 --> 03:30.053
+The fetch reaches page 0x6000, R X U, and goes through.
+
+03:31.560 --> 03:42.467
+The instruction at 0x6144 stores four bytes at 0x90C0, on page 0x9000: they now read done.
+
+03:43.067 --> 03:48.598
+The reference, the finished kernel, runs the test's own program, the probe, and passes.
+
+03:49.120 --> 03:51.935
+Now three wrong loaders, on the same example.
+
+03:52.535 --> 03:56.148
+Kernel A maps the same three pages, with the same letters,
+
+03:56.748 --> 04:00.233
+but its program starts at 0, where nothing is mapped.
+
+04:01.760 --> 04:05.759
+The fetch at 0 is refused: an instruction page fault.
+
+04:06.359 --> 04:13.675
+For kernel A, on the probe, the test prints: [fail] probe faulted — are all three PT_LOAD segments mapped
+
+04:14.200 --> 04:21.593
+Kernel B maps the same three pages, but its program starts at 0x6000, the code segment's first byte.
+
+04:22.593 --> 04:28.049
+The word there is filler, not an instruction the program runs: an illegal instruction.
+
+04:28.649 --> 04:30.451
+The test prints the same line.
+
+04:30.960 --> 04:34.085
+Kernel C maps all three pages R X U.
+
+04:35.085 --> 04:40.685
+Its program starts at 0x6134, and the fetch goes through.
+
+04:42.200 --> 04:49.730
+The store at 0x90C0 is refused: a store page fault. Those four bytes still read slot.
+
+04:50.330 --> 04:52.569
+And the test prints the same line again.
+
+04:53.080 --> 04:55.059
+Three wrong loaders, one line.
+
+04:55.659 --> 05:03.735
+For the skeleton, the code as you receive it, and kernels A, B and C, the test printed this console, byte for byte.
+
+05:04.335 --> 05:09.839
+Its first fail line: [fail] probe faulted — are all three PT_LOAD segments mapped
+
+05:10.360 --> 05:14.197
+One more wrong loader, kernel D, another broken elf::load:
+
+05:14.797 --> 05:20.307
+the test printed the reference's console for it. It passes the test, and it is wrong.
+
+05:20.840 --> 05:24.240
+You write the body of elf::load, in elf.rs.
+
+05:24.840 --> 05:35.654
+When it returns, each page a loadable segment touches must be mapped at the segment's own addresses, with its own permissions, holding the file's bytes and zeros.
+
+05:36.160 --> 05:38.634
+And the program must start at e_entry.
+
+05:39.234 --> 05:44.214
+Handed a malformed file, elf::load must refuse it rather than load it.
+
+05:44.720 --> 05:50.626
+The test loads its own ELF, the probe, with three loadable segments and a .bss.
+
+05:51.226 --> 05:58.687
+When every check passes, the test prints: [ok] entry point, per-segment permissions, and .bss zeroing
+
+05:59.200 --> 06:05.850
+To read a failure: when the probe faults, the test stops at its [fail] line, and the checks after it never run.
+
+06:06.450 --> 06:11.707
+Every loader that failed printed that same line; the stepper showed where each differs.
+
+06:12.240 --> 06:18.190
+An ELF file's headers say where each loadable segment goes, and where its program starts.
+
+06:18.790 --> 06:23.031
+Next: the explainer The Timer Takes It Back, then Friday's session.

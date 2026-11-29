@@ -27,4 +27,4 @@ and the registers at each step, with example addresses.
   <track kind="captions" src="../week15-start.vtt" srclang="en" label="English" default>
 </video>
 
-[Download the video](https://cs326-f26.cs.usfca.edu/USF-CS326-F26-media/videos/week15-start.mp4){ download="week15-start.mp4" } (MP4, 9 MB) · [Captions](week15-start.vtt) (WebVTT) · [All four Week 15 videos](week15.md)
+[Download the video](https://cs326-f26.cs.usfca.edu/USF-CS326-F26-media/videos/week15-start.mp4){ download="week15-start.mp4" } (MP4, 9 MB) · [Captions](week15-start.vtt) (WebVTT) · [All eleven Week 15 videos](week15.md)

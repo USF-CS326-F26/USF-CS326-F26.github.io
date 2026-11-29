@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00.000 --> 00:05.674
+Week 15: New Program, Same Process, for exercise 52k_userland.
+
+00:06.274 --> 00:12.689
+A script steps this explainer, it was built with Claude, and its numbers are examples, not the lecture's.
+
+00:13.200 --> 00:15.610
+This follows the December 1 lecture.
+
+00:16.210 --> 00:21.220
+On Friday, December 4, you write exec_into, the kernel's side of exec.
+
+00:21.820 --> 00:26.618
+exec is the system call that keeps a process and gives it a new program.
+
+00:27.218 --> 00:30.385
+No solution code here: only the machine's state.
+
+00:30.880 --> 00:33.673
+A process is a slot in the process table.
+
+00:34.273 --> 00:41.159
+The slot holds the pid, its number; its parent, the slot that made it; and xstate, its exit status.
+
+00:41.759 --> 00:47.010
+ofile, its open files, has one entry per fd, a file descriptor.
+
+00:47.520 --> 00:56.516
+The slot points at a kernel stack, the page the kernel runs on for it; at a trapframe page, where the program's registers wait in the kernel;
+
+00:57.116 --> 01:01.883
+and at a page table, whose leaves map the image at USER_CODE and the stack.
+
+01:02.400 --> 01:04.810
+The example is one recorded session.
+
+01:05.410 --> 01:10.813
+Typing run sh starts sh, the user shell: pid 1, in slot 0.
+
+01:11.413 --> 01:19.179
+At its $ prompt, two lines are typed: echo tide pools glow softly, and ehco tide, a mistyped name.
+
+01:19.680 --> 01:24.233
+sh forks a child: fork is the call that makes a new process.
+
+01:24.833 --> 01:29.665
+The child makes an exec call with the line's first word as the program's name.
+
+01:30.265 --> 01:35.621
+In the kernel, that call runs exec_into, the function you write. Watch slot 1.
+
+01:36.720 --> 01:43.414
+The echo line is in sh's buffer, split in place: each word ends in a NUL, a zero byte.
+
+01:44.014 --> 01:47.555
+sh's array holds each word's address, then 0.
+
+01:48.155 --> 01:52.249
+sh is Running in slot 0; slot 1 is Unused.
+
+01:53.760 --> 01:59.181
+sh's fork made pid 2, in slot 1, with slot 0 as its parent.
+
+01:59.781 --> 02:04.443
+Slot 1 holds the child; its parts are drawn at its exec call.
+
+02:05.960 --> 02:12.209
+Pid 2 made its exec call; the hart, the processor, is in supervisor mode, the kernel's.
+
+02:12.809 --> 02:23.757
+In its trapframe, a0, the first argument register, holds the address where the word echo starts; a1, the second, points at sh's array.
+
+02:24.280 --> 02:29.057
+Here is pid 2 at its exec call; its physical pages are examples.
+
+02:29.657 --> 02:38.983
+Its table's root is 0x87BC_1000, and the leaf at 0, USER_CODE, names a page that holds sh.
+
+02:40.980 --> 02:50.068
+Pid 2, the same process, is in user mode, the program's mode; its pc, the program counter, is 0: echo's first instruction.
+
+02:50.668 --> 02:58.161
+Its table's root is, for example, 0x87BC_8000; the page at 0 holds echo.
+
+02:58.680 --> 03:04.917
+In its trapframe, epc, the saved pc, holds 0, and a0 holds 5.
+
+03:05.517 --> 03:13.648
+sp, the stack pointer, holds 0x1_0FA0, and a1 holds 0x1_0FA0.
+
+03:16.160 --> 03:33.404
+Pid 2 wrote its words and a newline, then called exit with 0. It became a Zombie, an exited process that never runs again, with xstate 0. sh's wait, the call that waits for a child's exit, answered 2; slot 1 is Unused.
+
+03:34.520 --> 03:39.939
+Now the mistyped line, ehco tide, in sh's buffer, split in place.
+
+03:40.939 --> 03:45.152
+This time sh's fork made pid 3, again in slot 1.
+
+03:46.680 --> 03:52.877
+Pid 3 has made the same exec call, but the word in sh's buffer is ehco.
+
+03:53.477 --> 03:57.187
+Its parts are drawn by name, with no example numbers.
+
+03:59.220 --> 04:04.969
+The exec call has come back to pid 3, and its a0 slot holds -1.
+
+04:05.569 --> 04:10.731
+Pid 3 is in user mode, just past its exec ecall, the trap instruction.
+
+04:12.240 --> 04:14.105
+The console shows nothing new.
+
+04:15.105 --> 04:17.120
+What happens to this child next?
+
+04:20.620 --> 04:24.610
+Pid 3 wrote exec: not found, then called exit with 1.
+
+04:25.210 --> 04:27.162
+sh's wait answered 3.
+
+04:27.762 --> 04:36.032
+This console's keys were typed into cargo run, which boots the kernel; it shows the not-found line, then sh's $ prompt.
+
+04:36.560 --> 04:44.537
+The console is the recorded session, up to the case's typed line, and at the case's last step, up to that line's answer.
+
+04:45.137 --> 04:51.503
+sh echoes Enter as a carriage return; the console draws each one as a line break.
+
+04:52.000 --> 04:55.017
+This is sh's given code for one command.
+
+04:55.617 --> 05:05.773
+Its marked lines are the ones the ehco tide child ran after its exec came back: the write of the not-found line, then exit with 1.
+
+05:06.280 --> 05:12.749
+These keys were typed into cargo run: run sh, the two lines, then exit, each with Enter.
+
+05:13.349 --> 05:16.547
+The mistyped line and its not-found line are marked.
+
+05:17.080 --> 05:19.457
+Kernel A has a broken exec_into.
+
+05:20.057 --> 05:27.977
+On the reference, the course's finished kernel, the echo line typed into cargo run is answered with tide pools glow softly;
+
+05:28.577 --> 05:33.683
+on kernel A, the same line is answered with no words before the next $ prompt.
+
+05:34.200 --> 05:41.513
+The test, which checks the exercise with its own programs, stops kernel A at its first check, execself.
+
+05:42.113 --> 05:47.963
+The test prints a fail line that begins: execself exited 0, expected 2.
+
+05:48.963 --> 05:52.696
+The page draws only these recorded lines for kernel A.
+
+05:53.200 --> 05:58.820
+You write exec_into, in exec.rs; everything else on this page is given.
+
+05:59.420 --> 06:06.572
+When it succeeds, the process resumes at the new program's first instruction, in user mode, with its arguments.
+
+06:07.172 --> 06:09.918
+When it fails, its caller sees -1.
+
+06:10.440 --> 06:12.519
+Each row is one of the test's checks.
+
+06:13.119 --> 06:21.793
+Under the skeleton, the code as you receive it, the test prints: [fail] exec RETURNED to the caller — on success it must replace.
+
+06:22.320 --> 06:30.934
+The last column names the picture to look at: for execfail, which tries to exec a missing program, the mistyped line at step 4.
+
+06:31.534 --> 06:39.223
+When every check passes, the test prints: [ok] exec works — fork + exec + wait, the whole shell pattern.
+
+06:39.720 --> 06:44.956
+exec gives a running process a new program, and the process carries on in it.
+
+06:45.556 --> 06:49.508
+Next: the explainer Shipped Without an Edit, then Friday's session.

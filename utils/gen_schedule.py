@@ -131,6 +131,13 @@ EXPLAINERS = [
     ("Dec 3", "Four Registers Start It", "GxrSkCV5ddu56RuJchdfwC"),
     ("Dec 3", "A Slot in Your Table", "3Qswjn3NsUhD2T1hhGnMhP"),
     ("Dec 3", "The Offset Remembers", "EFC9tRmj3c5EazoUMoQN8z"),
+    ("Dec 4", "One Fork, Two Paths", "6ECwpF44qgTXfQfxUwvxP4"),
+    ("Dec 4", "Exit, Then Wait", "27hUGfhqXxLzZNR4e4eBV4"),
+    ("Dec 4", "New Program, Same Process", "Ag7YkojbjxoChZo8SP5QiX"),
+    ("Dec 4", "Shipped Without an Edit", "CDEnn8ordtoJd4wwSwY2yn"),
+    ("Dec 4", "From Keypress to Exit", "4UU9Q2pVQT7CVysiv3Bzre"),
+    ("Dec 4", "Headers Say Where", "9zsP6AY1tpZmeKj5kHqyaL"),
+    ("Dec 4", "The Timer Takes It Back", "HxX9xDiAcyp99Gf7cJvsTb"),
 ]
 
 
@@ -387,7 +394,8 @@ def sessions():
     add(14, 'thursday', 'Nov 26', 'holiday', 'Thanksgiving — no class')
     add(14, 'friday', 'Nov 27', 'holiday', 'Thanksgiving — no class')
 
-    add(15, 'tuesday', 'Dec 1', 'lecture', 'fork, wait, and the User Shell')
+    add(15, 'tuesday', 'Dec 1', 'lecture', 'fork, wait, and the User Shell',
+        links=L(("Watch first · Week 15", "/videos/week15/")))
     add(15, 'thursday', 'Dec 3', 'exercise', '49k exec · 50k file_descriptors',
         exercises=['49k_exec', '50k_file_descriptors'],
         links=L(*WEEK15A_LECTURE,
@@ -399,9 +407,16 @@ def sessions():
     add(15, 'friday', 'Dec 4', 'exercise',
         '51k fork_wait · 52k userland · 53k ship_your_commands',
         exercises=['51k_fork_wait', '52k_userland', '53k_ship_your_commands'],
-        extra=['54k_elf_loader'],
+        extra=['54k_elf_loader', '60k_preemption'],
         links=L(("Extra Credit", "/assignments/extra-credit/"),
-                ("Practice Set 3", "/assignments/practice-set-03/")))
+                ("Practice Set 3", "/assignments/practice-set-03/"),
+                ("Video · One Fork, Two Paths", "/videos/week15-fork/"),
+                ("Video · Exit, Then Wait", "/videos/week15-wait/"),
+                ("Video · New Program, Same Process", "/videos/week15-exec/"),
+                ("Video · Shipped Without an Edit", "/videos/week15-ship/"),
+                ("Video · From Keypress to Exit", "/videos/week15-long/"),
+                ("Video · Headers Say Where", "/videos/week15-elf/"),
+                ("Video · The Timer Takes It Back", "/videos/week15-preempt/")))
 
     add(16, 'tuesday', 'Dec 8', 'exam',
         'FINAL EXAM — cumulative, weighted toward 49k–53k',

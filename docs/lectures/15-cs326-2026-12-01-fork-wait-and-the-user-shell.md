@@ -11,6 +11,7 @@
 [Slides](15-cs326-2026-12-01-fork-wait-and-the-user-shell-slides.html){ .md-button }
 [Thursday prep](../prep/15-cs326-2026-12-03-prep-exec-and-file-descriptors.md){ .md-button }
 [Friday prep](../prep/15-cs326-2026-12-04-prep-fork-userland-and-ship.md){ .md-button }
+[Explainers](../videos/week15.md){ .md-button }
 
 ## This week { #this-week }
 

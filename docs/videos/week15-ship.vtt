@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00.000 --> 00:05.577
+Week 15: Shipped Without an Edit, for exercise 53k_ship_your_commands.
+
+00:06.177 --> 00:12.593
+A script steps this explainer, it was built with Claude, and its numbers are examples, not the lecture's.
+
+00:13.120 --> 00:15.029
+After the December 1 lecture:
+
+00:15.629 --> 00:21.229
+on Friday, December 4, your September commands run on your own kernel, unedited.
+
+00:21.829 --> 00:26.711
+No solution code here: the machine's state, not the lines that make it so.
+
+00:27.240 --> 00:30.556
+In September you wrote wc for your laptop.
+
+00:31.156 --> 00:36.519
+The course's reference wc builds for rv6 with no line changed.
+
+00:37.119 --> 00:43.669
+Each build is drawn by its target triple, the machine it is for, and by what its read call became.
+
+00:44.200 --> 00:46.587
+The file it counts is the page's own.
+
+00:47.187 --> 00:56.041
+At rv6$, the prompt of the shell inside the kernel, an echo line makes pantry: 38 bytes, one line of eight words.
+
+00:56.641 --> 00:59.641
+On the laptop, wc got the same bytes.
+
+01:00.160 --> 01:03.109
+One source file, unedited, for both builds.
+
+01:03.709 --> 01:11.911
+For the lab's laptop, the target triple is aarch64-apple-darwin, and read is a C library file read.
+
+01:12.511 --> 01:16.508
+There, wc pantry prints 1, 8, 38, pantry.
+
+01:17.040 --> 01:24.695
+For rv6, the triple is riscv64gc-unknown-none-elf, and read is a system call:
+
+01:25.295 --> 01:30.265
+its number, 5, goes into a7, and an ecall traps into the kernel.
+
+01:30.865 --> 01:32.295
+The gap is not drawn.
+
+01:32.800 --> 01:35.849
+The stepper starts on the reference, the solved kernel.
+
+01:36.449 --> 01:39.989
+Its strip names the steps, from the source to run's answer.
+
+01:40.989 --> 01:42.365
+The laptop build.
+
+01:43.365 --> 01:47.663
+The rv6 build: the same two lanes as the first figure.
+
+01:49.160 --> 01:53.920
+Next, what oslings ship, a course tool, makes of the rv6 build.
+
+01:54.520 --> 02:06.331
+The lab's rv6 build leaves an ELF file, the compiled program: entry point 0, and 2 loadable segments, each described by a PT_LOAD program header.
+
+02:06.840 --> 02:11.111
+.text, the code, is R X, read and execute, at 0.
+
+02:11.711 --> 02:16.945
+.rodata, the constants, is read only, R, after .text.
+
+02:17.545 --> 02:24.241
+PT_GNU_STACK describes no memory; there is no .data or .bss.
+
+02:25.760 --> 02:31.531
+The flat image: each segment's bytes at its own address from 0, and zeros in the gap.
+
+02:32.131 --> 02:38.846
+It ends after .rodata, in one page; the rest of that page is not part of the image.
+
+02:40.360 --> 02:50.599
+oslings ship writes userbin.rs, the shipped table: a row for each command it shipped, and mywc, the shipped wc, is last.
+
+02:51.199 --> 02:55.367
+Each entry's bytes come from its image file, through include_bytes!.
+
+02:56.880 --> 03:05.909
+At rv6$, these keys were typed into the kernel that cargo run boots: the pantry line, then run mywc pantry.
+
+03:06.509 --> 03:13.281
+The kernel shell's start command, run, asks lookup, the kernel's search by name, for mywc.
+
+03:13.800 --> 03:17.843
+Of the kernel's own 12 programs, none is mywc.
+
+03:18.443 --> 03:22.610
+The rest of lookup answers mywc, from the shipped table,
+
+03:23.210 --> 03:26.664
+and lookup gives back mywc, its shipped image.
+
+03:28.160 --> 03:35.091
+The user pages: the image's page at 0 is R X U, the U for reachable from user mode.
+
+03:35.691 --> 03:42.283
+The pages between are unmapped, and the stack page at 0x1_0000 is R W U.
+
+03:42.800 --> 03:48.953
+The system calls mywc makes, each with its number in a7 and the kernel's answer:
+
+03:49.553 --> 03:52.591
+open of pantry answers 3, a file descriptor;
+
+03:53.191 --> 03:56.838
+read on fd 3 answers 38, and then 0.
+
+03:57.360 --> 04:03.583
+Then 32 bytes in small writes, as this wc writes; yours may write differently.
+
+04:04.183 --> 04:09.403
+close answers 0, and it exits. It printed 1, 8, 38, pantry,
+
+04:10.003 --> 04:14.769
+and run reports pid 1, mywc, exited with status 0.
+
+04:15.280 --> 04:22.595
+Now the skeleton, the kernel as you receive it, with the same commands shipped into its userbin.rs.
+
+04:23.195 --> 04:26.457
+Up to the table entry, its steps are the reference's.
+
+04:27.457 --> 04:31.019
+At lookup, none of its 12 programs is mywc.
+
+04:31.520 --> 04:33.783
+The rest of lookup has not answered yet.
+
+04:34.383 --> 04:41.891
+The skeleton's kernel: its own table has no mywc. What does run mywc pantry print?
+
+04:43.391 --> 04:44.565
+Keep your answer.
+
+04:46.080 --> 04:52.755
+The rest of lookup answers nothing; lookup gives back nothing: nothing is loaded, and no program runs.
+
+04:53.355 --> 04:57.706
+These keys were typed into the skeleton's cargo run kernel, which printed:
+
+04:58.306 --> 05:02.853
+run: no such program: mywc (try progs), then the prompt.
+
+05:03.360 --> 05:10.371
+When the fallback is missing: the fallback is the part of lookup you write, and in the skeleton it is a placeholder.
+
+05:10.971 --> 05:16.731
+The skeleton's last step is drawn beside these keys, typed into its cargo run kernel.
+
+05:17.240 --> 05:21.775
+The test runs in its own world, with files and arguments of its own.
+
+05:22.375 --> 05:30.477
+For the skeleton, the test prints this line, quoted alone: [fail] exec::lookup("myecho") found nothing, but it is.
+
+05:31.077 --> 05:33.072
+The lines after it are not shown.
+
+05:33.600 --> 05:42.257
+The test runs four of the five commands shipped in the lab, myecho, mycat, mygrep and myhead, and never runs mywc:
+
+05:42.857 --> 05:45.757
+the run on this page is not in the test's world.
+
+05:46.280 --> 05:51.118
+You write lookup's fallback, in exec.rs, at its IMPLEMENT marker.
+
+05:51.718 --> 05:56.173
+The start of lookup, the function programs, and the type Program are given.
+
+05:56.680 --> 06:04.323
+oslings ship writes userbin.rs for you, and oslings run ships your commands too, before it builds.
+
+06:04.923 --> 06:11.227
+Until one of them has run, the shipped table is the empty one you receive: there is nothing to find.
+
+06:11.760 --> 06:13.721
+When it is written, this must be true:
+
+06:14.321 --> 06:18.259
+exec finds a command you shipped by its name, and run starts it.
+
+06:18.859 --> 06:23.701
+In the stepper, lookup found mywc for run mywc pantry.
+
+06:24.200 --> 06:29.263
+In the lab's run, when every check passes, the test prints its last ok line:
+
+06:29.863 --> 06:34.108
+[ok] 4 of your own programs run on your own operating system.
+
+06:35.640 --> 06:44.663
+One unedited source builds twice, and oslings ship turns the rv6 build into a flat image that exec finds by name.
+
+06:45.263 --> 06:47.733
+Next, the explainer From Keypress to Exit;
+
+06:48.333 --> 06:50.743
+then Friday's session, December 4.
