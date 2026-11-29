@@ -15,7 +15,8 @@ Their numbers are examples, or the given test's own, not the lectures'.
 The days moved on Nov 29: Tuesday, Dec 1 is now an exercise day, and the
 Week 15 page
 [fork, wait, and the User Shell](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md)
-is the reading for Thursday and Friday. Until the videos are re-recorded
+is the reading for Thursday and Friday. Tuesday's four videos are
+re-recorded for the new days. Until Thursday's and Friday's are too, later
 this week, their narration may still name the old days; the days in the table
 are the right ones.
 

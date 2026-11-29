@@ -9,10 +9,10 @@ A script steps this explainer, it was built with Claude, and its numbers are exa
 00:13.080 --> 00:15.286
 After the November 24 lecture:
 
-00:15.886 --> 00:22.387
-on Thursday, December 3, you write the Inode arm of sys_read, what a read on a file does.
+00:15.886 --> 00:22.412
+on Tuesday, December 1, you write the Inode arm of sys_read, what a read on a file does.
 
-00:22.987 --> 00:27.869
+00:23.012 --> 00:27.894
 No solution code here: the machine's state, not the lines that make it so.
 
 00:28.400 --> 00:33.593
@@ -180,8 +180,8 @@ The reference passes: the test prints [ok] user programs can open, read, write, 
 06:23.080 --> 06:29.600
 A descriptor's place in its file is one number in its entry, and every read on that entry starts from it.
 
-06:30.200 --> 06:32.817
-Next: Thursday's session, December 3.
+06:30.200 --> 06:32.735
+Next: Tuesday's session, December 1.
 
-06:33.417 --> 06:36.892
-Friday's explainers start with One Fork, Two Paths.
+06:33.335 --> 06:36.853
+Thursday's explainers start with One Fork, Two Paths.
