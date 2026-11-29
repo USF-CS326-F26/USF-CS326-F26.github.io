@@ -2,8 +2,10 @@
 """Publish one exercise day's READMEs and talk deck, right after its release.
 
 The site is public, so an exercise's README, and a talk deck built from it,
-may go up only once `oslings release` has given it to the class. Run this at
-the start of the session, after the release:
+may go up only once `oslings release` has given it to the class, unless the
+instructor chose to post it early (gen_exercises.py's EARLY: Week 15's READMEs
+went up Nov 29; this script then switches them to the course repo's copy and
+adds the day's deck). Run this at the start of the session, after the release:
 
     oslings release 49k_exec 50k_file_descriptors --solutions-through 48k_user_mode \\
         --to ~/sync/cs326/oslings-course --push

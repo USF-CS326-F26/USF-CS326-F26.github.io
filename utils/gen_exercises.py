@@ -14,8 +14,10 @@ Those pages are copied from the COURSE repo (`oslings-course`), never from the
 instructor repo: the course repo holds exactly what students have been given,
 and a README is there only once `oslings release` has shipped it. This site
 is public, so that is what keeps a README off it until its release day —
-utils/publish_day.py runs this script right after each release. The starter
-code is never published here.
+utils/publish_day.py runs this script right after each release — except for
+the READMEs in EARLY, which the instructor chose to publish before their
+release and which come from the instructor repo's README.md until then. The
+starter code is never published here.
 
 The registry path defaults to the instructor repo next to this one; override
 with `OSLINGS_INFO=/path/to/info.toml`. The course repo defaults to
@@ -44,6 +46,15 @@ OUT = ROOT / "docs/assignments/exercises.md"
 README_DIR = ROOT / "docs/assignments/exercises"
 EXTRA_PAGE = ROOT / "docs/assignments/extra-credit.md"
 GENERATED = "generated_by: utils/gen_exercises.py"
+
+# READMEs the instructor chose to publish before their release: all of Week
+# 15's, on Nov 29. Until an exercise is released its README is read from the
+# instructor repo (README.md only, never hints or code), which is the file
+# `oslings release` will copy unchanged; once released, the course repo's
+# copy is used like any other.
+EARLY = {'49k_exec', '50k_file_descriptors', '51k_fork_wait', '52k_userland',
+         '53k_ship_your_commands', '54k_elf_loader', '60k_preemption'}
+INSTRUCTOR_EXERCISES = INFO.parent / "exercises"
 
 # Old info.toml name -> new name. Identity for names already renamed.
 RENAME = {
@@ -154,10 +165,9 @@ exercise's solution ships with the next release. Two hints ship with each
 exercise; the reference solution ships with the next release
 (`oslings solution <name>`).
 
-An exercise's name links to its README, the lesson `oslings lesson` shows,
-once the exercise is released: each README goes up here on its release day,
-never before. The starter code is not published here; it reaches you through
-OSlings, in class on the class network.
+An exercise's name links to its README, the lesson `oslings lesson` shows.
+The starter code is not published here; it reaches you through OSlings, in
+class on the class network.
 
 ★ marks **extra credit**: optional, released alongside the session listed, and
 worked once that day's core exercises pass. Nothing later depends on it, and
@@ -171,6 +181,12 @@ BANNER = """!!! info "Released {when}, in class"
     lesson` shows it). The starter code is not published here: it reaches you
     through OSlings, in class on the class network.{extra} Back to
     [All Exercises](../exercises.md).
+"""
+BANNER_EARLY = """!!! info "Released {when}, in class: posted here early"
+    This is the README OSlings will give every student for `{name}` (`oslings
+    lesson` shows it) when the exercise is released on {when}. The starter code
+    is not published here: it reaches you through OSlings, in class on the
+    class network.{extra} Back to [All Exercises](../exercises.md).
 """
 
 
@@ -255,7 +271,7 @@ def normalize(md):
     return "\n".join(out)
 
 
-def readme_page(name, text, when):
+def readme_page(name, text, when, early=False):
     """The site page for one README: its H1, a banner, then the README."""
     first, _, rest = text.partition("\n")
     if not first.startswith("# "):
@@ -264,7 +280,7 @@ def readme_page(name, text, when):
     if name in EXTRA_CREDIT:
         extra = (f" It is extra credit, {points(EXTRA_CREDIT[name])}: see\n    "
                  f"[Extra Credit](../extra-credit.md#{name.split('_')[0]}).")
-    banner = BANNER.format(when=when, name=name, extra=extra)
+    banner = (BANNER_EARLY if early else BANNER).format(when=when, name=name, extra=extra)
     return (f"---\nrender_macros: false\n{GENERATED}\n---\n\n"
             f"{first}\n\n{banner}\n{normalize(rest.lstrip(chr(10)))}")
 
@@ -280,11 +296,15 @@ def write_readmes(names, session):
     README_DIR.mkdir(parents=True, exist_ok=True)
     released = set()
     for n in names:
-        src = shipped / n / "README.md"
+        src, early = shipped / n / "README.md", False
         if not src.exists():
-            continue
+            if n not in EARLY:
+                continue
+            src, early = INSTRUCTOR_EXERCISES / n / "README.md", True
+            if not src.exists():
+                raise SystemExit(f"{n} is in EARLY but {src} does not exist")
         when = session.get(n, "")
-        page = readme_page(n, src.read_text(), when or "in class")
+        page = readme_page(n, src.read_text(), when or "in class", early)
         dst = README_DIR / f"{n}.md"
         if not dst.exists() or dst.read_text() != page:
             dst.write_text(page)
@@ -353,7 +373,10 @@ the cat sat
           f"Module 1 {len(rows['m1'])}, Module 2 {len(rows['m2'])}, "
           f"{n_ec} of them extra credit"
           f"{' (names translated from the old scheme)' if old_file else ''}")
-    print(f"README pages: {len(released)} released (from {COURSE}), "
+    early = sorted(e for e in released
+                   if not (COURSE / "exercises" / e / "README.md").exists())
+    print(f"README pages: {len(released) - len(early)} released (from {COURSE}), "
+          f"{len(early)} posted early (from {INSTRUCTOR_EXERCISES}), "
           f"{n - len(released)} not yet")
     check_points()
     unscheduled = [r.split('**')[1] for g in rows.values() for r in g if '| TBA |' in r]

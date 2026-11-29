@@ -600,8 +600,8 @@ the README still has everything left to teach.
 
 There are two exceptions. A walk-through of a shipped solution, linked from
 its session's schedule row: see Solutions. And the READMEs themselves, with
-the short talk decks built from them, which go up on their release day and
-never before: see the next section.
+the short talk decks built from them, which go up on their release day, or
+earlier only when the instructor says so: see the next section.
 
 ### Exercise READMEs on the site
 
@@ -614,7 +614,12 @@ on the class network.
   repo** (`~/sync/cs326/oslings-course`, or `OSLINGS_COURSE`), never from the
   instructor repo. The course repo holds exactly what students have, and a
   README is in it only once `oslings release` has shipped it, so the script
-  cannot publish one early. It re-indents the READMEs' GitHub-style nested
+  cannot publish one early by accident. The one deliberate exception is the
+  script's `EARLY` set: READMEs the instructor chose to publish before their
+  release (all seven of Week 15's, on Nov 29). Until released, those come
+  from the instructor repo's `README.md` alone, the file `oslings release`
+  copies unchanged, and their banner says they were posted early. It
+  re-indents the READMEs' GitHub-style nested
   lists for Python-Markdown and adds a banner; it changes no words. A README
   fixed after release has to be fixed in the course repo, as `04r`'s was.
 - **When.** The site is public and deploys on every push to `main`, so a
@@ -627,7 +632,8 @@ on the class network.
   schedule, builds strictly, runs the three checks, then commits and pushes.
   `--dry-run` does everything but commit and push.
 - **Never** stage a README page or a talk deck by hand ahead of its day, and
-  never put a deck in `docs/talks/` before its exercises are released.
+  never put a deck in `docs/talks/` before its exercises are released, unless
+  the instructor has said so (for READMEs, by adding them to `EARLY`).
 
 ## Formatting conventions
 

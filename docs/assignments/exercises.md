@@ -8,10 +8,9 @@ exercise's solution ships with the next release. Two hints ship with each
 exercise; the reference solution ships with the next release
 (`oslings solution <name>`).
 
-An exercise's name links to its README, the lesson `oslings lesson` shows,
-once the exercise is released: each README goes up here on its release day,
-never before. The starter code is not published here; it reaches you through
-OSlings, in class on the class network.
+An exercise's name links to its README, the lesson `oslings lesson` shows.
+The starter code is not published here; it reaches you through OSlings, in
+class on the class network.
 
 ★ marks **extra credit**: optional, released alongside the session listed, and
 worked once that day's core exercises pass. Nothing later depends on it, and
@@ -68,14 +67,14 @@ Exercises `30k`–`60k`. From an empty crate to a kernel that boots, pages, sche
 | `46k` | [**46k_shell**](exercises/46k_shell.md) | A kernel-mode REPL: `pwd`, `ls`, `cd`, `mkdir` | Thu Nov 12 | boots in QEMU |
 | `47k` ★ | [**47k_file_commands**](exercises/47k_file_commands.md) | *Extra credit, +0.5.* `touch`, `cat`, `echo >`, `rm`, `rmdir` | Thu Nov 12 | boots in QEMU |
 | `48k` | [**48k_user_mode**](exercises/48k_user_mode.md) | The trampoline, the trapframe, `ecall`, and the first `sret` | Fri Nov 13 | boots in QEMU |
-| `49k` | **49k_exec** (README on release day) | Load a named program of any size, with `argv` | Tue Dec 1 | boots in QEMU |
-| `50k` | **50k_file_descriptors** (README on release day) | A per-process fd table over the filesystem | Tue Dec 1 | boots in QEMU |
-| `51k` | **51k_fork_wait** (README on release day) | `fork`, `exit`, `wait`, and a real multi-process scheduler | Thu Dec 3 | boots in QEMU |
-| `52k` | **52k_userland** (README on release day) | `exec` as a system call — a shell running in user mode | Thu Dec 3 | boots in QEMU |
-| `53k` | **53k_ship_your_commands** (README on release day) | Run the commands you wrote in Module 1 on your own kernel | Fri Dec 4 | boots in QEMU |
-| `54k` ★ | **54k_elf_loader** (README on release day) | *Extra credit, +1.0.* Read a real ELF executable — entry point, per-segment permissions, and `.bss` | Fri Dec 4 | boots in QEMU |
+| `49k` | [**49k_exec**](exercises/49k_exec.md) | Load a named program of any size, with `argv` | Tue Dec 1 | boots in QEMU |
+| `50k` | [**50k_file_descriptors**](exercises/50k_file_descriptors.md) | A per-process fd table over the filesystem | Tue Dec 1 | boots in QEMU |
+| `51k` | [**51k_fork_wait**](exercises/51k_fork_wait.md) | `fork`, `exit`, `wait`, and a real multi-process scheduler | Thu Dec 3 | boots in QEMU |
+| `52k` | [**52k_userland**](exercises/52k_userland.md) | `exec` as a system call — a shell running in user mode | Thu Dec 3 | boots in QEMU |
+| `53k` | [**53k_ship_your_commands**](exercises/53k_ship_your_commands.md) | Run the commands you wrote in Module 1 on your own kernel | Fri Dec 4 | boots in QEMU |
+| `54k` ★ | [**54k_elf_loader**](exercises/54k_elf_loader.md) | *Extra credit, +1.0.* Read a real ELF executable — entry point, per-segment permissions, and `.bss` | Fri Dec 4 | boots in QEMU |
 | `55k` ★ | [**55k_pipes**](extra-credit.md#55k) | *Extra credit, +1.0.* Design a pipe: a bounded buffer between two processes (design only) | design only, no starter | shown in office hours |
-| `60k` ★ | **60k_preemption** (README on release day) | *Extra credit, +0.5.* Timer preemption — a time slice per process, so round robin shares the CPU | Fri Dec 4 | boots in QEMU |
+| `60k` ★ | [**60k_preemption**](exercises/60k_preemption.md) | *Extra credit, +0.5.* Timer preemption — a time slice per process, so round robin shares the CPU | Fri Dec 4 | boots in QEMU |
 
 
 Every layer under this line is yours:
