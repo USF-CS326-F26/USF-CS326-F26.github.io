@@ -5,7 +5,7 @@ hide:
 
 # Shipped Without an Edit
 
-**Exercise:** `53k_ship_your_commands` · **Fri Dec 4** · **Length:** 6:54 · **Lecture:** [Week 15 · What `oslings ship` does](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#53k-ship) · **Explainer:** [Shipped Without an Edit](https://claude.ai/artifact/CDEnn8ordtoJd4wwSwY2yn)
+**Exercise:** `53k_ship_your_commands` · **Fri Dec 4** · **Length:** 6:54 · **Reading:** [Week 15 · What `oslings ship` does](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#53k-ship) · **Explainer:** [Shipped Without an Edit](https://claude.ai/artifact/CDEnn8ordtoJd4wwSwY2yn)
 
 A narrated walk through the explainer, for before Friday's session (Dec 4),
 to go with the Week 15 reading

@@ -5,7 +5,7 @@ hide:
 
 # New Program, Same Process
 
-**Exercise:** `52k_userland` · **Thu Dec 3** · **Length:** 6:53 · **Lecture:** [Week 15 · Replace the program, keep the process](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#52k-exec) · **Explainer:** [New Program, Same Process](https://claude.ai/artifact/Ag7YkojbjxoChZo8SP5QiX)
+**Exercise:** `52k_userland` · **Thu Dec 3** · **Length:** 6:53 · **Reading:** [Week 15 · Replace the program, keep the process](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#52k-exec) · **Explainer:** [New Program, Same Process](https://claude.ai/artifact/Ag7YkojbjxoChZo8SP5QiX)
 
 A narrated walk through the explainer, for before Thursday's session (Dec 3),
 to go with the Week 15 reading

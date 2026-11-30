@@ -30,7 +30,7 @@ for the new days.
 | 8. [Shipped Without an Edit](week15-ship.md) (6:54) | [Shipped Without an Edit](https://claude.ai/artifact/CDEnn8ordtoJd4wwSwY2yn) | `53k_ship_your_commands` · Fri Dec 4 |
 | 9. [From Keypress to Exit](week15-long.md) (6:48) | [From Keypress to Exit](https://claude.ai/artifact/4UU9Q2pVQT7CVysiv3Bzre) | `53k_ship_your_commands` (one command, end to end) · Fri Dec 4 |
 | 10. [Headers Say Where](week15-elf.md) (6:26) | [Headers Say Where](https://claude.ai/artifact/9zsP6AY1tpZmeKj5kHqyaL) | `54k_elf_loader` (extra credit) · Fri Dec 4 |
-| 11. [The Timer Takes It Back](week15-preempt.md) (6:38) | [The Timer Takes It Back](https://claude.ai/artifact/HxX9xDiAcyp99Gf7cJvsTb) | `60k_preemption` (extra credit) · Fri Dec 4 |
+| 11. [The Timer Takes It Back](week15-preempt.md) (6:39) | [The Timer Takes It Back](https://claude.ai/artifact/HxX9xDiAcyp99Gf7cJvsTb) | `60k_preemption` (extra credit) · Fri Dec 4 |
 
 Each video walks through one explainer page, and the pages are interactive:
 after a video, open its page and step through it yourself, case by case.
