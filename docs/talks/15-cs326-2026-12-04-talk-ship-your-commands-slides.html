@@ -290,7 +290,7 @@ Tiny images: `echo` is 332 bytes; `grep`, under three kilobytes of a 64 KiB budg
 Notes:
 **3:30–6:00** (2½ min).
 - Build (in release mode), flatten, write, embed: the generated `userbin.rs` pulls each image into the kernel with `include_bytes!`. Before flattening, it checks the ELF really is a RISC-V executable. A flat image is bytes copied to address 0 and run from the first one, the same shape as the hand-written assembly programs in `exec.rs`. Flattening keeps the bytes and forgets the rest of what the ELF file knew; a loader that reads the ELF itself is extra credit `54k`, two slides on.
-- Tiny because nothing came along: no standard library, no allocator, no formatting machinery. The sizes are the README's reference solutions, and yours will differ a little: `grep` is about 4% of the budget. When you run `oslings ship`, it prints each command's name and image size.
+- Tiny because nothing came along: no standard library, no allocator, no formatting machinery. The sizes are the README's reference solutions, and yours will differ a little: `grep` is under 5% of the budget. When you run `oslings ship`, it prints each command's name and image size.
 - **Q:** "Does `oslings ship` change my source?" No. It builds the same files you wrote in September; only the target changes.
 
 ---

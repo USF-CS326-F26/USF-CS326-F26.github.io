@@ -63,8 +63,8 @@ Two details worth knowing.
 
 **The images are tiny.** With no standard library, no allocator, and no
 formatting machinery, the whole of `grep` is under three kilobytes (these are
-the reference solutions, built with the stable Rust of late November 2026;
-yours will differ a little, and so will these under another Rust version):
+the reference solutions, built with Rust 1.89.0; yours will differ a little,
+and a newer Rust moves each of these by up to about 80 bytes):
 
 | Command | Image | Fraction of the 64 KiB budget |
 |---|---|---|

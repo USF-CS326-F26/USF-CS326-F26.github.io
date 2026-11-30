@@ -264,8 +264,8 @@ runaway program takes a page fault instead of quietly corrupting its own
 stack.
 
 Measured flat-image sizes for the reference solutions, built exactly as
-`oslings ship` builds them (with the stable Rust of late November 2026; yours
-will differ a little, and so will these under another Rust version):
+`oslings ship` builds them (with Rust 1.89.0; yours will differ a little, and a
+newer Rust moves each of these by up to about 80 bytes):
 
 | Command | Flat image | Fraction of the 64 KiB budget |
 |---|---|---|

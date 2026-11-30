@@ -220,16 +220,16 @@ CS 326 Operating Systems · Tuesday, November 24
 [The Week 15 page](15-cs326-2026-11-24-exec-and-file-descriptors/): Thanksgiving falls between today and Dec 1, so read **Essentials** now and again before the session.
 
 Notes:
-**Minute plan** (105 minutes; the session is Thu Dec 3, nine days and Thanksgiving away)
+**Minute plan** (105 minutes; the session is Tue Dec 1, seven days and Thanksgiving away)
 
 | Min | Segment | Slides |
 |---|---|---|
 | 0–5 | This week: Thanksgiving, and the Final | title, this-week |
-| 5–45 | Part I · Thursday Dec 3 · `49k` (9 core, ending with the one thing) | thu-49k … 49k-one-thing |
-| 45–75 | Part II · Thursday Dec 3 · `50k` (8 core, ending with the one thing) | thu-50k … 50k-one-thing |
+| 5–45 | Part I · Tuesday Dec 1 · `49k` (9 core, ending with the one thing) | thu-49k … 49k-one-thing |
+| 45–75 | Part II · Tuesday Dec 1 · `50k` (8 core, ending with the one thing) | thu-50k … 50k-one-thing |
 | 75–90 | For the exam: the two-table design (3 exam slides, On the Final) | exam-two-tables, exam-shared-offset, exam-refcount |
 | 90–93 | Summary | summary |
-| 93–98 | Before Dec 3 (the prep's questions only; the Dec 1 lecture walks the prep), then Next week | before-dec-3, next-week |
+| 93–98 | Before Dec 1 (the prep's questions only; no lecture walks the prep, and Dec 1 opens with a short talk), then Next week | before-dec-3, next-week |
 | 98–105 | Buffer: questions, or ↓ Problem 4 (under exam-shared-offset) at the board | |
 
 Part I has slack by design: if you reach 49k-argv by minute 30, work ↓ Problem 1 (the argv block) there at the board, about 5 minutes.
@@ -244,11 +244,11 @@ Part I has slack by design: if you reach 49k-argv by minute 30, work ↓ Problem
 4. 49k-flat: say on 49k-two-calls, "the image runs at 0, so it names every address as a distance from the `pc`".
 5. 50k-uniform: say on 50k-open, "the kernel settles console or file inside each call, so no program ever has to".
 6. 49k-one-thing and 50k-one-thing: one sentence each, on 49k-start ("a register nobody stored arrives as 0") and on 50k-offset ("an offset stuck at 0 never reaches the end").
-7. 49k-fail: one sentence on 49k-start: "a failed launch leaves no trace; from Dec 4, build the new world before destroying the old".
+7. 49k-fail: one sentence on 49k-start: "a failed launch leaves no trace; from Dec 3, build the new world before destroying the old".
 8. 50k-cursor: leave the code up and read its last comment; 30 seconds.
 9. Compress only, never skip (Final scope): thu-49k and thu-50k in 30 seconds each: the door recap in one breath, and "an fd is a small integer that means something only through this process's table".
 10. Compress only, never skip (Final scope): 49k-two-calls in 30 seconds: "`fork` copies, `exec` replaces; same pid".
-11. before-dec-3: last to go. At minimum say "reread Essentials before Dec 3; the Dec 1 lecture walks the prep".
+11. before-dec-3: last to go. At minimum say "reread Essentials before Dec 1, and do the prep".
 
 Never cut: exam-two-tables, exam-shared-offset and exam-refcount (On the Final). The fast-path slides thu-49k, 49k-load, 49k-layout, 49k-argv, 49k-start, thu-50k, 50k-fd, 50k-table, 50k-offset and 50k-open carry the Final's program-loading and descriptor scope: compress them, never skip them.
 
