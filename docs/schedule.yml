@@ -363,6 +363,8 @@ weeks:
       topic: "Week 9's lecture: Processes, the Context Switch, and Scheduling"
       section_01:
         recording: "https://usfca.zoom.us/rec/share/DfZrhJwGXrpACDRs-C9P_Zi-tZnX-nZxVgyqUNAKJ_ldhojoUN-gb7oV3L9FujMq.Dp7H6neI5kwzsL1l"
+      section_02:
+        recording: "https://usfca.zoom.us/rec/share/Q9jZ1UehdmMa4uY4NgEQqwklESyA8smqQ-rIlbmpXe2FQWtwopgTKxpy4apjsKHl.VlC1rAWfa1HT9U7Y"
       links:
         - text: "Lecture"
           url: "lectures/09-cs326-2026-10-13-processes-context-switch-and-scheduling/"
@@ -453,6 +455,10 @@ weeks:
       date: "Oct 27"
       type: "lecture"
       topic: "Locks, Semaphores, and Turning the MMU On"
+      section_01:
+        recording: "https://usfca.zoom.us/rec/share/YZt81EHrpRdh1_YLWkvSwfOvpMKyiUIaWhV2tRaFaXKC4BxcnhuZwctzwG0gZEJl.wy5HQrtKA57DWyuI"
+      section_02:
+        recording: "https://usfca.zoom.us/rec/share/-r2zUMCoLHVxitUHZNB4K9gQpZvFDiBz6AiGVGU_MSndHVRzU6K6xrPQaxXd7lLh.tmjBxqCzB3gDvLBM"
       links:
         - text: "Lecture"
           url: "lectures/10-cs326-2026-10-27-locks-semaphores-and-the-mmu-on/"
@@ -512,6 +518,10 @@ weeks:
       date: "Nov 3"
       type: "lecture"
       topic: "Files, Boot Order, and Traps"
+      section_01:
+        recording: "https://usfca.zoom.us/rec/share/lDIcY9ddZoy3anZUhg9HvNMoTvSkfigA0g86bFLu4rzyFyqY1GAHmU8yNTw9I0DF.5yhI0EeAEf4J_gsX"
+      section_02:
+        recording: "https://usfca.zoom.us/rec/share/44asZ3Dq1S7VX3mheux3wA4HVe7u_0j8i8-FJXMmBHcinRxVi7A-i9lfrHQWnA6R.QP2v6oGCv6vci1Ws"
       links:
         - text: "Lecture"
           url: "lectures/11-cs326-2026-11-03-filesystems-boot-order-and-traps/"
@@ -574,6 +584,10 @@ weeks:
       date: "Nov 10"
       type: "lecture"
       topic: "The Console, the Shell, and User Mode"
+      section_01:
+        recording: "https://usfca.zoom.us/rec/share/knnQPNqsDvnJjTu2zJqujgdki-n20xMeh87d4JvzG3bE6hoAxpJRENApEDOMUPf0.yaRIdUVXHKcAwSDp"
+      section_02:
+        recording: "https://usfca.zoom.us/rec/share/-qo02J9arZkOhlKiaGGl6fWa3MML-WVaaDFeRqG_SpEMx8N3X-4hlyB05dAmCopW.xml5jGYL789ipXyE"
       links:
         - text: "Lecture"
           url: "lectures/12-cs326-2026-11-10-console-shell-and-user-mode/"
@@ -642,6 +656,10 @@ weeks:
       date: "Nov 17"
       type: "lecture"
       topic: "Midterm 2 Review"
+      section_01:
+        recording: "https://usfca.zoom.us/rec/share/MgQPyRb1-5koY0buCZ6E9cl2v3Js6pd4uO-z8nuXjah9OEsJyJXwgfG2e2VE1mhQ.s3SMJERLp8LjIqqP"
+      section_02:
+        recording: "https://usfca.zoom.us/rec/share/yoTbPAdVSfZccNdBBr44K9eVyIkHl7xoIjk3Nyzy9CEXdrbuA_RkWAWdKUQ0T8P1.J-PWtmVeEpNssARE"
       links:
         - text: "Lecture"
           url: "lectures/13-cs326-2026-11-17-midterm-2-review/"
@@ -674,6 +692,10 @@ weeks:
       date: "Nov 24"
       type: "lecture"
       topic: "Week 15's lecture: exec and File Descriptors"
+      section_01:
+        recording: "https://usfca.zoom.us/rec/share/cvV68UxaIUPIGsoDLb02M_9t_uAfKxrElkean-F4uBKfxis-pubbZeKP9dqQHFyN.7KV4OBoULLMffAmS"
+      section_02:
+        recording: "https://usfca.zoom.us/rec/share/VcilqJa-wUp30Ildaq8ErgvMK1PLiS_PhmBq2Tkuud_2FeaaJQIstwOV21vM14Ci.QBzkY6z6Vfjlqaqh"
       links:
         - text: "Lecture"
           url: "lectures/15-cs326-2026-11-24-exec-and-file-descriptors/"

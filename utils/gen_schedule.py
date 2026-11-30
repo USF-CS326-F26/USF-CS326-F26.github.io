@@ -77,6 +77,18 @@ RECORDINGS = {
     ("Oct 6", "01"): "https://usfca.zoom.us/rec/share/8g-j3Phys_08umjl8_0JSZf9_XUeyupN5fEYgzClkFqHo_PCCBhBKew6B45Y0vIc.q4t6JG1hSTlCMnNp",
     ("Oct 6", "02"): "https://usfca.zoom.us/rec/share/CZUmGjWgJDkFbkeupLSCm_ODoIt_QjXxhLsudbfAdBlZa-05SrDMt5-ScrDDSyv1.5jPkDYsmEh0LsT8s",
     ("Oct 13", "01"): "https://usfca.zoom.us/rec/share/DfZrhJwGXrpACDRs-C9P_Zi-tZnX-nZxVgyqUNAKJ_ldhojoUN-gb7oV3L9FujMq.Dp7H6neI5kwzsL1l",
+    ("Oct 13", "02"): "https://usfca.zoom.us/rec/share/Q9jZ1UehdmMa4uY4NgEQqwklESyA8smqQ-rIlbmpXe2FQWtwopgTKxpy4apjsKHl.VlC1rAWfa1HT9U7Y",
+    ("Oct 27", "01"): "https://usfca.zoom.us/rec/share/YZt81EHrpRdh1_YLWkvSwfOvpMKyiUIaWhV2tRaFaXKC4BxcnhuZwctzwG0gZEJl.wy5HQrtKA57DWyuI",
+    ("Oct 27", "02"): "https://usfca.zoom.us/rec/share/-r2zUMCoLHVxitUHZNB4K9gQpZvFDiBz6AiGVGU_MSndHVRzU6K6xrPQaxXd7lLh.tmjBxqCzB3gDvLBM",
+    ("Nov 3", "01"): "https://usfca.zoom.us/rec/share/lDIcY9ddZoy3anZUhg9HvNMoTvSkfigA0g86bFLu4rzyFyqY1GAHmU8yNTw9I0DF.5yhI0EeAEf4J_gsX",
+    ("Nov 3", "02"): "https://usfca.zoom.us/rec/share/44asZ3Dq1S7VX3mheux3wA4HVe7u_0j8i8-FJXMmBHcinRxVi7A-i9lfrHQWnA6R.QP2v6oGCv6vci1Ws",
+    ("Nov 10", "01"): "https://usfca.zoom.us/rec/share/knnQPNqsDvnJjTu2zJqujgdki-n20xMeh87d4JvzG3bE6hoAxpJRENApEDOMUPf0.yaRIdUVXHKcAwSDp",
+    ("Nov 10", "02"): "https://usfca.zoom.us/rec/share/-qo02J9arZkOhlKiaGGl6fWa3MML-WVaaDFeRqG_SpEMx8N3X-4hlyB05dAmCopW.xml5jGYL789ipXyE",
+    ("Nov 17", "01"): "https://usfca.zoom.us/rec/share/MgQPyRb1-5koY0buCZ6E9cl2v3Js6pd4uO-z8nuXjah9OEsJyJXwgfG2e2VE1mhQ.s3SMJERLp8LjIqqP",
+    # Nov 17, section 02: Zoom kept only 0:16:33 of the session, the one recording it sent.
+    ("Nov 17", "02"): "https://usfca.zoom.us/rec/share/yoTbPAdVSfZccNdBBr44K9eVyIkHl7xoIjk3Nyzy9CEXdrbuA_RkWAWdKUQ0T8P1.J-PWtmVeEpNssARE",
+    ("Nov 24", "01"): "https://usfca.zoom.us/rec/share/cvV68UxaIUPIGsoDLb02M_9t_uAfKxrElkean-F4uBKfxis-pubbZeKP9dqQHFyN.7KV4OBoULLMffAmS",
+    ("Nov 24", "02"): "https://usfca.zoom.us/rec/share/VcilqJa-wUp30Ildaq8ErgvMK1PLiS_PhmBq2Tkuud_2FeaaJQIstwOV21vM14Ci.QBzkY6z6Vfjlqaqh",
 }
 
 # Interactive explainers, published as Claude artifacts: (session date, the
