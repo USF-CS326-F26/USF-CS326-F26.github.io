@@ -2,7 +2,7 @@
 
 **Session:** Fri Dec 4, 1h30 · **Exercises:** `53k_ship_your_commands` · **Prep time:** ~40 min · **Lecture:** [Week 15 · fork, wait, and the User Shell](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md)
 
-**Same reading as Thursday.** Read the `53k` part of [Week 15 · Essentials](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#essentials) before class. The session opens with a 15-minute talk.
+**Same reading as Thursday.** Read the `53k` part of [Week 15 · Essentials](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#essentials) before class. The session opens with a 15-minute talk. `53k` is not on the final; the long question it rehearses below is.
 
 ## What you will build
 

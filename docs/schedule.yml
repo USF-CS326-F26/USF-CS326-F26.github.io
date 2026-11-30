@@ -796,7 +796,7 @@ weeks:
     tuesday:
       date: "Dec 8"
       type: "exam"
-      topic: "FINAL EXAM — cumulative, weighted toward 49k–53k"
+      topic: "FINAL EXAM — a third each: Midterm 1, Midterm 2, and 49k–52k"
       links:
         - text: "Optional reading"
           url: "lectures/16-cs326-2026-12-08-final-review-and-beyond/"

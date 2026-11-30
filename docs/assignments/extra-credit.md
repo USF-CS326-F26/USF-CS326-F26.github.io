@@ -123,7 +123,7 @@ An ELF file answers all three. You implement `elf::load`:
 About eighty lines. It is exactly what xv6's `exec` does, and after it, the
 kernel loads a real executable format rather than a blob. It is released on
 Friday, December 4 with `53k` and builds on `53k`'s finished kernel, so start
-it only once `53k`, the day's core exercise, passes.
+it only once `53k`, the day's core exercise, passes. It is not on the final.
 
 > One detail that trips everyone: `include_bytes!` gives you a byte slice with
 > alignment 1, so you cannot cast it to a header struct and read fields. Read
@@ -160,7 +160,7 @@ You write `preempt` and its call; everything else is given. It is released on
 Friday, December 4 with `53k`, and its prerequisite is `51k_fork_wait`:
 do `53k_ship_your_commands` first if you want your own commands to keep
 working. Nothing later depends on it. Like `54k`, start it only once `53k`,
-the day's core exercise, passes.
+the day's core exercise, passes, and like `54k` it is not on the final.
 
 Before you start, the explainer
 [The Timer Takes It Back](https://claude.ai/artifact/HxX9xDiAcyp99Gf7cJvsTb)

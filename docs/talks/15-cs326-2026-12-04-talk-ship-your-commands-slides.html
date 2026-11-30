@@ -390,6 +390,7 @@ Notes:
 - Today `loop {}` at the `rv6$` prompt never returns, and the only way out is Ctrl-A X: the timer traps ten times a second, and the kernel hands the CPU straight back. With `preempt`, a used-up slice calls `proc_yield`, the same path `wait` has used since `51k`: the process stays `Runnable`, round robin runs the next one, and later it continues where the tick stopped it. Only who decided differs. In `usertrap`'s timer branch, the given lines clear the pending bit; your call goes after them.
 - Stopping anywhere is safe: `uservec` saves all 31 registers and `usertrap` saves `sepc`, the kernel side waits on the process's own kernel stack, and its page table is its own. Only user code is preempted, because rv6's kernel data has no locks. A slice trades switching cost against waiting; two ticks, about 0.2 s, is long enough to see: `run rr` prints a run of A, B or C per slice. Video: The Timer Takes It Back.
 - **Q:** "Why does the trapframe save every register, not just the ones a call preserves?" A tick is not a call: the program had no chance to save anything.
+- Not on the final.
 
 ---
 
@@ -398,7 +399,7 @@ Notes:
 ## Next: the final, Tuesday, Dec 8
 
 - [The final](../assignments/final/): the regular Tuesday room and slot; closed book, the printed Cheatsheet, no devices
-- Cumulative, weighted toward `49k`–`53k`, with one long question: one command, keypress to next prompt
+- A third each: Midterm 1, Midterm 2, and `49k`–`52k`; one long question: one command, keypress to next prompt
 - Rehearse it with today's `mycat`: [one layer per line](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell/#53k-layers)
 - [Practice Set 3](../assignments/practice-set-03/): out today, solutions Mon Dec 7; on paper first
 
@@ -406,7 +407,7 @@ Notes:
 **14:00–15:00** (1 min).
 - There is no exam in finals week: Dec 8 is the last thing the course asks. At every layer of the long question, name the component that acts, the CSR or data structure it uses, and what the alternative would have cost. Once `53k` passes, tell the `$ mycat notes.txt` walk aloud, on the command you just shipped; the final's question walks a single operation through every layer, so practice the method, not the lines.
 - Then open OSlings: `53k` first, and the extra credit only after it passes.
-- **Q:** "Are `54k` and `60k` on the final?" `54k` is not, as the Week 15 page says. For the rest, the final page lists the scope: its new material is `49k`–`53k`.
+- **Q:** "Are `53k`, `54k` and `60k` on the final?" No. A third of the final is Midterm 1, a third Midterm 2, and a third `49k`–`52k` with the lectures since. The long question walks a command like today's `mycat`, but what `oslings ship` does is not asked.
                 </textarea>
             </section>
         </div>

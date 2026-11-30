@@ -19,7 +19,9 @@
 
 The final, Tue Dec 8, always asks one long question: walk one command
 through the whole system, from a keypress to the next prompt. This week
-supplies the last layers of that walk.
+supplies the last layers of that walk. The final covers this page's `51k`
+and `52k` Essentials, its For the exam section and the long question;
+`53k`, the extra credit and Going deeper are not on it.
 
 The session on Tuesday, Dec 1, rests on the Nov 24 lecture, where `exec`
 starts a program by name and a file descriptor indexes a table of open files.
@@ -205,6 +207,9 @@ effect is on the shell.
 `53k_ship_your_commands` runs the `echo`, `cat`, `wc` and `grep` you wrote in
 September on your own kernel, without editing a line.
 
+*`53k` is not on the final. The [long question](#53k-layers) below uses
+`mycat` only as its command: any program `sh` runs takes the same path.*
+
 #### One source, two backends { #53k-backends }
 
 In `10c`–`13c` you called `ulib`, never `std`. It has two private
@@ -322,7 +327,8 @@ the process will use; `satp` changes in the trampoline, between two
 `sfence.vma`s.
 { #exam-sfence }
 
-**Cumulative retrieval** · *Final.* Practice Set 3 Problem 12 needs
+**Cumulative retrieval** · *Final.* A third of the final is Midterm 1
+material and a third Midterm 2 material. Practice Set 3 Problem 12 needs
 [`scause`](11-cs326-2026-11-03-filesystems-boot-order-and-traps.md#44k-scause),
 [the Sv39 split](07-cs326-2026-10-06-boot-physical-pages-and-sv39.md#33k-address)
 and [the trampoline's one address](12-cs326-2026-11-10-console-shell-and-user-mode.md#exam-top-pages).

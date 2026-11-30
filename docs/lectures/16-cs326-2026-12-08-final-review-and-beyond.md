@@ -15,18 +15,22 @@
 The final is closed book, on paper, with the printed
 [Cheatsheet](../guides/cheatsheet.md) as your one reference.
 
-It is cumulative, weighted toward `49k`–`53k`. Everything from both midterms
-may appear as a building block, as
-[Practice Set 3 Part E](../assignments/practice-set-03.md#part-e-cumulative-retrieval-modules-1-and-2)
-shows. The bulk is five topics, each mapped to its week 15 section
-[below](#topics).
+A third of it is Midterm 1 material, a third Midterm 2 material, and a third
+the exercises and lectures since Midterm 2 (`49k`–`52k`): five topics, each
+mapped to its week 15 section [below](#topics). `53k`, the extra credit
+(`54k`, `60k`) and pipes are not on it; the
+[Final Exam](../assignments/final.md#scope) page has the details.
 
 One long question follows a single operation through every layer, naming at
 each step the component that acts, the CSR or structure involved, and what the
 alternative would have cost.
 
 [Practice Set 3](../assignments/practice-set-03.md), out Friday, December 4,
-is the review. Work it on paper before its solutions go up on Monday.
+is the review for the last third. Work it on paper before its solutions go
+up on Monday. For the two midterm thirds, rework
+[Midterm 1](../assignments/midterm-1-solutions.md) and
+[Midterm 2](../assignments/midterm-2-solutions.md) from their keys and
+videos.
 
 ---
 
@@ -131,7 +135,7 @@ What the alternatives cost:
 
 ---
 
-## The five final topics { #topics }
+## The five topics since Midterm 2 { #topics }
 
 | Topic | Where it lives | Say this |
 |---|---|---|

@@ -234,7 +234,7 @@ Notes:
 | 85–100 | Summary, Before Tuesday (the Dec 1 prep, which Nov 24 could not walk), Before Thursday and Friday (the Dec 3 and Dec 4 preps), then the final's logistics | summary, before-thursday, before-friday, next-week |
 | 100–105 | Buffer: questions on the final, or one ↓ stack (Problem 3 under exam-two-calls) | |
 
-**Fast path** (the minimum lecture, 18 ids; longer than usual because nine slides carry Final material and the final is a week away): this-week, recap-two-tables, recap-shared-offset, fri-51k, 51k-child, 51k-zombie, 51k-scheduler, exam-init, fri-52k, 52k-shell, exam-two-calls, exam-shell, exam-sfence, fri-53k, 53k-ship, 53k-layers, exam-long, next-week.
+**Fast path** (the minimum lecture, 18 ids; longer than usual because the `51k` and `52k` core and nine exam slides carry Final material, and the final is a week away): this-week, recap-two-tables, recap-shared-offset, fri-51k, 51k-child, 51k-zombie, 51k-scheduler, exam-init, fri-52k, 52k-shell, exam-two-calls, exam-shell, exam-sfence, fri-53k, 53k-ship, 53k-layers, exam-long, next-week.
 
 **Cut order** (cut from the top when behind):
 
@@ -769,6 +769,7 @@ Notes:
 - Read `target_os = "none"` as "no operating system underneath"; it follows from the target, so it cannot disagree with the build. Each listing is one line of many, and the second is from a Mac. The only `cfg` in a command file is one `cfg_attr` line that turns on `no_std` for the kernel target.
 - Read `in("a7") 11usize` as "the call number goes in `a7`", and `lateout("a0") pid` as "afterward, `a0` holds the answer". The numbers are your dispatch table's: `read` is 5, `write` 16.
 - **Q:** "Why write `ulib` in September, when `println!` was right there?" For Friday: the same source compiles against `std` on your laptop and against your own system calls on rv6, unedited.
+- `53k` is not on the final; the long question (53k-layers) is, and it uses `mycat` only as its command.
 
 ---
 
@@ -879,7 +880,7 @@ exit, wait   exit(0) leaves a zombie; sh reaps it, writes "$ ", reads again
 The past form, `rv6$ ls`, never leaves the kernel shell: no `fork`, `exec` or user mode.
 
 Notes:
-- On the final, Tue Dec 8: the long question (the page's 53k-layers). Walk the ten lines aloud, about a minute each, and name the exercise behind each: `43k`/`44k` and `45k`; `45k`; `52k`; `51k`; `36k` and `35k`; `49k`, `52k` and `53k`; `48k`; `50k`; `50k` (and `41k`'s driver, if you did the extra credit); `51k`.
+- On the final, Tue Dec 8: the long question (the page's 53k-layers). Walk the ten lines aloud, about a minute each, and name the exercise behind each: `43k`/`44k` and `45k`; `45k`; `52k`; `51k`; `36k` and `35k`; `49k` and `52k` (`53k` only put `mycat` in the table); `48k`; `50k`; `50k` (and `41k`'s driver, if you did the extra credit); `51k`.
 - final.md asks for the component that acts and the CSR or data structure involved at each step: the PLIC claim, the ring, the saved `a0`, the state array, the page table, `sepc` and `satp`, `a7`, the file table, the zombie's status.
 - **Q:** "Where does line assembly happen?" In `sh` itself: it reads one byte per call and echoes each, so the kernel's console only buffers bytes. (The past form's `rv6$ ls` assembles its line inside the kernel shell and runs `ls` there, which is why this deck walks `mycat`.)
 
@@ -925,7 +926,7 @@ Notes:
 
 Notes:
 - One sentence per bullet, in the order of the page. Every bullet is Thursday's, Friday's or the final's.
-- **Q:** "What should I study for the final from this deck?" The exam slides, then Practice Set 3 on paper; the page's four problems are the same material.
+- **Q:** "What should I study for the final from this deck?" The `51k` and `52k` core and the exam slides, then Practice Set 3 on paper. The page's Problems 1–3 (↓, optional) drill the same ideas; Problem 4 is `53k`, which is not on the final.
 
 ---
 
@@ -970,7 +971,7 @@ Notes:
 ## The final: Tuesday, Dec 8, in this room
 
 - [The final](../assignments/final/): the regular Tuesday slot; closed book, the printed Cheatsheet, no devices
-- Cumulative, weighted toward `49k`–`53k`, with one long question
+- A third each: Midterm 1, Midterm 2, and `49k`–`52k`; one long question. Not on it: `53k`, `54k`, `60k`, pipes
 - [Practice Set 3](../assignments/practice-set-03/): out Fri Dec 4, solutions Mon Dec 7; do it on paper first
 - The Week 16 reading, [Final Review and Beyond](16-cs326-2026-12-08-final-review-and-beyond/): optional, the long question rehearsed
 

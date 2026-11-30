@@ -619,8 +619,8 @@ binaries: no ELF header, no relocation, no linker involved at load time.
 | `execfail` | execs a missing program, checks `exec` returned -1, exits 7 | `exec.rs` |
 
 Type `progs` at the `rv6$` prompt to print this list from the running kernel
-(`Shell::cmd_progs()` in `shell.rs`). In `52k`'s final step, `oslings ship` replaces several of
-these with the commands you wrote in Module 1 — see
+(`Shell::cmd_progs()` in `shell.rs`). In `53k`, `oslings ship` adds the commands you wrote in
+Module 1 to this lookup, as `myecho`, `mycat` and the rest: see
 [ulib and Commands](ulib-and-commands.md).
 
 ## Locks, and the ordering rules

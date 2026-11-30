@@ -222,7 +222,7 @@ week.**
 |---|---|
 | **Midterm 1** — Thursday, October 15 | Module 1 (`00r`–`21r`) and the kernel through paging (`30k`–`33k`) |
 | **Midterm 2** — Thursday, November 19 | Processes (`34k`) through user mode (`48k`) |
-| **Final** — Tuesday, December 8 | Cumulative, weighted toward `49k`–`53k` |
+| **Final** — Tuesday, December 8 | One third each: Midterm 1 material, Midterm 2 material, and the exercises and lectures since Midterm 2 (`49k`–`52k`) |
 
 All three are **on paper, closed book**, with one permitted reference: the
 course cheatsheet, which is published on this site and which you may print.

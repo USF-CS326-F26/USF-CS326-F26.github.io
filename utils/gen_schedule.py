@@ -444,7 +444,7 @@ def sessions():
                 ("Video · The Timer Takes It Back", "/videos/week15-preempt/")))
 
     add(16, 'tuesday', 'Dec 8', 'exam',
-        'FINAL EXAM — cumulative, weighted toward 49k–53k',
+        'FINAL EXAM — a third each: Midterm 1, Midterm 2, and 49k–52k',
         links=L(("Final Exam", "/assignments/final/"),
                 ("Exam Prep", "/guides/exam-prep/"),
                 ("Practice Set 3", "/assignments/practice-set-03/")))

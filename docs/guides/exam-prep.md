@@ -13,14 +13,16 @@ constants, the [Cheatsheet](cheatsheet.md).
 |---|---|---|---|
 | **Midterm 1** | Thu **Oct 15**, in class, full period | Module 1 (`00r`–`21r`) plus `30k`–`33k` | 15% |
 | **Midterm 2** | Thu **Nov 19**, in class, full period | `34k`–`48k` — processes through user mode | 15% |
-| **Final** | Tue **Dec 8**, in class, full period | cumulative, weighted toward `49k`–`53k` | 20% |
+| **Final** | Tue **Dec 8**, in class, full period | a third each: Midterm 1, Midterm 2, and `49k`–`52k` | 20% |
 
 All three are given in class, in the period we already meet. The midterms
 fall on Thursdays, with no Friday exercise session in an exam week; the final is
-on the last day of class, and **there is no exam during finals week**. Later
-exams are cumulative in
-*concepts*: anything earlier may reappear as a building block, but no question
-rests only on old material. You must average C or better across the three to
+on the last day of class, and **there is no exam during finals week**. Midterm 2
+was cumulative in *concepts*: Midterm 1 material could reappear as a building
+block, but no question rested only on it. The final is different: a third of it
+is Midterm 1 material, a third Midterm 2 material, and a third the exercises
+and lectures since Midterm 2 (`49k`–`52k`), as
+[Final Exam](../assignments/final.md#scope) says. You must average C or better across the three to
 pass the course.
 
 ## Format
@@ -186,8 +188,8 @@ device caused it.
 
 1. **Reread your own code.** You wrote it, so you will recover it faster than
    anything you merely read. Midterm 1: `02r`, `04r`, `20a`, `32k`, `33k`.
-   Midterm 2: `35k`, `37k`, `39k`, `43k`, `48k`. Final: `49k`, `50k`,
-   `51k`, `52k`.
+   Midterm 2: `35k`, `37k`, `39k`, `43k`, `48k`. Final: all of these,
+   plus `49k`, `50k`, `51k` and `52k`.
 2. **Redraw the diagrams from memory**, then check them: the Sv39 address split
    and PTE layout; the free list threaded through the free pages themselves;
    `_entry` → `start` → `mret` → `kmain`; the double switch between a process
@@ -209,3 +211,6 @@ OSlings CLI flags, `cargo` invocations, QEMU command lines, and exact Rust API
 signatures. Structure is what is tested: "the trapframe parks
 `a7` at a fixed offset, so the kernel can read the syscall number after every
 user register is saved" is an answer. The number 168 is on the cheatsheet.
+
+Not on the final: `53k_ship_your_commands`, the extra credit (`54k`, `60k`),
+pipes, and the lecture pages' Going deeper sections.

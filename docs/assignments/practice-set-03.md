@@ -5,14 +5,17 @@ December 7 · **Prepares for:** the [Final Exam](final.md), Tuesday, December 8.
 
 This set is **ungraded**, and with the exam on the last day of class there is no
 session in which we work it together. Attempt it first, then read the solutions
-when they go up on December 7 — that is the review.
+when they go up on December 7: that is the review for the final's last third.
 
 **Do it on paper, with no computer.** That is the exam condition: closed book,
 by hand, with one permitted reference, the printed
 [Cheatsheet](../guides/cheatsheet.md). Every solution shows its arithmetic.
 
-Cumulative, weighted toward `49k`–`53k`. Each problem is labeled with its
-shape:
+Practice for the final's last third, `49k`–`52k` (Parts A to D), plus one
+cumulative problem (Part E) and the long question (Part F). The final is a
+third each Midterm 1, Midterm 2 and the material since; for the two midterm
+thirds, see [Final Exam · How to prepare](final.md#how-to-prepare). Each
+problem is labeled with its shape:
 **trace it**, **decode it**, or **order it / explain it**.
 
 ---
