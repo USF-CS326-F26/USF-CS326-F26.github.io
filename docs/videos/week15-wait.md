@@ -5,7 +5,7 @@ hide:
 
 # Exit, Then Wait
 
-**Exercise:** `51k_fork_wait` · **Thu Dec 3** · **Length:** 6:31 · **Lecture:** [Week 15 · `exit`, the zombie, and `wait`](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-zombie) · **Explainer:** [Exit, Then Wait](https://claude.ai/artifact/27hUGfhqXxLzZNR4e4eBV4)
+**Exercise:** `51k_fork_wait` · **Thu Dec 3** · **Length:** 6:32 · **Lecture:** [Week 15 · `exit`, the zombie, and `wait`](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-zombie) · **Explainer:** [Exit, Then Wait](https://claude.ai/artifact/27hUGfhqXxLzZNR4e4eBV4)
 
 A narrated walk through the explainer, for before Thursday's session (Dec 3),
 to go with the Week 15 reading

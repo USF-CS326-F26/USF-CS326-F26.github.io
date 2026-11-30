@@ -27,7 +27,7 @@ Reference images (64 KiB budget):
 
 | What | Time |
 |---|---|
-| Watch the videos [Shipped Without an Edit](../videos/week15-ship.md) (6:52), then [From Keypress to Exit](../videos/week15-long.md) (6:45), and, for the extra credit, [Headers Say Where](../videos/week15-elf.md) (6:25) and [The Timer Takes It Back](../videos/week15-preempt.md) (6:36). Each video's page links the explainer page it walks through | 27 min |
+| Watch the videos [Shipped Without an Edit](../videos/week15-ship.md) (6:54), then [From Keypress to Exit](../videos/week15-long.md) (6:48), and, for the extra credit, [Headers Say Where](../videos/week15-elf.md) (6:26) and [The Timer Takes It Back](../videos/week15-preempt.md) (6:38). Each video's page links the explainer page it walks through | 27 min |
 | [Week 15 · Friday · `53k` Ship your commands](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#fri-53k) through [What `oslings ship` does](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#53k-ship) | 3 min |
 | [Week 15 · The long question, one layer per line](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#53k-layers), with the `54k` extra-credit box | 3 min |
 | [ulib and Commands: The rv6 backend](../guides/ulib-and-commands.md#the-rv6-backend-one-ecall-per-call), [`oslings ship`](../guides/ulib-and-commands.md#oslings-ship) and [The budget](../guides/ulib-and-commands.md#the-budget-and-what-a-command-actually-costs) | 7 min |

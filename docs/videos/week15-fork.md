@@ -5,7 +5,7 @@ hide:
 
 # One Fork, Two Paths
 
-**Exercise:** `51k_fork_wait` · **Thu Dec 3** · **Length:** 6:33 · **Lecture:** [Week 15 · One call, two returns](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-fork) · **Explainer:** [One Fork, Two Paths](https://claude.ai/artifact/6ECwpF44qgTXfQfxUwvxP4)
+**Exercise:** `51k_fork_wait` · **Thu Dec 3** · **Length:** 6:36 · **Lecture:** [Week 15 · One call, two returns](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-fork) · **Explainer:** [One Fork, Two Paths](https://claude.ai/artifact/6ECwpF44qgTXfQfxUwvxP4)
 
 A narrated walk through the explainer, for before Thursday's session (Dec 3),
 to go with the Week 15 reading

@@ -5,7 +5,7 @@ hide:
 
 # From Keypress to Exit
 
-**Exercise:** `53k_ship_your_commands` (one command, end to end) · **Fri Dec 4** · **Length:** 6:45 · **Lecture:** [Week 15 · Friday · `53k` Ship your commands](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#fri-53k) · **Explainer:** [From Keypress to Exit](https://claude.ai/artifact/4UU9Q2pVQT7CVysiv3Bzre)
+**Exercise:** `53k_ship_your_commands` (one command, end to end) · **Fri Dec 4** · **Length:** 6:48 · **Lecture:** [Week 15 · Friday · `53k` Ship your commands](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#fri-53k) · **Explainer:** [From Keypress to Exit](https://claude.ai/artifact/4UU9Q2pVQT7CVysiv3Bzre)
 
 A narrated walk through the explainer, for before Friday's session (Dec 4),
 to go with the Week 15 reading

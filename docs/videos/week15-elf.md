@@ -5,7 +5,7 @@ hide:
 
 # Headers Say Where
 
-**Exercise:** `54k_elf_loader` (extra credit) · **Fri Dec 4** · **Length:** 6:25 · **Lecture:** [Week 15 · What a flat image costs](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#deeper-flat) · **Explainer:** [Headers Say Where](https://claude.ai/artifact/9zsP6AY1tpZmeKj5kHqyaL)
+**Exercise:** `54k_elf_loader` (extra credit) · **Fri Dec 4** · **Length:** 6:26 · **Lecture:** [Week 15 · What a flat image costs](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#deeper-flat) · **Explainer:** [Headers Say Where](https://claude.ai/artifact/9zsP6AY1tpZmeKj5kHqyaL)
 
 A narrated walk through the explainer, for before Friday's session (Dec 4),
 to go with the Week 15 reading

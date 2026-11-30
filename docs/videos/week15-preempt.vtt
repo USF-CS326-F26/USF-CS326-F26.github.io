@@ -6,203 +6,203 @@ Week 15: The Timer Takes It Back, for the extra-credit exercise 60k_preemption.
 00:06.866 --> 00:13.281
 A script steps this explainer, it was built with Claude, and its numbers are examples, not the lecture's.
 
-00:13.800 --> 00:16.210
-This follows the December 1 lecture.
+00:13.800 --> 00:17.479
+This follows the reading on fork, wait, and the user shell.
 
-00:16.810 --> 00:20.445
+00:18.079 --> 00:21.713
 60k is extra credit, not scheduled in class.
 
-00:21.045 --> 00:26.259
+00:22.313 --> 00:27.528
 You can write preempt and its call: a timer tick can take the CPU back.
 
-00:26.859 --> 00:30.026
+00:28.128 --> 00:31.295
 No solution code here: only the machine's state.
 
-00:30.560 --> 00:35.947
+00:31.800 --> 00:37.187
 A program that spins and makes no system call never hands the CPU back.
 
-00:36.547 --> 00:38.147
+00:37.787 --> 00:39.387
 The timer still interrupts it:
 
-00:38.747 --> 00:46.038
+00:39.987 --> 00:47.278
 the hart, the processor, traps from the program's user mode into usertrap, in the kernel's supervisor mode.
 
-00:46.560 --> 00:50.118
+00:47.800 --> 00:51.358
 usertrap, given, knows the trap is a timer tick.
 
-00:50.718 --> 00:53.221
+00:51.958 --> 00:54.461
 Then one box is yours, drawn empty.
 
-00:53.821 --> 01:02.688
+00:55.061 --> 01:03.928
 From it, the CPU goes back to the program, or to proc_yield, and the scheduler picks the next Runnable process, one ready to run.
 
-01:03.200 --> 01:07.796
+01:04.440 --> 01:09.036
 proc_yield, given, marks the process Runnable and switches to the scheduler.
 
-01:08.396 --> 01:15.253
+01:09.636 --> 01:16.493
 QUANTUM, 2, is the time slice, in ticks: how long one turn on the CPU is meant to last.
 
-01:15.760 --> 01:26.210
+01:17.000 --> 01:27.450
 The stepper's example: pid 26 forked pids 27, 28 and 29 before the first tick, then all four spin without another system call.
 
-01:26.810 --> 01:30.405
+01:28.050 --> 01:31.645
 Each has a slice counter, and every counter reads 0.
 
-01:30.920 --> 01:34.727
+01:32.160 --> 01:35.967
 The stepper opens on the reference, the course's finished kernel.
 
-01:35.327 --> 01:40.271
+01:36.567 --> 01:41.511
 Pid 26, in slot 0, is Running: it holds the CPU.
 
-01:40.871 --> 01:42.567
+01:42.111 --> 01:43.807
 The other three are Runnable.
 
-01:44.080 --> 01:48.523
+01:45.320 --> 01:49.763
 T1, a timer tick, interrupts pid 26 in user mode.
 
-01:49.123 --> 01:52.419
+01:50.363 --> 01:53.659
 Its counter reads 1, and it keeps the CPU.
 
-01:53.019 --> 01:55.696
+01:54.259 --> 01:56.936
 The strip on top shows who ran at each tick.
 
-01:57.200 --> 01:59.717
+01:58.440 --> 02:00.957
 T2 interrupts pid 26 again.
 
-02:00.317 --> 02:04.263
+02:01.557 --> 02:05.503
 Its counter reads 0, and it has given up the CPU.
 
-02:05.263 --> 02:07.035
+02:06.503 --> 02:08.275
 A bar in the strip marks that.
 
-02:07.635 --> 02:12.284
+02:08.875 --> 02:13.524
 Pid 26 is Runnable, and the scheduler holds the CPU.
 
-02:13.800 --> 02:22.055
+02:15.040 --> 02:23.295
 Round robin, which takes the slots in turn, picked pid 27, in slot 1. At T3 its counter reads 1.
 
-02:23.055 --> 02:28.473
+02:24.295 --> 02:29.713
 At T4 it reads 0, and pid 27 has given up the CPU.
 
-02:30.000 --> 02:34.881
+02:31.240 --> 02:36.121
 Then pid 28, in slot 2: at T5 its counter reads 1.
 
-02:35.881 --> 02:41.093
+02:37.121 --> 02:42.333
 At T6 it reads 0, and pid 28 has given up the CPU.
 
-02:42.600 --> 02:47.368
+02:43.840 --> 02:48.608
 Pid 29, the last in use: at T7 its counter reads 1.
 
-02:48.368 --> 02:51.727
+02:49.608 --> 02:52.967
 At T8 it reads 0. All four are Runnable.
 
-02:52.327 --> 02:56.970
+02:53.567 --> 02:58.210
 Who runs at T9: 26, 27, or 29 again?
 
-03:00.000 --> 03:02.203
+03:01.240 --> 03:03.443
 Pid 26, in slot 0.
 
-03:02.803 --> 03:08.795
+03:04.043 --> 03:10.035
 Slots 4 to 63 are Unused, so round robin came around to slot 0.
 
-03:09.395 --> 03:13.501
+03:10.635 --> 03:14.741
 T9 interrupts pid 26, and its counter reads 1.
 
-03:15.000 --> 03:19.011
+03:16.240 --> 03:20.251
 At T10, pid 26 has given up the CPU again.
 
-03:19.611 --> 03:24.581
+03:20.851 --> 03:25.821
 Its second turn, T9 and T10, is two ticks long, like its first.
 
-03:26.080 --> 03:28.447
+03:27.320 --> 03:29.687
 T11: pid 27 again.
 
-03:29.447 --> 03:32.607
+03:30.687 --> 03:33.847
 T12: its turn ends. The order repeats.
 
-03:33.120 --> 03:37.475
+03:34.360 --> 03:38.715
 Under the drawing: what the course's test printed, on its own programs.
 
-03:38.075 --> 03:43.685
+03:39.315 --> 03:44.925
 The test prints: [ok] the spinning child was preempted, so the worker beside it finished
 
-03:44.200 --> 03:47.049
+03:45.440 --> 03:48.289
 Now the skeleton, the kernel as you receive it.
 
-03:48.049 --> 03:51.461
+03:49.289 --> 03:52.701
 T1 interrupts pid 26, as on the reference.
 
-03:52.061 --> 03:57.187
+03:53.301 --> 03:58.427
 But every counter still reads 0, and pid 26 keeps the CPU.
 
-03:58.720 --> 04:06.151
+03:59.960 --> 04:07.391
 T4: pid 26 keeps the CPU. The ticks reach the kernel, but every counter still reads 0.
 
-04:07.151 --> 04:11.929
+04:08.391 --> 04:13.169
 By T8, pids 27, 28 and 29 have never run.
 
-04:13.440 --> 04:18.282
+04:14.680 --> 04:19.522
 At T10 the steps stop: pid 26 still holds the CPU.
 
-04:18.882 --> 04:24.045
+04:20.122 --> 04:25.285
 The test prints: [fail] hog never finished: its spinning child kept the CPU
 
-04:24.560 --> 04:31.355
+04:25.800 --> 04:32.595
 The given program rr makes turns visible under cargo run, which boots the kernel you type into.
 
-04:31.955 --> 04:38.977
+04:33.195 --> 04:40.217
 It forks three children, and each prints its own letter, A, B or C, spinning on the clock between letters.
 
-04:39.480 --> 04:44.375
+04:40.720 --> 04:45.615
 These keys were typed into cargo run, under four kernels: run rr.
 
-04:44.975 --> 04:47.587
+04:46.215 --> 04:48.827
 Each line is one of three recorded runs.
 
-04:48.187 --> 04:55.039
+04:49.427 --> 04:56.279
 In the skeleton's line, the letters come one child at a time; in the other three, the children take turns.
 
-04:55.560 --> 04:59.202
+04:56.800 --> 05:00.442
 Two pieces are yours: the body of preempt, and its call.
 
-04:59.802 --> 05:10.563
+05:01.042 --> 05:11.803
 When both are done, a process that keeps running gives up the CPU after QUANTUM ticks of every turn, stays Runnable, and runs again when its turn comes around.
 
-05:11.080 --> 05:13.234
+05:12.320 --> 05:14.474
 The test runs programs of its own.
 
-05:13.834 --> 05:20.551
+05:15.074 --> 05:21.791
 First, a spinning child beside a worker, which can finish only if the spinner loses the CPU.
 
-05:21.080 --> 05:29.597
+05:22.320 --> 05:30.837
 Then three spinners, A, B and C: the test prints each slice as its process and its ticks, and checks their order and length.
 
-05:30.197 --> 05:34.344
+05:31.437 --> 05:35.584
 It stops at its first [fail] line, and OSLINGS:FAIL follows.
 
-05:34.840 --> 05:42.883
+05:36.080 --> 05:44.123
 For the reference, the schedule line reads three rounds of A:2 B:2 C:2, and the test prints four [ok] lines.
 
-05:43.483 --> 05:48.905
+05:44.723 --> 05:50.145
 For the skeleton, before you write anything, the test prints: [fail] hog never finished.
 
-05:49.440 --> 05:54.161
+05:50.680 --> 05:55.401
 Kernels A and B, two other broken kernels, pass the first two checks.
 
-05:54.761 --> 05:59.654
+05:56.001 --> 06:00.894
 For kernel A, the schedule reads three rounds of A:3 B:3 C:3,
 
-06:00.254 --> 06:06.388
+06:01.494 --> 06:07.628
 and the test prints: [fail] slice 1 (process A) lasted 3 ticks, but QUANTUM is 2.
 
-06:06.920 --> 06:15.016
+06:08.160 --> 06:16.256
 For kernel B, the schedule reads one round of A:2 B:2 C:2, then two rounds of A:1 B:1 C:1,
 
-06:15.616 --> 06:21.653
+06:16.856 --> 06:22.893
 and the test prints: [fail] slice 4 (process A) lasted 1 tick, but QUANTUM is 2.
 
-06:22.160 --> 06:31.631
+06:23.400 --> 06:32.871
 A tick reaches the kernel whether or not the running process is willing to stop; with 60k done, that tick can take the CPU back.
 
-06:32.231 --> 06:34.787
+06:33.471 --> 06:36.027
 Next: Friday's session, December 4.

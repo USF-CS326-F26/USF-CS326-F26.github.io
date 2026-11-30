@@ -22,7 +22,7 @@ First the kernel runs a *tree* of processes: `fork` copies the caller, `exit` pa
 
 | What | Time |
 |---|---|
-| Watch the videos [One Fork, Two Paths](../videos/week15-fork.md) (6:33), then [Exit, Then Wait](../videos/week15-wait.md) (6:31) and [New Program, Same Process](../videos/week15-exec.md) (6:51). Each video's page links the explainer page it walks through | 20 min |
+| Watch the videos [One Fork, Two Paths](../videos/week15-fork.md) (6:36), then [Exit, Then Wait](../videos/week15-wait.md) (6:32) and [New Program, Same Process](../videos/week15-exec.md) (6:53). Each video's page links the explainer page it walks through | 20 min |
 | [Week 15 · This week](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#this-week), then [Thursday · `51k` `fork`, `exit`, and `wait`](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#fri-51k) through [What the child gets](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-child) | 5 min |
 | [Week 15 · `exit`, the zombie, and `wait`](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-zombie) and [The scheduler finally has work](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#51k-scheduler) | 3 min |
 | [Week 15 · Thursday · `52k` `exec` as a system call](../lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell.md#fri-52k), all three sections | 4 min |
