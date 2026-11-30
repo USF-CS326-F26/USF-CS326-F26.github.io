@@ -12,7 +12,7 @@ generated_by: utils/gen_exercises.py
     class network. It is extra credit, +0.5: see
     [Extra Credit](../extra-credit.md#60k). Back to [All Exercises](../exercises.md).
 
-> **Extra credit.** Not scheduled in class. Prerequisites: 51k_fork_wait (do 53k first if you want your own commands to keep working). Nothing later depends on the code you write here.
+> **Extra credit.** No session of its own: it is released with a core exercise and worked once that day's core exercise passes, in class or in office hours. Prerequisites: 51k_fork_wait (do 53k first if you want your own commands to keep working). Nothing later depends on the code you write here.
 
 > **Learn → Understand → Implement.** Let the timer take the CPU away from a
 > user process. One program stuck in a loop can no longer freeze the machine,

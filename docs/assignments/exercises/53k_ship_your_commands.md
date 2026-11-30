@@ -63,15 +63,16 @@ Two details worth knowing.
 
 **The images are tiny.** With no standard library, no allocator, and no
 formatting machinery, the whole of `grep` is under three kilobytes (these are
-the reference solutions; yours will differ a little):
+the reference solutions, built with the stable Rust of late November 2026;
+yours will differ a little, and so will these under another Rust version):
 
 | Command | Image | Fraction of the 64 KiB budget |
 |---|---|---|
-| `echo` | 384 bytes | 0.6% |
-| `cat` | 1,236 bytes | 1.9% |
-| `wc` | 1,797 bytes | 2.7% |
-| `head` | 2,657 bytes | 4.1% |
-| `grep` | 2,794 bytes | 4.3% |
+| `echo` | 332 bytes | 0.5% |
+| `cat` | 1,202 bytes | 1.8% |
+| `wc` | 1,749 bytes | 2.7% |
+| `head` | 2,839 bytes | 4.3% |
+| `grep` | 2,990 bytes | 4.6% |
 
 **They are named `my<command>` inside the kernel.** rv6 already ships its own
 hand-written assembly demos called `echo` and `cat`. Without the prefix, `run

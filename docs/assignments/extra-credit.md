@@ -106,8 +106,9 @@ convenience, and it is the last piece of hand-waving left in the kernel.
 A flat image has no entry point, no per-segment permissions, and no `.bss`.
 The consequences are real: your program's `_start` must be physically first in
 the file, so adding a function above it silently breaks the program; every
-page is mapped read-write-execute because there is nothing to say otherwise;
-and you cannot have a mutable global, because there is nowhere to put one.
+page gets the same mapping, read-execute, because there is nothing to say
+otherwise, so constants are executable and variables cannot be written; and
+you cannot have a mutable global, because there is nowhere to put one.
 
 An ELF file answers all three. You implement `elf::load`:
 
@@ -208,15 +209,16 @@ Not extra credit — core, and the best moment in the course. On Friday,
 December 4, `53k_ship_your_commands` compiles the `echo`, `cat`, `wc`, and
 `grep` you wrote in September (and `head`, if you did it) for RISC-V and runs
 them, unchanged, on the kernel you built. For reference, here is what those
-commands compile to against a 64 KiB image budget:
+commands compile to against a 64 KiB image budget (the reference solutions;
+yours will differ a little):
 
 | Command | Image | % of budget |
 |---|---|---|
-| `echo` | 384 bytes | 0.6% |
-| `cat` | 1,256 bytes | 1.9% |
-| `wc` | 1,821 bytes | 2.8% |
-| `head` | 2,713 bytes | 4.1% |
-| `grep` | 2,854 bytes | 4.4% |
+| `echo` | 332 bytes | 0.5% |
+| `cat` | 1,202 bytes | 1.8% |
+| `wc` | 1,749 bytes | 2.7% |
+| `head` | 2,839 bytes | 4.3% |
+| `grep` | 2,990 bytes | 4.6% |
 
 That a working `grep` fits in under 3 KB with no allocator, no standard
 library, and no runtime is worth sitting with for a moment.

@@ -264,15 +264,16 @@ runaway program takes a page fault instead of quietly corrupting its own
 stack.
 
 Measured flat-image sizes for the reference solutions, built exactly as
-`oslings ship` builds them:
+`oslings ship` builds them (with the stable Rust of late November 2026; yours
+will differ a little, and so will these under another Rust version):
 
 | Command | Flat image | Fraction of the 64 KiB budget |
 |---|---|---|
-| `echo` | 384 B | 0.6 % |
-| `cat` | 1256 B | 1.9 % |
-| `wc` | 1821 B | 2.8 % |
-| `head` | 2713 B | 4.1 % |
-| `grep` | 2854 B | 4.4 % |
+| `echo` | 332 B | 0.5 % |
+| `cat` | 1202 B | 1.8 % |
+| `wc` | 1749 B | 2.7 % |
+| `head` | 2839 B | 4.3 % |
+| `grep` | 2990 B | 4.6 % |
 
 All five together are under 9 KiB. That is what the no-allocator, no-`fmt`
 discipline buys: one `println!` would roughly quintuple the largest of them.

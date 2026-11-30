@@ -8,15 +8,15 @@
 
 The finish line. `oslings ship` compiles the commands you wrote in September for RISC-V, flattens each ELF, and embeds them as `myecho`, `mycat`, and so on. At the `$ ` prompt from `52k`, `mycat notes.txt` then runs the `cat` you wrote in September on your own kernel.
 
-Reference images (64 KiB budget):
+Reference images (64 KiB budget; yours will differ a little):
 
 | Command | Flat image |
 |---|---|
-| `echo` | 384 B |
-| `cat` | 1,256 B |
-| `wc` | 1,821 B |
-| `head` | 2,713 B |
-| `grep` | 2,854 B |
+| `echo` | 332 B |
+| `cat` | 1,202 B |
+| `wc` | 1,749 B |
+| `head` | 2,839 B |
+| `grep` | 2,990 B |
 
 ## Concepts you need
 

@@ -12,7 +12,7 @@ generated_by: utils/gen_exercises.py
     class network. It is extra credit, +1.0: see
     [Extra Credit](../extra-credit.md#54k). Back to [All Exercises](../exercises.md).
 
-> **Extra credit.** Not scheduled in class. Prerequisites: 52k_userland (do 53k first if you want your own commands to keep working). Nothing later depends on the code you write here.
+> **Extra credit.** No session of its own: it is released with a core exercise and worked once that day's core exercise passes, in class or in office hours. Prerequisites: 52k_userland (do 53k first if you want your own commands to keep working). Nothing later depends on the code you write here.
 
 > **Learn → Understand → Implement.** Teach the kernel to read a real
 > executable file format, and remove the last piece of hand-waving in `exec`.
