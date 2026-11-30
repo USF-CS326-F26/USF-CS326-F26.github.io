@@ -43,7 +43,7 @@ Three things make it more than exercise 48k's one-page loader:
 
 ### A flat binary, and where it goes
 
-We do not have a compiler for user programs yet (that is exercise 52k). So each
+We do not have a compiler for user programs yet (that is exercise 53k). So each
 program is a short, hand-written, position-independent chunk of machine code,
 stored in the kernel image as plain data between two labels
 (`prog_echo_start` .. `prog_echo_end`). A **flat binary** just means "the raw

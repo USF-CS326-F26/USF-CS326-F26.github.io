@@ -616,7 +616,8 @@ on the class network.
   README is in it only once `oslings release` has shipped it, so the script
   cannot publish one early by accident. The one deliberate exception is the
   script's `EARLY` set: READMEs the instructor chose to publish before their
-  release (all seven of Week 15's, on Nov 29). Until released, those come
+  release (all seven of Week 15's, on Nov 29, with the three Week 15 talk
+  decks, which the instructor also asked to post that day). Until released, those come
   from the instructor repo's `README.md` alone, the file `oslings release`
   copies unchanged, and their banner says they were posted early. It
   re-indents the READMEs' GitHub-style nested

@@ -704,6 +704,8 @@ weeks:
       links:
         - text: "Prep"
           url: "prep/15-cs326-2026-12-01-prep-exec-and-file-descriptors/"
+        - text: "Talk · slides"
+          url: "talks/15-cs326-2026-12-01-talk-exec-and-file-descriptors-slides.html"
         - text: "Lecture · given Nov 24"
           url: "lectures/15-cs326-2026-11-24-exec-and-file-descriptors/"
         - text: "Slides · given Nov 24"
@@ -736,6 +738,8 @@ weeks:
       links:
         - text: "Prep"
           url: "prep/15-cs326-2026-12-03-prep-fork-and-exec/"
+        - text: "Talk · slides"
+          url: "talks/15-cs326-2026-12-03-talk-fork-wait-and-exec-slides.html"
         - text: "Reading · fork, wait, and the User Shell"
           url: "lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell/"
         - text: "Video · One Fork, Two Paths"
@@ -761,6 +765,8 @@ weeks:
       links:
         - text: "Prep"
           url: "prep/15-cs326-2026-12-04-prep-fork-userland-and-ship/"
+        - text: "Talk · slides"
+          url: "talks/15-cs326-2026-12-04-talk-ship-your-commands-slides.html"
         - text: "Reading · fork, wait, and the User Shell"
           url: "lectures/15-cs326-2026-12-01-fork-wait-and-the-user-shell/"
         - text: "Extra Credit"
