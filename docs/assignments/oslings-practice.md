@@ -91,3 +91,13 @@ its system calls), and its answer key.
 **Solution video**, working the answer key on the set's own pages:
 [Problem 1 · User Mode and System Calls](../videos/oslings-48k-problem-1.md)
 (8:29).
+
+## 49k-50k: exec, File Descriptors { #49k-50k }
+
+**[OSlings Practice 49k-50k](oslings-49k-50k.pdf)** (PDF, 4 pages) ·
+**[Code packet](oslings-49k-50k-code.pdf)** (PDF, 4 pages): two problems on
+`49k_exec` and `50k_file_descriptors`. This set comes in two papers: the
+problems, with room to answer, and a code packet holding the code each problem
+uses, labeled with the problem or part it goes with (Code 1, Code 1(a), …).
+Keep the packet beside the problems as you work. The answer key follows once
+the set has been reviewed.
