@@ -18,13 +18,21 @@ thirds, see [Final Exam · How to prepare](final.md#how-to-prepare). Each
 problem is labeled with its shape:
 **trace it**, **decode it**, or **order it / explain it**.
 
-**OSlings practice problems for `49k`–`50k`:**
-[OSlings Practice 49k-50k](oslings-49k-50k.pdf) (PDF, 4 pages) and its
-[Code packet](oslings-49k-50k-code.pdf) (PDF, 4 pages), two problems on
-`49k_exec` and `50k_file_descriptors`. Like the other
-[OSlings practice problems](oslings-practice.md#49k-50k), the set is extra
-credit (see [Extra Credit](extra-credit.md#practice)), and its answer key goes
-up on that page once the set has been reviewed.
+**OSlings practice problems for `49k`–`52k`:**
+
+- [OSlings Practice 49k-50k](oslings-49k-50k.pdf) (PDF, 4 pages), its
+  [Code packet](oslings-49k-50k-code.pdf) and its
+  [Solutions](oslings-49k-50k-solutions.pdf): two problems on `49k_exec` and
+  `50k_file_descriptors`.
+- [OSlings Practice 51k-52k](oslings-51k-52k.pdf) (PDF, 4 pages), its
+  [Code packet](oslings-51k-52k-code.pdf) and its
+  [Solutions](oslings-51k-52k-solutions.pdf): two problems on `51k_fork_wait`
+  and `52k_userland`.
+
+Like the other [OSlings practice problems](oslings-practice.md#49k-50k), these
+sets are extra credit (see [Extra Credit](extra-credit.md#practice)). Work each
+set on paper before you open its key; a video for each problem will follow on
+that page.
 
 ---
 

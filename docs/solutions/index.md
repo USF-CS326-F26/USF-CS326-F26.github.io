@@ -52,6 +52,14 @@ each problem that works the key on the set's own pages.
 and system calls. The set, its key, and a video that works the key on the
 set's own pages.
 
+**[OSlings Practice 49k-50k](../assignments/oslings-practice.md#49k-50k)**:
+exec and file descriptors. The set, its code packet and its key; a video for
+each problem will follow.
+
+**[OSlings Practice 51k-52k](../assignments/oslings-practice.md#51k-52k)**:
+fork, exit and wait, and a shell in user mode. The set, its code packet and its
+key; a video for each problem will follow.
+
 **[Midterm 2 Practice Exam](../assignments/practice-set-02.md#practice-exam)**:
 six problems in the midterm's format, on `34k` through `48k`. The exam, its
 key, and a video for each problem that works the key on the exam's own pages.
