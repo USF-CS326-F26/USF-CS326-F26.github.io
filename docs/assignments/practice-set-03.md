@@ -24,15 +24,27 @@ problem is labeled with its shape:
   [Code packet](oslings-49k-50k-code.pdf) and its
   [Solutions](oslings-49k-50k-solutions.pdf): two problems on `49k_exec` and
   `50k_file_descriptors`.
+
+    **Solution videos**, one per problem, each working the answer key on the
+    set's own pages beside its code: [Problem 1 · exec](../videos/oslings-49k-50k-problem-1.md)
+    (8:35) · [Problem 2 · File Descriptors](../videos/oslings-49k-50k-problem-2.md)
+    (9:02).
+    { #solution-videos }
+
 - [OSlings Practice 51k-52k](oslings-51k-52k.pdf) (PDF, 4 pages), its
   [Code packet](oslings-51k-52k-code.pdf) and its
   [Solutions](oslings-51k-52k-solutions.pdf): two problems on `51k_fork_wait`
   and `52k_userland`.
 
+    **Solution videos**, one per problem, each working the answer key on the
+    set's own pages beside its code: [Problem 1 · fork, exit and wait](../videos/oslings-51k-52k-problem-1.md)
+    (7:41) · [Problem 2 · exec and a Shell in User Mode](../videos/oslings-51k-52k-problem-2.md)
+    (7:51).
+    { #solution-videos-2 }
+
 Like the other [OSlings practice problems](oslings-practice.md#49k-50k), these
 sets are extra credit (see [Extra Credit](extra-credit.md#practice)). Work each
-set on paper before you open its key; each problem has a video on that
-page that works the key.
+set on paper before you open its key or its videos.
 
 ---
 
