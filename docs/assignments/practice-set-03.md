@@ -39,7 +39,7 @@ problem is labeled with its shape:
     **Solution videos**, one per problem, each working the answer key on the
     set's own pages beside its code: [Problem 1 · fork, exit and wait](../videos/oslings-51k-52k-problem-1.md)
     (7:41) · [Problem 2 · exec and a Shell in User Mode](../videos/oslings-51k-52k-problem-2.md)
-    (7:51).
+    (7:53).
     { #solution-videos-2 }
 
 Like the other [OSlings practice problems](oslings-practice.md#49k-50k), these

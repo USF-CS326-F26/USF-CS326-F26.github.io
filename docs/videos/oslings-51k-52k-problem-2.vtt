@@ -93,170 +93,170 @@ Part (i). What does exec_into replace in the process, and what stays the same?
 02:50.400 --> 02:51.967
 Name at least two of each.
 
-02:53.980 --> 03:00.435
-Replaced: the page table, and so all of the user memory: the code, data, stack and arguments.
+02:53.980 --> 03:02.334
+The call to exec_into replaces the page table, and so all of the user memory: the code, data, stack and arguments.
 
-03:01.035 --> 03:05.335
+03:02.934 --> 03:07.234
 Step 3 installs the new page table, in place of the old one.
 
-03:07.340 --> 03:09.978
+03:09.260 --> 03:11.898
 The old memory is freed, at step 5.
 
-03:10.578 --> 03:14.289
+03:12.498 --> 03:16.209
 And the saved registers that say where to start are replaced too:
 
-03:14.889 --> 03:22.744
+03:16.809 --> 03:24.664
 step 4 sets epc and sp, and a0, which holds argc, and a1, which holds argv.
 
-03:24.240 --> 03:25.733
+03:26.160 --> 03:27.653
 And what stays the same?
 
-03:27.233 --> 03:33.811
+03:29.153 --> 03:35.731
 The same: the process itself. Its slot, its pid, its open files, ofile, and its parent.
 
-03:34.811 --> 03:41.961
+03:36.731 --> 03:43.881
 It is still the same slot, and the call to exec_into never touches them: its pid, ofile or parent.
 
-03:43.480 --> 03:47.981
+03:45.400 --> 03:49.901
 Part (ii). A successful exec never returns to the program that called it.
 
-03:48.581 --> 03:54.709
+03:50.501 --> 03:56.629
 Explain why: where does the process continue, when the system call goes back to user mode?
 
-03:55.309 --> 03:58.283
+03:57.229 --> 04:00.203
 And what happened to the old program's instructions?
 
-04:00.300 --> 04:07.304
+04:02.220 --> 04:09.224
 In exec_into, step 4 set epc to USER_CODE, and step 3 installed the new page table.
 
-04:07.904 --> 04:11.434
+04:09.824 --> 04:13.354
 Then the function usertrapret continues at epc,
 
-04:12.034 --> 04:15.171
+04:13.954 --> 04:17.091
 using the process's page table: the new one.
 
-04:17.180 --> 04:20.922
+04:19.100 --> 04:22.842
 So the process continues at the new program's first instruction,
 
-04:21.522 --> 04:24.231
+04:23.442 --> 04:26.151
 the one that step 4 pointed epc at.
 
-04:26.260 --> 04:33.092
+04:28.180 --> 04:35.012
 The old program's memory, including the instruction after its exec call, was freed, at step 5.
 
-04:33.692 --> 04:35.739
+04:35.612 --> 04:37.659
 So there is nothing to return to.
 
-04:38.240 --> 04:45.834
+04:40.160 --> 04:47.754
 Part (b). The user-mode shell sh runs each command with fork, then exec in the child, then wait in the shell.
 
-04:46.434 --> 04:51.905
+04:48.354 --> 04:53.825
 Code 2(b) is the shell. It can only ask the kernel for things through system calls.
 
-04:53.000 --> 05:00.347
+04:54.920 --> 05:02.267
 It runs in a loop. Each time, it writes the prompt, reads one line from the console, and splits it into words.
 
-05:00.947 --> 05:04.871
+05:02.867 --> 05:06.791
 A blank line prompts again, and the word exit leaves the shell.
 
-05:06.000 --> 05:07.396
+05:07.920 --> 05:09.316
 Otherwise it forks.
 
-05:07.996 --> 05:13.199
+05:09.916 --> 05:15.119
 In the child, where fork returned 0, it calls exec with the command's words.
 
-05:13.799 --> 05:16.848
+05:15.719 --> 05:18.768
 The lines after that run only if exec failed.
 
-05:17.448 --> 05:20.315
+05:19.368 --> 05:22.235
 And the shell itself waits for the command to finish.
 
-05:21.440 --> 05:28.154
+05:23.360 --> 05:30.074
 Part (i). Why does the shell fork first, and call exec in the child, instead of calling exec itself?
 
-05:28.754 --> 05:32.753
+05:30.674 --> 05:34.673
 What would happen to the shell, if it called exec with echo directly?
 
-05:34.780 --> 05:37.267
+05:36.700 --> 05:39.187
 exec replaces the program that calls it.
 
-05:37.867 --> 05:41.737
+05:39.787 --> 05:43.657
 If the shell called exec itself, the shell would become echo.
 
-05:43.237 --> 05:45.221
+05:45.157 --> 05:47.141
 Its loop and its memory would be gone,
 
-05:45.821 --> 05:50.171
+05:47.741 --> 05:52.091
 and when echo exits, no sh is left to print the next prompt.
 
-05:52.180 --> 05:55.773
+05:54.100 --> 05:57.693
 fork makes a copy, and only the copy is replaced.
 
-05:56.373 --> 05:57.726
+05:58.293 --> 05:59.646
 The shell itself waits,
 
-05:58.326 --> 06:01.161
+06:00.246 --> 06:03.081
 then goes on with its loop, back to the prompt.
 
-06:02.680 --> 06:10.731
+06:04.600 --> 06:12.651
 Part (ii). A user types nosuchprog at the prompt, and there is no program with that name. What does the user see, and why?
 
-06:11.331 --> 06:17.527
+06:13.251 --> 06:19.447
 Why does it matter that build_addrspace is called first, before anything in the process changes?
 
-06:19.540 --> 06:23.709
+06:21.460 --> 06:25.629
 The call to build_addrspace fails: there is no such program.
 
-06:24.309 --> 06:27.037
+06:26.229 --> 06:28.957
 And the question mark returns the error at once,
 
-06:27.637 --> 06:30.238
+06:29.557 --> 06:32.158
 before anything has changed in the process.
 
-06:32.260 --> 06:40.100
+06:34.180 --> 06:42.020
 The call to exec_into has left the old page table and the trapframe untouched: nothing after the question mark ran.
 
-06:40.700 --> 06:44.849
+06:42.620 --> 06:46.769
 At the end of sys_exec, an error gives the caller -1.
 
-06:45.449 --> 06:48.532
+06:47.369 --> 06:50.452
 So the child's exec call returns -1.
 
-06:50.040 --> 06:51.799
+06:51.960 --> 06:53.719
 Here is the shell's code again.
 
-06:53.299 --> 06:57.553
+06:55.219 --> 06:59.473
 The child is still a copy of the shell, and keeps running its own code:
 
-06:58.153 --> 07:01.927
+07:00.073 --> 07:03.847
 the line after exec, which runs only if exec failed.
 
-07:03.940 --> 07:05.685
+07:05.860 --> 07:07.605
 It prints "exec: not found",
 
-07:06.685 --> 07:07.687
+07:08.605 --> 07:09.607
 and exits.
 
-07:09.187 --> 07:12.866
+07:11.107 --> 07:14.786
 The shell's wait collects it, and the shell prints a new prompt.
 
-07:13.466 --> 07:17.161
+07:15.386 --> 07:19.081
 So the user sees "exec: not found", then the prompt again.
 
-07:18.680 --> 07:19.991
+07:20.600 --> 07:21.911
 Why build first?
 
-07:20.991 --> 07:27.902
+07:22.911 --> 07:29.822
 Had the old memory been freed first, a failed exec would leave the child with no program to go back to.
 
-07:28.502 --> 07:32.798
+07:30.422 --> 07:34.718
 With the build first, a failed exec leaves the old program in place.
 
-07:34.320 --> 07:35.769
+07:36.240 --> 07:37.689
 That's Problem 2.
 
-07:36.369 --> 07:41.754
+07:38.289 --> 07:43.674
 Part (a): exec replaces the memory and where to start, but not the process itself.
 
-07:42.354 --> 07:48.721
+07:44.274 --> 07:50.641
 Part (b): only the child is replaced, and a failed exec leaves it running its old program.

@@ -5,7 +5,7 @@ hide:
 
 # OSlings Practice 51k-52k, Problem 2: exec and a Shell in User Mode
 
-**OSlings Practice 51k-52k**, problem 2 of 2 · **Length:** 7:51 · **Exercise:** `52k_userland` (Week 15) · **Problems:** [51k-52k](../assignments/oslings-51k-52k.pdf) (PDF) · **Code packet:** [Code 2 and Code 2(b)](../assignments/oslings-51k-52k-code.pdf) (PDF) · **Answer key:** [Solutions](../assignments/oslings-51k-52k-solutions.pdf) (PDF)
+**OSlings Practice 51k-52k**, problem 2 of 2 · **Length:** 7:53 · **Exercise:** `52k_userland` (Week 15) · **Problems:** [51k-52k](../assignments/oslings-51k-52k.pdf) (PDF) · **Code packet:** [Code 2 and Code 2(b)](../assignments/oslings-51k-52k-code.pdf) (PDF) · **Answer key:** [Solutions](../assignments/oslings-51k-52k-solutions.pdf) (PDF)
 
 Two parts, worked on the set's pages 3 and 4 with the code packet's Code 2 and Code 2(b): (a) what `exec_into` replaces and what stays the same, and why a successful `exec` never returns; (b) why the shell forks first and calls `exec` in the child, and what the user sees after typing `nosuchprog`. The answer key's handwriting is written onto the page as each step is worked, beside the code it uses.
 

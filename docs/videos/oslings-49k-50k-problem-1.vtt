@@ -249,17 +249,17 @@ The call to push_argv returns the error, step 5's question mark passes it up,
 08:03.563 --> 08:06.196
 and the error arm in exec calls freeproc.
 
-08:08.220 --> 08:10.139
-And echo never starts running.
+08:08.220 --> 08:10.673
+The program echo never starts running.
 
-08:10.739 --> 08:15.919
+08:11.273 --> 08:16.452
 The call to exec returns an error, not a process, so there is nothing to run.
 
-08:17.440 --> 08:18.795
+08:17.960 --> 08:19.315
 That's Problem 1.
 
-08:19.395 --> 08:27.145
+08:19.915 --> 08:27.665
 Part (a): each string goes below the last, rounded down to a multiple of 8; the array, to a multiple of 16.
 
-08:27.745 --> 08:32.716
+08:28.265 --> 08:33.236
 Part (b): the stack isn't mapped yet, so the write fails, and echo never runs.
