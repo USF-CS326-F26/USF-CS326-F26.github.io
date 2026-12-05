@@ -31,8 +31,8 @@ problem is labeled with its shape:
 
 Like the other [OSlings practice problems](oslings-practice.md#49k-50k), these
 sets are extra credit (see [Extra Credit](extra-credit.md#practice)). Work each
-set on paper before you open its key; a video for each problem will follow on
-that page.
+set on paper before you open its key; each problem has a video on that
+page that works the key.
 
 ---
 

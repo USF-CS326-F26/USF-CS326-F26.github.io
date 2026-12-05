@@ -1,0 +1,262 @@
+WEBVTT
+
+00:00.000 --> 00:07.005
+OSlings Practice 51k-52k, Problem 2: exec and a Shell in User Mode.
+
+00:07.605 --> 00:13.395
+We'll work it out on the practice set's own pages, as the answer key's handwriting appears.
+
+00:13.995 --> 00:17.887
+A script reveals it, and this explainer was built with Claude.
+
+00:18.400 --> 00:27.071
+Problem 2 draws on one OSlings exercise: 52k_userland, from week 15, on Thursday, December 3.
+
+00:27.671 --> 00:30.763
+You wrote exec_into, the kernel's side of exec.
+
+00:31.363 --> 00:38.958
+The rest came with the exercise: build_addrspace, sys_exec, usertrapret, the shell sh, and the test.
+
+00:40.480 --> 00:46.611
+Problem 2. In 52k, exec makes a running process become a different program.
+
+00:47.211 --> 00:52.158
+It throws away the process's memory, and loads the new program in its place.
+
+00:53.280 --> 00:57.937
+With fork, exec and wait, the shell can be an ordinary user program.
+
+00:58.537 --> 01:03.029
+It forks a child, the child execs the command, and the shell waits for it.
+
+01:04.160 --> 01:07.815
+The code is in the code packet: Code 2, for both parts,
+
+01:08.415 --> 01:11.343
+and Code 2(b), the shell, for part (b).
+
+01:12.840 --> 01:17.687
+Code 2, in the packet, starts with Proc, one slot of the process table.
+
+01:18.287 --> 01:23.341
+Among its fields: the pid, the page table that holds the process's memory,
+
+01:23.941 --> 01:29.379
+the trapframe of saved user registers, the open files, ofile, and the parent.
+
+01:30.480 --> 01:35.823
+The constant USER_CODE is 0x0: every program is loaded and starts there.
+
+01:36.423 --> 01:40.186
+The struct Built is a new address space, ready to be installed:
+
+01:40.786 --> 01:47.905
+a page table with the new program's memory, argc, argv, and sp, its starting stack pointer.
+
+01:49.040 --> 01:53.818
+A call to build_addrspace builds a new page table for the named program.
+
+01:54.418 --> 01:57.809
+If no program has that name, it returns an error.
+
+01:58.409 --> 02:02.876
+On any error, it frees what it built, and it does not touch the process.
+
+02:04.400 --> 02:07.149
+Then exec_into itself, in numbered steps.
+
+02:07.749 --> 02:11.769
+Step 1 builds the new address space, with build_addrspace.
+
+02:12.369 --> 02:14.852
+Step 2 remembers the old page table,
+
+02:15.452 --> 02:17.670
+and step 3 installs the new one.
+
+02:18.800 --> 02:29.812
+Step 4 points the saved registers at the new program: epc at USER_CODE, sp at its stack, and a0 and a1 at its arguments.
+
+02:30.412 --> 02:33.013
+Step 5 frees the old program's memory,
+
+02:33.613 --> 02:35.736
+and step 6 returns argc.
+
+02:37.240 --> 02:43.917
+Part (a). The function exec_into does the work of the exec system call, for the process p that called it.
+
+02:44.517 --> 02:49.800
+Part (i). What does exec_into replace in the process, and what stays the same?
+
+02:50.400 --> 02:51.967
+Name at least two of each.
+
+02:53.980 --> 03:00.435
+Replaced: the page table, and so all of the user memory: the code, data, stack and arguments.
+
+03:01.035 --> 03:05.335
+Step 3 installs the new page table, in place of the old one.
+
+03:07.340 --> 03:09.978
+The old memory is freed, at step 5.
+
+03:10.578 --> 03:14.289
+And the saved registers that say where to start are replaced too:
+
+03:14.889 --> 03:22.744
+step 4 sets epc and sp, and a0, which holds argc, and a1, which holds argv.
+
+03:24.240 --> 03:25.733
+And what stays the same?
+
+03:27.233 --> 03:33.811
+The same: the process itself. Its slot, its pid, its open files, ofile, and its parent.
+
+03:34.811 --> 03:41.961
+It is still the same slot, and the call to exec_into never touches them: its pid, ofile or parent.
+
+03:43.480 --> 03:47.981
+Part (ii). A successful exec never returns to the program that called it.
+
+03:48.581 --> 03:54.709
+Explain why: where does the process continue, when the system call goes back to user mode?
+
+03:55.309 --> 03:58.283
+And what happened to the old program's instructions?
+
+04:00.300 --> 04:07.304
+In exec_into, step 4 set epc to USER_CODE, and step 3 installed the new page table.
+
+04:07.904 --> 04:11.434
+Then the function usertrapret continues at epc,
+
+04:12.034 --> 04:15.171
+using the process's page table: the new one.
+
+04:17.180 --> 04:20.922
+So the process continues at the new program's first instruction,
+
+04:21.522 --> 04:24.231
+the one that step 4 pointed epc at.
+
+04:26.260 --> 04:33.092
+The old program's memory, including the instruction after its exec call, was freed, at step 5.
+
+04:33.692 --> 04:35.739
+So there is nothing to return to.
+
+04:38.240 --> 04:45.834
+Part (b). The user-mode shell sh runs each command with fork, then exec in the child, then wait in the shell.
+
+04:46.434 --> 04:51.905
+Code 2(b) is the shell. It can only ask the kernel for things through system calls.
+
+04:53.000 --> 05:00.347
+It runs in a loop. Each time, it writes the prompt, reads one line from the console, and splits it into words.
+
+05:00.947 --> 05:04.871
+A blank line prompts again, and the word exit leaves the shell.
+
+05:06.000 --> 05:07.396
+Otherwise it forks.
+
+05:07.996 --> 05:13.199
+In the child, where fork returned 0, it calls exec with the command's words.
+
+05:13.799 --> 05:16.848
+The lines after that run only if exec failed.
+
+05:17.448 --> 05:20.315
+And the shell itself waits for the command to finish.
+
+05:21.440 --> 05:28.154
+Part (i). Why does the shell fork first, and call exec in the child, instead of calling exec itself?
+
+05:28.754 --> 05:32.753
+What would happen to the shell, if it called exec with echo directly?
+
+05:34.780 --> 05:37.267
+exec replaces the program that calls it.
+
+05:37.867 --> 05:41.737
+If the shell called exec itself, the shell would become echo.
+
+05:43.237 --> 05:45.221
+Its loop and its memory would be gone,
+
+05:45.821 --> 05:50.171
+and when echo exits, no sh is left to print the next prompt.
+
+05:52.180 --> 05:55.773
+fork makes a copy, and only the copy is replaced.
+
+05:56.373 --> 05:57.726
+The shell itself waits,
+
+05:58.326 --> 06:01.161
+then goes on with its loop, back to the prompt.
+
+06:02.680 --> 06:10.731
+Part (ii). A user types nosuchprog at the prompt, and there is no program with that name. What does the user see, and why?
+
+06:11.331 --> 06:17.527
+Why does it matter that build_addrspace is called first, before anything in the process changes?
+
+06:19.540 --> 06:23.709
+The call to build_addrspace fails: there is no such program.
+
+06:24.309 --> 06:27.037
+And the question mark returns the error at once,
+
+06:27.637 --> 06:30.238
+before anything has changed in the process.
+
+06:32.260 --> 06:40.100
+The call to exec_into has left the old page table and the trapframe untouched: nothing after the question mark ran.
+
+06:40.700 --> 06:44.849
+At the end of sys_exec, an error gives the caller -1.
+
+06:45.449 --> 06:48.532
+So the child's exec call returns -1.
+
+06:50.040 --> 06:51.799
+Here is the shell's code again.
+
+06:53.299 --> 06:57.553
+The child is still a copy of the shell, and keeps running its own code:
+
+06:58.153 --> 07:01.927
+the line after exec, which runs only if exec failed.
+
+07:03.940 --> 07:05.685
+It prints "exec: not found",
+
+07:06.685 --> 07:07.687
+and exits.
+
+07:09.187 --> 07:12.866
+The shell's wait collects it, and the shell prints a new prompt.
+
+07:13.466 --> 07:17.161
+So the user sees "exec: not found", then the prompt again.
+
+07:18.680 --> 07:19.991
+Why build first?
+
+07:20.991 --> 07:27.902
+Had the old memory been freed first, a failed exec would leave the child with no program to go back to.
+
+07:28.502 --> 07:32.798
+With the build first, a failed exec leaves the old program in place.
+
+07:34.320 --> 07:35.769
+That's Problem 2.
+
+07:36.369 --> 07:41.754
+Part (a): exec replaces the memory and where to start, but not the process itself.
+
+07:42.354 --> 07:48.721
+Part (b): only the child is replaced, and a failed exec leaves it running its old program.

@@ -1,0 +1,331 @@
+WEBVTT
+
+00:00.000 --> 00:05.767
+OSlings Practice 49k-50k, Problem 2: File Descriptors.
+
+00:06.367 --> 00:12.156
+We'll work it out on the practice set's own pages, as the answer key's handwriting appears.
+
+00:12.756 --> 00:16.648
+A script reveals it, and this explainer was built with Claude.
+
+00:17.160 --> 00:26.487
+Problem 2 draws on one OSlings exercise: 50k_file_descriptors, from week 15, on Tuesday, December 1.
+
+00:27.087 --> 00:30.692
+You wrote fdalloc, and the Inode arm of sys_read.
+
+00:31.292 --> 00:37.215
+Everything else came with the exercise: the File table, the other calls, cat, and the test.
+
+00:38.720 --> 00:47.108
+Problem 2. In 50k, a program opens a file, and gets back a small integer: a file descriptor, or fd.
+
+00:47.708 --> 00:53.317
+The fd is an index into the process's own table of open files, ofile.
+
+00:54.440 --> 01:01.936
+Every process starts with fds 0, 1 and 2 open on the console, so a write to fd 1 prints.
+
+01:02.536 --> 01:05.873
+The code is in the packet: Code 2, for both parts.
+
+01:07.000 --> 01:13.045
+Code 2 begins with the open-file table. Each process's ofile has 16 slots,
+
+01:13.645 --> 01:19.827
+and each slot holds a File. Its kind is None for a free slot, or Console, or Inode.
+
+01:20.960 --> 01:23.253
+A File also holds an inode number,
+
+01:23.853 --> 01:26.301
+off, the read and write position in the file,
+
+01:26.901 --> 01:28.985
+and whether it may be read, and written.
+
+01:30.120 --> 01:33.425
+A call to getfile gives the open File at an fd,
+
+01:34.025 --> 01:37.926
+or None, if the fd is past the table or its slot is free.
+
+01:38.526 --> 01:43.371
+Its comment: it hands back a copy of the entry. Part (b) depends on it.
+
+01:45.280 --> 01:52.516
+Part (a). A program starts with fds 0, 1 and 2 open on the console, and every other slot free.
+
+01:53.116 --> 01:55.963
+Files a, b and c exist, but not d.
+
+01:56.563 --> 01:59.409
+Give the value each of the six calls returns.
+
+02:00.520 --> 02:08.303
+Recall from the code: an open returns the fd that fdalloc hands out, always the lowest free slot.
+
+02:08.903 --> 02:11.567
+A close frees the slot, and returns 0.
+
+02:12.167 --> 02:14.032
+The first row is done for you.
+
+02:15.560 --> 02:19.525
+A call to fdalloc scans the slots from fd 0 up,
+
+02:20.125 --> 02:22.291
+for the first one whose kind is None.
+
+02:22.891 --> 02:25.874
+It stores the File there, and returns its index.
+
+02:26.474 --> 02:29.066
+If none is free, it returns -1.
+
+02:30.200 --> 02:36.203
+A call to sys_open looks the name up; with O_CREATE, it creates the file if it is missing.
+
+02:36.803 --> 02:40.120
+If there is no such file, it returns -1.
+
+02:40.720 --> 02:46.189
+Otherwise it hands fdalloc a new File: kind Inode, at offset 0.
+
+02:47.320 --> 02:52.119
+If the fd is not open, a call to sys_close returns -1.
+
+02:52.719 --> 02:55.170
+Otherwise it sets the slot to a free File,
+
+02:55.770 --> 02:57.167
+and returns 0.
+
+02:58.280 --> 02:59.666
+Row 1 opens a.
+
+03:00.266 --> 03:05.913
+The scan skips the console's slots, which are in use, so the lowest free slot is 3:
+
+03:06.513 --> 03:08.762
+the call returns 3, as printed.
+
+03:09.280 --> 03:10.784
+Row 2 opens b.
+
+03:11.384 --> 03:13.346
+Now slot 3 is taken too.
+
+03:14.346 --> 03:17.523
+So the call returns 4, the lowest free slot.
+
+03:18.040 --> 03:21.825
+Row 3 closes fd 3, which row 1 opened.
+
+03:22.425 --> 03:25.411
+Its slot is in use, so the close goes ahead.
+
+03:26.411 --> 03:29.727
+It returns 0, and fd 3 is free again.
+
+03:30.240 --> 03:31.797
+Row 4 opens c.
+
+03:32.397 --> 03:37.216
+The scan starts at fd 0 again, and slot 3 was just freed.
+
+03:38.216 --> 03:41.563
+So the call returns 3: the lowest free fd.
+
+03:42.080 --> 03:45.076
+Row 5 closes fd 1, the console.
+
+03:45.676 --> 03:49.891
+It is open, so the close goes ahead, as for any other fd.
+
+03:50.891 --> 03:54.918
+It returns 0: fd 1, the console, is now free.
+
+03:55.440 --> 03:59.225
+Row 6 opens d, with O_CREATE and O_WRONLY.
+
+03:59.825 --> 04:04.973
+There is no file d yet, so O_CREATE creates it, and the open goes ahead.
+
+04:05.573 --> 04:06.641
+Which slot?
+
+04:07.641 --> 04:11.500
+It returns 1: slot 1 is now the lowest free slot.
+
+04:13.400 --> 04:17.410
+After step 6, the program writes 3 bytes to fd 1.
+
+04:18.010 --> 04:24.839
+Which file does fd 1 refer to now? Do the 3 bytes appear on the console, or go somewhere else?
+
+04:25.439 --> 04:27.631
+Explain using the code of sys_write.
+
+04:29.660 --> 04:33.147
+After step 6, fd 1 refers to the file d.
+
+04:33.747 --> 04:40.744
+Why? A call to fdalloc always takes the lowest free slot, so 3 is reused in step 4.
+
+04:42.240 --> 04:48.891
+And after the close of fd 1, slot 1 is the lowest free one, so d gets fd 1.
+
+04:49.491 --> 04:51.731
+Row 6 of the table says the same.
+
+04:52.840 --> 04:57.331
+Now the write. A call to sys_write asks getfile for fd 1.
+
+04:58.831 --> 05:04.540
+It gets a copy of slot 1 of ofile, which now holds the File for d, kind Inode,
+
+05:05.140 --> 05:07.220
+so the call takes the Inode arm.
+
+05:08.320 --> 05:12.606
+d was opened with O_WRONLY, so the writable check passes.
+
+05:14.106 --> 05:17.317
+The bytes go into the file d, not to the console.
+
+05:17.917 --> 05:22.995
+In the key's words, this is how a shell redirects a program's output into a file.
+
+05:25.120 --> 05:31.144
+Part (b) is about sys_read, in Code 2(b). A program's read system call runs it.
+
+05:31.744 --> 05:35.048
+Note that getfile returns a copy of the table entry:
+
+05:35.648 --> 05:39.166
+File is Copy, so that line copies the whole struct.
+
+05:40.280 --> 05:45.546
+A program, cat, opens a 100-byte file, bytes 0 to 99.
+
+05:46.146 --> 05:51.455
+It loops: it asks read for 64 bytes, and stops when that returns 0.
+
+05:52.055 --> 05:56.076
+Otherwise it writes the bytes it got to fd 1, the console.
+
+05:57.200 --> 06:04.622
+This version of sys_read makes one change: it advances the copy's offset, in place of the stored entry's.
+
+06:05.222 --> 06:08.629
+Fill in what the first three reads return, both ways.
+
+06:09.229 --> 06:12.115
+Then: what does cat print with this version, and why?
+
+06:14.040 --> 06:19.399
+Code 2(b), in the packet: getfile again, with its comment, a copy of the entry.
+
+06:19.999 --> 06:23.368
+Then a call to read_at copies bytes starting at position off,
+
+06:23.968 --> 06:28.063
+and returns Ok(0) once off is at the end of the file.
+
+06:29.160 --> 06:33.255
+A call to sys_read takes its File from getfile: the copy.
+
+06:33.855 --> 06:40.654
+For an Inode, it reads at the copy's offset, at most 128 bytes, into a kernel buffer,
+
+06:41.254 --> 06:43.930
+then copies them out to the program's memory.
+
+06:45.040 --> 06:49.939
+Last, it advances the stored offset, in the table, by n, the byte count,
+
+06:50.539 --> 06:51.808
+and returns n.
+
+06:52.408 --> 06:54.743
+That is the line this version changes.
+
+06:56.640 --> 06:58.363
+First, the code as printed.
+
+06:58.963 --> 07:03.346
+The first read asks for 64 bytes, from the start of the file.
+
+07:04.346 --> 07:08.899
+It gets them all: it returns 64, bytes 0 to 63.
+
+07:09.499 --> 07:11.951
+The stored offset moves to 64.
+
+07:13.080 --> 07:17.581
+The second read asks for 64 more, from offset 64.
+
+07:18.181 --> 07:20.217
+The file has 100 bytes.
+
+07:21.217 --> 07:26.730
+So it returns 36: bytes 64 to 99 are all that is left.
+
+07:27.330 --> 07:29.761
+The stored offset moves to 100.
+
+07:30.880 --> 07:36.147
+The third read starts at offset 100, and the file has 100 bytes.
+
+07:37.147 --> 07:39.707
+It returns 0: the end of the file.
+
+07:40.307 --> 07:44.782
+That is the Ok(0) from read_at, passed up, and cat stops.
+
+07:45.880 --> 07:49.249
+Now this version, which advances the copy instead.
+
+07:49.849 --> 07:53.197
+Its first read also begins at the start of the file.
+
+07:54.197 --> 07:58.079
+It returns 64 too: bytes 0 to 63.
+
+08:00.000 --> 08:01.791
+Where is the stored offset now?
+
+08:03.291 --> 08:09.371
+The File from getfile is a copy, so adding n to its offset changes only the copy.
+
+08:09.971 --> 08:12.464
+The offset stored in ofile stays 0,
+
+08:13.464 --> 08:16.003
+and every read starts at the beginning again.
+
+08:17.120 --> 08:19.920
+So the second read starts at the beginning, too.
+
+08:20.920 --> 08:24.887
+It returns 64: bytes 0 to 63 again.
+
+08:25.887 --> 08:30.419
+And the third read: 64, bytes 0 to 63 again.
+
+08:31.520 --> 08:33.045
+So what does cat print?
+
+08:34.545 --> 08:43.765
+A read never returns 0, so cat prints the first 64 bytes over and over, forever, and never closes the file or exits.
+
+08:45.280 --> 08:46.729
+That's Problem 2.
+
+08:47.329 --> 08:54.419
+Part (a): an open takes the lowest free slot, so d gets the freed fd 1, and the write goes into d.
+
+08:55.019 --> 09:00.301
+Part (b): if only the copy advances, every read starts at the beginning again.

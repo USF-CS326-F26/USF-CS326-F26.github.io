@@ -1,0 +1,265 @@
+WEBVTT
+
+00:00.000 --> 00:04.903
+OSlings Practice 49k-50k, Problem 1: exec.
+
+00:05.503 --> 00:11.293
+We'll work it out on the practice set's own pages, as the answer key's handwriting appears.
+
+00:11.893 --> 00:15.785
+A script reveals it, and this explainer was built with Claude.
+
+00:16.280 --> 00:25.032
+Problem 1 draws on one OSlings exercise: 49k_exec, from week 15, on Tuesday, December 1.
+
+00:25.632 --> 00:27.315
+You wrote build_process.
+
+00:27.915 --> 00:38.884
+The rest came with the exercise: the program table, exec, lookup, proc_pagetable, load_segment, map_user_stack, push_argv, copyout, and the test.
+
+00:40.400 --> 00:47.330
+Problem 1. In 49k, a call to exec starts a program by name, with a list of arguments.
+
+00:47.930 --> 00:56.685
+It allocates a process, and calls build_process, which gives the process an address space, a stack, and its command-line arguments.
+
+00:57.800 --> 01:01.808
+The program finds its arguments in two registers when it starts:
+
+01:02.408 --> 01:07.568
+a0 holds argc, how many arguments, counting the program's own name,
+
+01:08.168 --> 01:14.001
+and a1 holds argv, the address of an array of pointers to the argument strings.
+
+01:15.520 --> 01:20.233
+Code 1 in the packet is for both parts: exec and build_process.
+
+01:20.833 --> 01:25.136
+The program is loaded at USER_CODE, 0x0, and starts there.
+
+01:25.736 --> 01:34.148
+Its stack page runs from USER_STACK up to USER_STACK_TOP, 0x1_1000, and the stack grows down from the top.
+
+01:35.280 --> 01:43.777
+The helpers that build_process calls: lookup, which finds a program by name; proc_pagetable, which maps the trap pages;
+
+01:44.377 --> 01:50.375
+load_segment, which copies and maps the code; and map_user_stack, which maps the stack page.
+
+01:51.480 --> 01:55.979
+A call to copyout copies bytes into user memory, at an address.
+
+01:56.579 --> 02:02.989
+It returns an error if that address is not in a page mapped with PTE_U in the page table.
+
+02:04.120 --> 02:08.672
+A call to exec allocates a process, then calls build_process.
+
+02:09.272 --> 02:17.410
+If the build returns an error, the error arm calls freeproc, to undo the half-built process, and passes the error back.
+
+02:18.520 --> 02:21.580
+The function build_process has six numbered steps.
+
+02:22.180 --> 02:28.397
+Steps 1 through 4 find the program, map the trap pages, load the code, and map the stack.
+
+02:28.997 --> 02:33.165
+Step 5, push_argv, writes the arguments onto the stack.
+
+02:34.280 --> 02:40.732
+Step 6 stores values in the trapframe, for the program to find in its registers when it starts.
+
+02:41.332 --> 02:48.167
+Steps 1 through 5 each end in a question mark: an error there returns from build_process at once.
+
+02:49.680 --> 02:52.389
+Part (a) uses Code 1 and Code 1(a).
+
+02:52.989 --> 02:57.104
+A shell runs exec on echo, with the arguments hi and x.
+
+02:57.704 --> 03:04.435
+So the call to push_argv has 3 strings to place, echo, hi and x, then the argv array.
+
+03:05.560 --> 03:08.408
+Code 1(a) in the packet is push_argv.
+
+03:09.008 --> 03:12.431
+It lays the arguments out on the stack, from the top down:
+
+03:13.031 --> 03:19.739
+first each string, with a NUL, a zero byte, at its end, then the argv array of pointers to them.
+
+03:20.840 --> 03:24.957
+The function push_argv starts with sp at USER_STACK_TOP.
+
+03:25.557 --> 03:30.511
+For each string, sp goes down by the string's length plus 1, for its NUL,
+
+03:31.111 --> 03:36.005
+then is rounded down to a multiple of 8, and the string is copied out there.
+
+03:37.120 --> 03:43.304
+Then the array: sp goes down to make room for argc plus 1 pointers, 8 bytes each,
+
+03:43.904 --> 03:46.688
+and is rounded down to a multiple of 16.
+
+03:47.288 --> 03:53.239
+The function returns argc, then sp twice: the array's address is the stack pointer.
+
+03:54.760 --> 03:59.761
+Table 1: where push_argv places each item, from the top of the stack down.
+
+04:00.361 --> 04:06.225
+The first row starts from sp equal to USER_STACK_TOP, 0x11000.
+
+04:06.825 --> 04:10.283
+Every later row starts from the address in the row above it.
+
+04:11.400 --> 04:14.159
+For each row: count the bytes the item needs,
+
+04:14.759 --> 04:16.325
+subtract them from sp,
+
+04:16.925 --> 04:21.799
+and round sp down. The rounded address is where the item is placed.
+
+04:22.920 --> 04:28.273
+The first row is done for you. The string echo needs 4 plus 1, 5 bytes.
+
+04:28.873 --> 04:33.641
+0x11000 minus 5 is 0x10ffb.
+
+04:34.241 --> 04:41.484
+Rounded down to a multiple of 8, which ends in 8 or 0, that is 0x10ff8.
+
+04:43.000 --> 04:44.551
+Next, the string hi.
+
+04:45.551 --> 04:48.619
+2 letters, plus 1 for its NUL: 3 bytes.
+
+04:49.619 --> 04:54.812
+0x10ff8 minus 3 is 0x10ff5.
+
+04:55.812 --> 05:00.462
+Rounded down to a multiple of 8: 0x10ff0.
+
+05:00.960 --> 05:02.261
+Then the string x.
+
+05:03.261 --> 05:06.305
+1 letter, plus 1 for its NUL: 2 bytes.
+
+05:07.305 --> 05:12.442
+0x10ff0 minus 2 is 0x10fee.
+
+05:13.442 --> 05:17.856
+Rounded down to a multiple of 8: 0x10fe8.
+
+05:18.360 --> 05:23.039
+Last, the argv array, 4 pointers: one for each string, then NULL.
+
+05:24.039 --> 05:26.447
+4 times 8 is 32 bytes.
+
+05:27.447 --> 05:32.918
+0x10fe8 minus 32 is 0x10fc8.
+
+05:33.918 --> 05:42.396
+This time, sp is rounded down to a multiple of 16, which ends in 0: 0x10fc0.
+
+05:43.920 --> 05:50.161
+Table 2: the trapframe. The call to push_argv returns argc, and sp twice,
+
+05:50.761 --> 05:55.185
+where sp is the last address in Table 1, the array's address.
+
+05:55.785 --> 06:00.168
+Then step 6 of build_process stores four values in the trapframe.
+
+06:01.680 --> 06:08.303
+epc, the address of its first instruction: 0x0, USER_CODE, where the program starts.
+
+06:09.303 --> 06:17.369
+sp, its stack pointer: 0x10fc0, the address push_argv returned, where the array starts.
+
+06:18.880 --> 06:24.038
+a0 holds argc, the number of strings: 3, for echo, hi and x.
+
+06:24.638 --> 06:27.199
+The count includes the program's own name.
+
+06:29.220 --> 06:36.053
+a1 holds argv: 0x10fc0, the array's address, the same as sp.
+
+06:36.653 --> 06:47.751
+The array holds the three strings' addresses from Table 1, 0x10ff8, 0x10ff0 and 0x10fe8,
+
+06:48.351 --> 06:49.665
+then 0, the NULL.
+
+06:52.160 --> 06:58.900
+Part (b) uses Code 1. This version of build_process does steps 4 and 5 in the other order:
+
+06:59.500 --> 07:03.690
+it writes the arguments onto the stack, step 5, push_argv,
+
+07:04.290 --> 07:08.030
+before it maps the stack page, step 4, map_user_stack.
+
+07:09.160 --> 07:13.331
+A program can only use memory that is mapped in its page table.
+
+07:13.931 --> 07:20.665
+When the call to push_argv tries to write the string echo near the top of the stack, what has not happened yet?
+
+07:21.265 --> 07:23.132
+Does echo ever start running?
+
+07:25.140 --> 07:27.255
+The stack page has not been mapped yet.
+
+07:27.855 --> 07:31.374
+Step 4, map_user_stack, now comes after step 5,
+
+07:31.974 --> 07:37.957
+so the process's page table has no mapping for the stack page, where the top of the stack is.
+
+07:39.480 --> 07:41.505
+So writing the string there fails.
+
+07:42.105 --> 07:44.076
+The write is a call to copyout,
+
+07:44.676 --> 07:49.849
+which returns an error when the address is not in a page mapped with PTE_U.
+
+07:51.860 --> 07:56.871
+So the call to exec gives up with an error, and frees the half-built process.
+
+07:57.471 --> 08:02.963
+The call to push_argv returns the error, step 5's question mark passes it up,
+
+08:03.563 --> 08:06.196
+and the error arm in exec calls freeproc.
+
+08:08.220 --> 08:10.139
+And echo never starts running.
+
+08:10.739 --> 08:15.919
+The call to exec returns an error, not a process, so there is nothing to run.
+
+08:17.440 --> 08:18.795
+That's Problem 1.
+
+08:19.395 --> 08:27.145
+Part (a): each string goes below the last, rounded down to a multiple of 8; the array, to a multiple of 16.
+
+08:27.745 --> 08:32.716
+Part (b): the stack isn't mapped yet, so the write fails, and echo never runs.

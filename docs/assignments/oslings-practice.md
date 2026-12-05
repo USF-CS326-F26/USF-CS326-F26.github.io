@@ -100,8 +100,12 @@ its system calls), and its answer key.
 `49k_exec` and `50k_file_descriptors`, and their answer key. This set comes in
 two papers: the problems, with room to answer, and a code packet holding the
 code each problem uses, labeled with the problem or part it goes with (Code 1,
-Code 1(a), …). Keep the packet beside the problems as you work. A solution
-video for each problem will follow here.
+Code 1(a), …). Keep the packet beside the problems as you work.
+
+**Solution videos**, one per problem, each working the answer key on the set's
+own pages beside its code: [Problem 1 · exec](../videos/oslings-49k-50k-problem-1.md)
+(8:35) · [Problem 2 · File Descriptors](../videos/oslings-49k-50k-problem-2.md)
+(9:02).
 
 ## 51k-52k: fork, exit and wait, a Shell in User Mode { #51k-52k }
 
@@ -111,5 +115,9 @@ video for each problem will follow here.
 `51k_fork_wait` and `52k_userland`, and their answer key. Like 49k-50k, this
 set comes in two papers, the problems and a code packet labeled with the
 problem or part each block goes with (Code 1, Code 1(b), …). Most parts ask you
-to explain what the code does and why, in a few sentences of your own. A
-solution video for each problem will follow here.
+to explain what the code does and why, in a few sentences of your own.
+
+**Solution videos**, one per problem, each working the answer key on the set's
+own pages beside its code: [Problem 1 · fork, exit and wait](../videos/oslings-51k-52k-problem-1.md)
+(7:41) · [Problem 2 · exec and a Shell in User Mode](../videos/oslings-51k-52k-problem-2.md)
+(7:51).

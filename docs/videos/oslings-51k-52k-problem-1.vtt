@@ -1,0 +1,265 @@
+WEBVTT
+
+00:00.000 --> 00:06.193
+OSlings Practice 51k-52k, Problem 1: fork, exit and wait.
+
+00:06.793 --> 00:12.583
+We'll work it out on the practice set's own pages, as the answer key's handwriting appears.
+
+00:13.183 --> 00:17.075
+A script reveals it, and this explainer was built with Claude.
+
+00:17.600 --> 00:26.507
+Problem 1 draws on one OSlings exercise: 51k_fork_wait, from week 15, on Thursday, December 3.
+
+00:27.107 --> 00:29.614
+You wrote steps 3 to 6 of sys_fork.
+
+00:30.214 --> 00:37.648
+The rest was given: steps 1 and 2, exit, wait, the scheduler, uvmcopy, forktest, and the test.
+
+00:39.160 --> 00:44.896
+Problem 1. In 51k, fork makes a near-exact copy of the running process:
+
+00:45.496 --> 00:52.155
+a new child process, with its own copy of the parent's memory, saved registers and open files.
+
+00:53.280 --> 00:57.897
+Both processes then return from the same fork call, and keep running.
+
+00:58.497 --> 01:04.255
+A child finishes by calling exit with a status, and the parent's wait collects that status.
+
+01:05.360 --> 01:07.145
+The code is in the code packet.
+
+01:07.745 --> 01:12.308
+Code 1, with sys_fork and the program forktest, is for both parts,
+
+01:12.908 --> 01:17.500
+and Code 1(b), with exit, wait and the scheduler, is for part (b).
+
+01:19.000 --> 01:23.575
+In the packet, each block is labeled with the problem or part it goes with.
+
+01:24.175 --> 01:30.253
+Code 1 gives the states a slot can be in, then Proc, one slot of the process table.
+
+01:31.360 --> 01:34.975
+Its fields parent and xstate are new in 51k.
+
+01:35.575 --> 01:38.135
+The field parent is the process that forked it,
+
+01:38.735 --> 01:41.479
+and xstate is the status it passed to exit.
+
+01:43.000 --> 01:50.135
+On the packet's next page, the same block goes on with the program forktest, in Rust to be easy to read.
+
+01:50.735 --> 01:54.881
+It calls fork once, and the call returns in both processes.
+
+01:56.000 --> 02:00.807
+The child runs the first branch: it writes child, and exits with 7.
+
+02:01.407 --> 02:08.277
+The parent runs the else branch: it writes parent, waits for the child, and then exits with status plus 10.
+
+02:09.800 --> 02:11.900
+Part (a): fork returns twice.
+
+02:12.500 --> 02:18.397
+The program forktest calls fork, and both the parent and the child go on from that call.
+
+02:19.920 --> 02:25.034
+Part (i). What value does fork return in the parent, and what value in the child?
+
+02:25.634 --> 02:31.867
+Which line of sys_fork makes the child's value different, and where does the parent's value come from?
+
+02:33.900 --> 02:37.185
+The parent gets the child's pid, a positive number.
+
+02:38.185 --> 02:39.753
+The child gets 0.
+
+02:42.780 --> 02:46.406
+A system call's return value is register a0.
+
+02:47.006 --> 02:51.687
+The line that makes the child's value different is in step 4 of sys_fork:
+
+02:52.287 --> 02:55.113
+it sets the child's saved a0 to 0.
+
+02:57.140 --> 03:01.171
+The parent's value is what sys_fork returns: the child's pid.
+
+03:01.771 --> 03:05.568
+And the handler, usertrap, stores it in the parent's a0.
+
+03:07.080 --> 03:10.750
+Part (ii). The child does not start forktest from the beginning:
+
+03:11.350 --> 03:16.448
+it starts running right after the fork call, with the same variables the parent had.
+
+03:17.048 --> 03:20.041
+Explain why, using what sys_fork copies.
+
+03:22.060 --> 03:24.599
+A call to uvmcopy gives the child
+
+03:25.599 --> 03:30.329
+a copy of all the parent's memory: the same code, stack and variables.
+
+03:30.929 --> 03:35.364
+Its comment says how: each user page is copied into a new page.
+
+03:37.380 --> 03:40.589
+And they sit at the same addresses, as the comment says.
+
+03:41.189 --> 03:43.707
+The trapframe copy, in step 4, gives it
+
+03:44.707 --> 03:50.011
+all the parent's saved registers, including epc, the place to continue.
+
+03:52.020 --> 03:56.317
+The handler, usertrap, already moved epc past the ecall:
+
+03:56.917 --> 04:02.739
+it adds 4 to epc before it calls dispatch, and so before sys_fork runs.
+
+04:03.339 --> 04:06.515
+The copy also holds sp, the stack pointer.
+
+04:08.040 --> 04:13.627
+So when the child first goes to user mode, it continues exactly where the parent was:
+
+04:14.227 --> 04:17.895
+returning from fork, but with a0 equal to 0.
+
+04:20.400 --> 04:22.617
+Part (b): wait finds the child.
+
+04:23.217 --> 04:29.507
+With the code as given, forktest prints parent, then child, and exits with status 17.
+
+04:30.640 --> 04:36.771
+The scheduler is cooperative: a process keeps the CPU until it gives it back itself,
+
+04:37.371 --> 04:41.089
+by exiting, or by calling proc_yield, as wait does.
+
+04:42.200 --> 04:47.979
+Part (i). Describe what happens from the moment the parent calls wait until that call returns:
+
+04:48.579 --> 04:54.038
+what each process does, and how the child's exit status 7 reaches the parent.
+
+04:54.638 --> 04:57.079
+And why is parent printed before child?
+
+04:58.600 --> 05:04.245
+Below the answer space: forktest, then Code 1(b), with exit and proc_yield.
+
+05:05.745 --> 05:10.139
+The parent keeps the CPU after fork: nothing takes it away.
+
+05:10.739 --> 05:12.403
+So it prints parent first.
+
+05:13.920 --> 05:18.347
+Further down the same block: the functions has_children and sys_wait.
+
+05:19.847 --> 05:26.261
+The child has not run yet. The parent's wait finds no Zombie child, but the parent has a child,
+
+05:26.861 --> 05:28.396
+so it calls proc_yield,
+
+05:29.396 --> 05:31.155
+and gives up the CPU.
+
+05:32.680 --> 05:36.956
+The parent is Runnable again, and the scheduler has the CPU.
+
+05:38.456 --> 05:41.323
+The scheduler runs the child: it prints child,
+
+05:41.923 --> 05:45.900
+and its exit, with 7, stores 7 in its slot, in xstate,
+
+05:46.900 --> 05:48.277
+and makes it a Zombie.
+
+05:49.800 --> 05:51.923
+Here is the loop in sys_wait again.
+
+05:53.423 --> 05:58.041
+The scheduler runs the parent again, and the loop in its wait scans again.
+
+05:59.041 --> 06:00.617
+It finds the Zombie child,
+
+06:01.217 --> 06:03.317
+and copies its 7 into status.
+
+06:04.840 --> 06:08.413
+It frees the child's slot, and returns the child's pid.
+
+06:09.013 --> 06:12.329
+The parent exits with 7 + 10 = 17.
+
+06:12.929 --> 06:16.992
+So the child's 7 reached the parent through xstate, then status.
+
+06:19.520 --> 06:26.741
+Part (ii). This version of sys_fork leaves out one line, in step 5: the one that sets the child's parent.
+
+06:27.341 --> 06:29.037
+Everything else is the same.
+
+06:29.637 --> 06:34.799
+What does the parent's wait do now, and what does forktest exit with? Explain why.
+
+06:36.320 --> 06:39.098
+Back to the functions has_children and sys_wait.
+
+06:40.598 --> 06:44.277
+A call to wait finds children only through the parent field.
+
+06:44.877 --> 06:48.394
+Both checks compare the parent field of each slot with the caller,
+
+06:48.994 --> 06:51.669
+and now no slot has the caller in that field.
+
+06:53.700 --> 06:58.765
+So the scan finds nothing, and the function has_children says there are no children:
+
+06:59.765 --> 07:03.839
+the call to wait returns -1, at once, without waiting.
+
+07:04.439 --> 07:06.325
+It never reaches proc_yield.
+
+07:07.840 --> 07:10.085
+Back to forktest, and its status.
+
+07:11.585 --> 07:14.475
+status is never filled in, and stays 0.
+
+07:15.975 --> 07:20.689
+So forktest exits with 0 + 10 = 10, not 17.
+
+07:22.720 --> 07:24.075
+That's Problem 1.
+
+07:24.675 --> 07:32.080
+Part (a): the parent gets the child's pid; the child gets 0, and copies of the parent's memory and registers.
+
+07:32.680 --> 07:39.025
+Part (b): the parent's wait collects a Zombie child's status, found only through its parent field.
