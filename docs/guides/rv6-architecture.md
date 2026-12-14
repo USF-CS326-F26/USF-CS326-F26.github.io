@@ -610,7 +610,7 @@ binaries: no ELF header, no relocation, no linker involved at load time.
 | `echo` | writes `argv[1..]` space-separated | `exec.rs` |
 | `big` | `exit(99)` padded past 4 KiB, so the loader must map two pages | `exec.rs` |
 | `cat` | `open` + `read`/`write` loop to EOF + `close` | `exec.rs` |
-| `create` | creates a file with `O_CREATE\|O_WRONLY` and writes a line | `exec.rs` |
+| `create` | creates a file with <code>O_CREATE&#124;O_WRONLY</code> and writes a line | `exec.rs` |
 | `forktest` | one child; parent waits and exits with the child's status + 10 | `exec.rs` |
 | `forks2` | two children (3 and 4); parent reaps both and exits 7 | `exec.rs` |
 | `sh` | the user-mode shell: prompt, read, split, fork, exec, wait | `exec.rs` |

@@ -20,7 +20,7 @@ the end of the semester.
 | [`47k_file_commands`](#47k) | Thu Nov 12, with `45k`/`46k` | +0.5 | `touch`, `cat`, `echo >`, `rm`, `rmdir` over your filesystem |
 | [`54k_elf_loader`](#54k) | Fri Dec 4, with `53k` | +1.0, bonus | Teach the kernel to read a real ELF executable |
 | [`60k_preemption`](#60k) | Fri Dec 4, with `53k` | +0.5, bonus | Let the timer take the CPU away from a user process |
-| [`55k_pipes`](#55k) | design-only, no starter | +1.0 | A bounded ring buffer behind two file descriptors, so `a \| b` works |
+| [`55k_pipes`](#55k) | design-only, no starter | +1.0 | A bounded ring buffer behind two file descriptors, so <code>a &#124; b</code> works |
 
 `14c`, `41k`, `47k` and `55k` add up to 2.5 points, and those 2.5 points fill
 the whole +3%. Each point is worth 1.2% of the final grade: +0.5 is +0.6%,

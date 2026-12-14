@@ -401,7 +401,7 @@ cargo run --bin 01_the_boot_rom      # Ctrl-A then x quits QEMU if it hangs
 | `08_where_free_memory_starts` | free memory starts at the first whole page above the stack | `add 0xFFF`, then `clear the low 12 bits` |
 | `09_bits_by_hand` | shift, mask, extract, pack; nothing checks that a field fits | `pack_date(46, 10, 32) = 0x5D60: month 11, day 0` |
 | `10_split_the_address` | an Sv39 address is three 9-bit indices over a 12-bit offset | `va 0x20_00A0_35F0` into 128, 5, 3, `0x5F0` |
-| `11_pte_by_hand` | a PTE is a page number at bit 10, above ten bits of flags | `\| V R W     0x2048_D007` |
+| `11_pte_by_hand` | a PTE is a page number at bit 10, above ten bits of flags | <code>&#124; V R W     0x2048_D007</code> |
 | `12_satp_reads_zero` | `satp` names the root table, and here it reads 0: paging is off | `csrr satp = 0x0` |
 | `13_w_xor_x` | a page may be writable or executable, never both | `answer() = 42`, after a store rewrote its code |
 

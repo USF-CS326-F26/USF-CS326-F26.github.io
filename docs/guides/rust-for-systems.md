@@ -659,7 +659,7 @@ The adapters rv6 actually uses:
 |---|---|---|
 | `for i in 0..NPROC` | each index | proc.rs, the table scans |
 | `for x in &table` | `&T`, borrowed | walking a table without copying it |
-| `.iter().any(\|e\| e.used)` | `bool` | fs.rs `dir_is_empty` |
+| <code>.iter().any(&#124;e&#124; e.used)</code> | `bool` | fs.rs `dir_is_empty` |
 | `.into_iter().find(...)` | `Option<Program>`, by value | exec.rs `lookup` |
 | `.iter().enumerate()` | `(index, &item)` | shell.rs `pwd` |
 | `.map(...)` / `.find(...)` | adapted iterator / `Option` | sched.rs |
@@ -903,7 +903,7 @@ let slot = slot.ok_or(FsError::DirFull)?;              // fs.rs
 |---|---|---|
 | `?` | `Result` / `Option` | unwrap or return early |
 | `.ok_or(e)?` | `Option` | `None` becomes `Err(e)` (fs.rs) |
-| `.map_err(\|_\| e)?` | `Result` | replace the error type (exec.rs) |
+| <code>.map_err(&#124;_&#124; e)?</code> | `Result` | replace the error type (exec.rs) |
 | `.is_err()` / `.is_ok()` | `Result` | test without unwrapping (vm.rs) |
 | `.unwrap_or(d)` | `Option` | a default instead of `None` (shell.rs) |
 | `let _ = expr;` | `Result` | deliberately ignore (shell.rs) |
